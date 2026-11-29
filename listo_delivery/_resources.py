@@ -31,6 +31,7 @@ from ._generated.models import (
     RequestLogDetail,
     RequestLogList,
     RescheduleDeliveryRequest,
+    RetryDeliveryRequest,
     SendTestWebhookRequest,
     Store,
     StoreBalance,
@@ -400,7 +401,7 @@ OPERATIONS: dict[str, Operation] = {
         method="POST",
         path="/v1/deliveries/{delivery_id}/retries",
         path_params=("delivery_id",),
-        has_body=False,
+        has_body=True,
         body_required=False,
         idempotent=False,
         parse=Delivery.from_dict,
@@ -552,10 +553,14 @@ class DeliveriesResource(Resource):
         """Fetch a delivery (``GET /v1/deliveries/{id}``)."""
         return self._client._execute(OPERATIONS["getDelivery"], (id,), None, None, None)
 
-    def retry(self, delivery_id: str) -> Delivery:
+    def retry(
+        self,
+        delivery_id: str,
+        body: RetryDeliveryRequest | Mapping[str, Any] | None = None,
+    ) -> Delivery:
         """Retry a failed dispatch (``POST /v1/deliveries/{delivery_id}/retries``)."""
         return self._client._execute(
-            OPERATIONS["retryDelivery"], (delivery_id,), None, None, None
+            OPERATIONS["retryDelivery"], (delivery_id,), body, None, None
         )
 
 

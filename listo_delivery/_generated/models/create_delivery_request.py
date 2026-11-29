@@ -44,7 +44,9 @@ class CreateDeliveryRequest:
         business_fee_share (int | Unset): The percent of the delivery fee the store pays. Defaults to the
             store's own, and is forced to `100` on a `prepaid` order.
         business_fee_cap_cents (int | Unset): The most the store pays toward the fee, in centavos.
-        tip_cents (int | Unset): A tip for the courier, in centavos, up to 100000. Allowed on a `prepaid` order only.
+        tip_cents (int | Unset): A tip for the courier, in centavos, from 0 to 100000. Allowed on any payment method. It
+            comes out of your balance, on top of the delivery fee, and goes whole to the courier. It is never part of
+            `cash_to_collect_cents` or of what a card customer pays.
         handoff (CreateDeliveryRequestHandoff | Unset): Where the courier hands the order over. Defaults to
             `meet_at_door`.
         manifest (ManifestType0 | None | Unset): The descriptive item list for the courier. Money never comes from it;

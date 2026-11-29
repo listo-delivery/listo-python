@@ -150,6 +150,7 @@ from .request_log_detail import RequestLogDetail
 from .request_log_list import RequestLogList
 from .reschedule_delivery_request import RescheduleDeliveryRequest
 from .reschedule_delivery_request_dropoff import RescheduleDeliveryRequestDropoff
+from .retry_delivery_request import RetryDeliveryRequest
 from .same_day_terms import SameDayTerms
 from .same_day_terms_unavailable_reason_type_1 import SameDayTermsUnavailableReasonType1
 from .same_day_terms_unavailable_reason_type_2_type_1 import (
@@ -330,6 +331,7 @@ __all__ = (
     "RequestLogList",
     "RescheduleDeliveryRequest",
     "RescheduleDeliveryRequestDropoff",
+    "RetryDeliveryRequest",
     "SameDayTerms",
     "SameDayTermsUnavailableReasonType1",
     "SameDayTermsUnavailableReasonType2Type1",
