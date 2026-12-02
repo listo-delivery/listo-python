@@ -47,11 +47,15 @@ class CreateDeliveryRequest:
         incentive_cents (int | Unset): An incentive for the courier, in centavos, from 0 to 100000. You pay it up front
             so a courier accepts the order, and the courier sees it before accepting. Allowed on any payment method. It
             comes out of your balance, on top of the delivery fee, and goes whole to the courier. It is never part of
-            `cash_to_collect_cents` or of what a card customer pays.
+            `cash_to_collect_cents` or of what a card customer pays. `incentive_cents` plus `tip_cents` may not be more than
+            100000, because they are paid to the courier as one tip; a request over that is refused with `422
+            validation_failed` on `tip_cents`.
         tip_cents (int | Unset): The tip your customer chose to leave the courier, in centavos, from 0 to 100000.
             Allowed on any payment method. It comes out of your balance when the delivery is created, on top of the delivery
             fee, and is passed to the courier once the delivery is delivered; if it never is, the amount goes back to your
-            balance. It is never part of `cash_to_collect_cents` or of what a card customer pays.
+            balance. It is never part of `cash_to_collect_cents` or of what a card customer pays. `incentive_cents` plus
+            `tip_cents` may not be more than 100000, because they are paid to the courier as one tip; a request over that is
+            refused with `422 validation_failed` on `tip_cents`.
         handoff (CreateDeliveryRequestHandoff | Unset): Where the courier hands the order over. Defaults to
             `meet_at_door`.
         manifest (ManifestType0 | None | Unset): The descriptive item list for the courier. Money never comes from it;

@@ -20,8 +20,11 @@ class RetryDeliveryRequest:
         Attributes:
             incentive_cents (int | None | Unset): The courier incentive of the new attempt, in centavos, from 0 to 100000.
                 Leave it out, or send null, to keep the delivery's current incentive. A number replaces it for this attempt, and
-                0 removes it. It comes out of your balance, on top of the delivery fee, and goes whole to the courier. A search
-                that is already running cannot take an incentive, and a retry starts a new one.
+                0 removes it. It comes out of your balance, on top of the delivery fee, and goes whole to the courier. The
+                incentive plus the delivery's customer tip (`tip_cents`) may not be more than 100000, because they are paid to
+                the courier as one tip; a retry over that is refused with `422 validation_failed` on `incentive_cents`, and the
+                message says the most the incentive may be. A search that is already running cannot take an incentive, and a
+                retry starts a new one.
     """
 
     incentive_cents: int | None | Unset = UNSET
