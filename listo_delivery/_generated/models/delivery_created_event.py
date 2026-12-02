@@ -27,8 +27,10 @@ class DeliveryCreatedEvent:
         data (Delivery): The shape of a delivery: every field the object can carry, with the
             nullability each one really has. It is the response of every operation
             that answers a delivery (the create, the fetch, a list row, the
-            reschedule, the cancel, the retry and the refund) and the `data` of
-            every full delivery event, so ONE type holds all of them.
+            reschedule, the cancel, the retry and the refund), so ONE type holds
+            all of them. The `data` of a delivery event is the same object as
+            `DeliverySnapshot`, which differs in one thing: `incentive_cents` is
+            optional there.
 
             Every operation returns the whole object. A field that a given call
             cannot yet have is present and null rather than missing: a create

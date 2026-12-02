@@ -13,30 +13,32 @@ T = TypeVar("T", bound="RetryDeliveryRequest")
 
 @_attrs_define
 class RetryDeliveryRequest:
-    """Optional. Send a body only to change the courier tip of the new attempt.
+    """Optional. Send a body only to change the courier incentive of the new attempt. The customer's tip (`tip_cents`)
+    stays with the delivery and cannot be changed on a retry; a body that names it is refused with `422
+    validation_failed`.
 
-    Attributes:
-        tip_cents (int | None | Unset): The courier tip of the new attempt, in centavos, from 0 to 100000. Leave it out,
-            or send null, to keep the delivery's current tip. A number replaces it for this attempt, and 0 removes it. It
-            comes out of your balance, on top of the delivery fee, and goes whole to the courier. A search that is already
-            running cannot take a tip, and a retry starts a new one.
+        Attributes:
+            incentive_cents (int | None | Unset): The courier incentive of the new attempt, in centavos, from 0 to 100000.
+                Leave it out, or send null, to keep the delivery's current incentive. A number replaces it for this attempt, and
+                0 removes it. It comes out of your balance, on top of the delivery fee, and goes whole to the courier. A search
+                that is already running cannot take an incentive, and a retry starts a new one.
     """
 
-    tip_cents: int | None | Unset = UNSET
+    incentive_cents: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        tip_cents: int | None | Unset
-        if isinstance(self.tip_cents, Unset):
-            tip_cents = UNSET
+        incentive_cents: int | None | Unset
+        if isinstance(self.incentive_cents, Unset):
+            incentive_cents = UNSET
         else:
-            tip_cents = self.tip_cents
+            incentive_cents = self.incentive_cents
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
-        if tip_cents is not UNSET:
-            field_dict["tip_cents"] = tip_cents
+        if incentive_cents is not UNSET:
+            field_dict["incentive_cents"] = incentive_cents
 
         return field_dict
 
@@ -44,17 +46,17 @@ class RetryDeliveryRequest:
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
 
-        def _parse_tip_cents(data: object) -> int | None | Unset:
+        def _parse_incentive_cents(data: object) -> int | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
                 return data
             return cast(int | None | Unset, data)
 
-        tip_cents = _parse_tip_cents(d.pop("tip_cents", UNSET))
+        incentive_cents = _parse_incentive_cents(d.pop("incentive_cents", UNSET))
 
         retry_delivery_request = cls(
-            tip_cents=tip_cents,
+            incentive_cents=incentive_cents,
         )
 
         retry_delivery_request.additional_properties = d

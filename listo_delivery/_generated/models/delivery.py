@@ -18,6 +18,7 @@ from ..models.delivery_failure_reason_type_3_type_1 import (
 from ..models.delivery_origin import DeliveryOrigin
 from ..models.delivery_status import DeliveryStatus
 from ..models.delivery_vehicle import DeliveryVehicle
+from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.delivery_cancellation_type_0 import DeliveryCancellationType0
@@ -43,8 +44,10 @@ class Delivery:
     """The shape of a delivery: every field the object can carry, with the
     nullability each one really has. It is the response of every operation
     that answers a delivery (the create, the fetch, a list row, the
-    reschedule, the cancel, the retry and the refund) and the `data` of
-    every full delivery event, so ONE type holds all of them.
+    reschedule, the cancel, the retry and the refund), so ONE type holds
+    all of them. The `data` of a delivery event is the same object as
+    `DeliverySnapshot`, which differs in one thing: `incentive_cents` is
+    optional there.
 
     Every operation returns the whole object. A field that a given call
     cannot yet have is present and null rather than missing: a create
@@ -120,11 +123,18 @@ class Delivery:
             business_fee_cents (int): The part of `fee_cents` charged to you.
             customer_fee_cents (int): The part of `fee_cents` charged to the customer. Always sums with
                 `business_fee_cents` back to `fee_cents`.
-            tip_cents (int): The courier tip you sent on this delivery, paid to the courier and
-                passed on at cost with no margin taken. Deliberately OUTSIDE
-                `fee_cents`, which is the delivery fee `business_fee_cents` and
-                `customer_fee_cents` sum back to. 0 when you sent none, and never
+            tip_cents (int): The customer's tip for the courier, in Mexican peso cents: what your
+                own checkout collected and you sent on this delivery. It comes out of
+                the balance that pays for your store's deliveries when the delivery is
+                created, and it is passed to the courier once the delivery is
+                delivered. If the delivery never is delivered, the amount goes back to
+                the balance. It goes whole to the courier, with no margin taken, and
+                is deliberately OUTSIDE `fee_cents`. 0 when you sent none, and never
                 null.
+
+                On an event recorded before release 1.54.0 (one with no
+                `incentive_cents`) this field is the business's incentive, the only
+                tip there was at the time, and not a customer's tip.
             order_protection_cents (int): The order protection charged on this delivery, in Mexican peso
                 cents: 2% of `order_value_cents` plus 16% IVA on an order above
                 $1,000 (a $1,200 order is charged $24.00 plus $3.84 of IVA, which
@@ -135,7 +145,7 @@ class Delivery:
                 and on any order booked while the charge was off. It is the figure
                 charged when the order was created, so it does not change if the
                 charge is later turned on or off. A create whose balance cannot
-                cover it together with `business_fee_cents` and `tip_cents` is
+                cover it together with `business_fee_cents`, `incentive_cents` and `tip_cents` is
                 refused with `402 insufficient_balance` and nothing is created. If
                 the order is canceled before the courier picks it up, the charge
                 goes back to the balance; an order that was picked up and then
@@ -335,6 +345,19 @@ class Delivery:
             returned_at (datetime.datetime | None):
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
+            incentive_cents (int | Unset): The incentive you paid for the courier of this delivery, in Mexican
+                peso cents. It comes out of the balance that pays for your store's
+                deliveries when the delivery is created, and it is sent to the courier
+                network with the delivery, so a courier sees it before accepting the
+                order. It goes whole to the courier, with no margin taken.
+                Deliberately OUTSIDE `fee_cents`, which is the delivery fee
+                `business_fee_cents` and `customer_fee_cents` sum back to. 0 when you
+                sent none, and never null on a delivery you read.
+
+                An event recorded before release 1.54.0 does not carry this field
+                (a resend delivers the stored event unchanged): on such an event
+                `tip_cents` is the incentive, so read the absent `incentive_cents`
+                as the `tip_cents` of that event and the customer's tip as 0.
     """
 
     id: str
@@ -387,6 +410,7 @@ class Delivery:
     returned_at: datetime.datetime | None
     created_at: datetime.datetime
     updated_at: datetime.datetime
+    incentive_cents: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -565,6 +589,8 @@ class Delivery:
 
         updated_at = self.updated_at.isoformat()
 
+        incentive_cents = self.incentive_cents
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -616,6 +642,8 @@ class Delivery:
                 "updated_at": updated_at,
             }
         )
+        if incentive_cents is not UNSET:
+            field_dict["incentive_cents"] = incentive_cents
 
         return field_dict
 
@@ -995,6 +1023,8 @@ class Delivery:
 
         updated_at = datetime.datetime.fromisoformat(d.pop("updated_at"))
 
+        incentive_cents = d.pop("incentive_cents", UNSET)
+
         delivery = cls(
             id=id,
             external_id=external_id,
@@ -1041,6 +1071,7 @@ class Delivery:
             returned_at=returned_at,
             created_at=created_at,
             updated_at=updated_at,
+            incentive_cents=incentive_cents,
         )
 
         delivery.additional_properties = d

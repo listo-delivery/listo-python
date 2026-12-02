@@ -100,6 +100,15 @@ def sync_detailed(
     are used), exactly as the
     create is.
 
+    A retry charges again what the failed attempt gave back, as one debit
+    on the balance that pays for the store's deliveries: the store's share
+    of the fee, the order protection when the order paid it, the courier
+    incentive of the new attempt (`incentive_cents`, which the body may
+    change) and the delivery's customer tip (`tip_cents`, which stays with
+    the delivery and cannot be changed). A balance that cannot cover the
+    sum refuses the retry with `402 insufficient_balance`, and the delivery
+    stays at `no_courier`.
+
     A retry the courier network refuses for its distance, at the very edge
     of the store's 15 km service area, answers `422 out_of_service_area`,
     the code the quote and the create give the same fact. It is final: the
@@ -108,8 +117,10 @@ def sync_detailed(
 
     Args:
         delivery_id (str):
-        body (RetryDeliveryRequest | Unset): Optional. Send a body only to change the courier tip
-            of the new attempt.
+        body (RetryDeliveryRequest | Unset): Optional. Send a body only to change the courier
+            incentive of the new attempt. The customer's tip (`tip_cents`) stays with the delivery and
+            cannot be changed on a retry; a body that names it is refused with `422
+            validation_failed`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -151,6 +162,15 @@ def sync(
     are used), exactly as the
     create is.
 
+    A retry charges again what the failed attempt gave back, as one debit
+    on the balance that pays for the store's deliveries: the store's share
+    of the fee, the order protection when the order paid it, the courier
+    incentive of the new attempt (`incentive_cents`, which the body may
+    change) and the delivery's customer tip (`tip_cents`, which stays with
+    the delivery and cannot be changed). A balance that cannot cover the
+    sum refuses the retry with `402 insufficient_balance`, and the delivery
+    stays at `no_courier`.
+
     A retry the courier network refuses for its distance, at the very edge
     of the store's 15 km service area, answers `422 out_of_service_area`,
     the code the quote and the create give the same fact. It is final: the
@@ -159,8 +179,10 @@ def sync(
 
     Args:
         delivery_id (str):
-        body (RetryDeliveryRequest | Unset): Optional. Send a body only to change the courier tip
-            of the new attempt.
+        body (RetryDeliveryRequest | Unset): Optional. Send a body only to change the courier
+            incentive of the new attempt. The customer's tip (`tip_cents`) stays with the delivery and
+            cannot be changed on a retry; a body that names it is refused with `422
+            validation_failed`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -197,6 +219,15 @@ async def asyncio_detailed(
     are used), exactly as the
     create is.
 
+    A retry charges again what the failed attempt gave back, as one debit
+    on the balance that pays for the store's deliveries: the store's share
+    of the fee, the order protection when the order paid it, the courier
+    incentive of the new attempt (`incentive_cents`, which the body may
+    change) and the delivery's customer tip (`tip_cents`, which stays with
+    the delivery and cannot be changed). A balance that cannot cover the
+    sum refuses the retry with `402 insufficient_balance`, and the delivery
+    stays at `no_courier`.
+
     A retry the courier network refuses for its distance, at the very edge
     of the store's 15 km service area, answers `422 out_of_service_area`,
     the code the quote and the create give the same fact. It is final: the
@@ -205,8 +236,10 @@ async def asyncio_detailed(
 
     Args:
         delivery_id (str):
-        body (RetryDeliveryRequest | Unset): Optional. Send a body only to change the courier tip
-            of the new attempt.
+        body (RetryDeliveryRequest | Unset): Optional. Send a body only to change the courier
+            incentive of the new attempt. The customer's tip (`tip_cents`) stays with the delivery and
+            cannot be changed on a retry; a body that names it is refused with `422
+            validation_failed`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -246,6 +279,15 @@ async def asyncio(
     are used), exactly as the
     create is.
 
+    A retry charges again what the failed attempt gave back, as one debit
+    on the balance that pays for the store's deliveries: the store's share
+    of the fee, the order protection when the order paid it, the courier
+    incentive of the new attempt (`incentive_cents`, which the body may
+    change) and the delivery's customer tip (`tip_cents`, which stays with
+    the delivery and cannot be changed). A balance that cannot cover the
+    sum refuses the retry with `402 insufficient_balance`, and the delivery
+    stays at `no_courier`.
+
     A retry the courier network refuses for its distance, at the very edge
     of the store's 15 km service area, answers `422 out_of_service_area`,
     the code the quote and the create give the same fact. It is final: the
@@ -254,8 +296,10 @@ async def asyncio(
 
     Args:
         delivery_id (str):
-        body (RetryDeliveryRequest | Unset): Optional. Send a body only to change the courier tip
-            of the new attempt.
+        body (RetryDeliveryRequest | Unset): Optional. Send a body only to change the courier
+            incentive of the new attempt. The customer's tip (`tip_cents`) stays with the delivery and
+            cannot be changed on a retry; a body that names it is refused with `422
+            validation_failed`.
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
