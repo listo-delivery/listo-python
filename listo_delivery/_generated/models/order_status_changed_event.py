@@ -25,7 +25,8 @@ class OrderStatusChangedEvent:
         created_at (datetime.datetime): When the event was recorded, ISO-8601 in UTC. Example: 2026-07-28T18:41:03Z.
         type_ (OrderStatusChangedEventType): Which event this is.
         data (OrderStatusChanged): The `data` of an `order.status_changed` event: the full order object,
-            plus the status you were told before this one.
+            plus the status you were told before this one. Its lines carry an `id`
+            from release 1.58.0 on (see `OrderSnapshot`).
         test (bool | Unset): Present, and true, only on a test event you asked for with
             `POST /v1/test_webhooks`. A real event does not carry the field at
             all. A test event's `data` is a sample whose ids resolve to nothing.

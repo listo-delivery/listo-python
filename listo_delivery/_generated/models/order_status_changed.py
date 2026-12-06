@@ -7,12 +7,18 @@ from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.order_currency import OrderCurrency
-from ..models.order_fulfillment import OrderFulfillment
-from ..models.order_rejection_reason_type_1 import OrderRejectionReasonType1
-from ..models.order_rejection_reason_type_2_type_1 import OrderRejectionReasonType2Type1
-from ..models.order_rejection_reason_type_3_type_1 import OrderRejectionReasonType3Type1
-from ..models.order_status import OrderStatus
+from ..models.order_snapshot_currency import OrderSnapshotCurrency
+from ..models.order_snapshot_fulfillment import OrderSnapshotFulfillment
+from ..models.order_snapshot_rejection_reason_type_1 import (
+    OrderSnapshotRejectionReasonType1,
+)
+from ..models.order_snapshot_rejection_reason_type_2_type_1 import (
+    OrderSnapshotRejectionReasonType2Type1,
+)
+from ..models.order_snapshot_rejection_reason_type_3_type_1 import (
+    OrderSnapshotRejectionReasonType3Type1,
+)
+from ..models.order_snapshot_status import OrderSnapshotStatus
 from ..models.order_status_changed_previous_status_type_1 import (
     OrderStatusChangedPreviousStatusType1,
 )
@@ -24,10 +30,10 @@ from ..models.order_status_changed_previous_status_type_3_type_1 import (
 )
 
 if TYPE_CHECKING:
-    from ..models.order_customer import OrderCustomer
-    from ..models.order_dropoff_type_0 import OrderDropoffType0
-    from ..models.order_lines_item import OrderLinesItem
-    from ..models.order_payment import OrderPayment
+    from ..models.order_snapshot_customer import OrderSnapshotCustomer
+    from ..models.order_snapshot_dropoff_type_0 import OrderSnapshotDropoffType0
+    from ..models.order_snapshot_lines_item import OrderSnapshotLinesItem
+    from ..models.order_snapshot_payment import OrderSnapshotPayment
 
 
 T = TypeVar("T", bound="OrderStatusChanged")
@@ -36,7 +42,8 @@ T = TypeVar("T", bound="OrderStatusChanged")
 @_attrs_define
 class OrderStatusChanged:
     """The `data` of an `order.status_changed` event: the full order object,
-    plus the status you were told before this one.
+    plus the status you were told before this one. Its lines carry an `id`
+    from release 1.58.0 on (see `OrderSnapshot`).
 
         Attributes:
             id (str): The order id, `ord_` prefixed. Example: ord_4tQ9mXv7LbR2cN8sKdYh3WpZ.
@@ -46,7 +53,7 @@ class OrderStatusChanged:
                 store, not globally, so never address an order by it: use `id`, or
                 join to the delivery by `delivery_id`.
                  Example: LS-2048.
-            status (OrderStatus): `pending_confirmation`: the restaurant has been asked and has not
+            status (OrderSnapshotStatus): `pending_confirmation`: the restaurant has been asked and has not
                 answered yet. `preparing`: it accepted the order and is making it.
                 `ready`: the food is ready to be handed over. `completed`: it was
                 handed over, to the courier or to the customer at the counter.
@@ -66,12 +73,12 @@ class OrderStatusChanged:
                 if the store later changes mode.
                  Example: False.
             created_at (datetime.datetime): When the customer placed the order. Example: 2026-11-17T17:59:40Z.
-            fulfillment (OrderFulfillment): `delivery`: a courier brings it to the customer, and `dropoff` says
+            fulfillment (OrderSnapshotFulfillment): `delivery`: a courier brings it to the customer, and `dropoff` says
                 where. `pickup`: the customer collects it at the counter, `dropoff`
                 is null and `customer_fee_cents` is 0.
                  Example: delivery.
-            payment (OrderPayment): How the customer pays, and where that got to.
-            lines (list[OrderLinesItem]): What was ordered, in the order the customer gave it. Each line is a
+            payment (OrderSnapshotPayment): How the customer pays, and where that got to.
+            lines (list[OrderSnapshotLinesItem]): What was ordered, in the order the customer gave it. Each line is a
                 snapshot taken when the order was placed (or when the restaurant
                 amended it), so changing the menu later never changes a placed
                 order.
@@ -89,9 +96,9 @@ class OrderStatusChanged:
             total_cents (int): What the customer pays in all: `food_cents` plus
                 `customer_fee_cents`.
                  Example: 23200.
-            currency (OrderCurrency): Always `MXN`; every amount is in centavos of it. Example: MXN.
-            customer (OrderCustomer): Who placed the order.
-            dropoff (None | OrderDropoffType0): Where the order goes, on a delivery order. Null on a pickup order.
+            currency (OrderSnapshotCurrency): Always `MXN`; every amount is in centavos of it. Example: MXN.
+            customer (OrderSnapshotCustomer): Who placed the order.
+            dropoff (None | OrderSnapshotDropoffType0): Where the order goes, on a delivery order. Null on a pickup order.
                 The same object a delivery carries as `dropoff`; the name is the
                 customer's.
             requested_for (datetime.datetime | None): The time the customer asked for the order. Null means as soon as
@@ -101,8 +108,8 @@ class OrderStatusChanged:
                 accepts the order. It moves when the restaurant asks for more time,
                 so read it again rather than keeping the first one you saw.
                  Example: 2026-11-17T18:30:00Z.
-            rejection_reason (None | OrderRejectionReasonType1 | OrderRejectionReasonType2Type1 |
-                OrderRejectionReasonType3Type1): Why the restaurant did not accept the order, on a `rejected` order
+            rejection_reason (None | OrderSnapshotRejectionReasonType1 | OrderSnapshotRejectionReasonType2Type1 |
+                OrderSnapshotRejectionReasonType3Type1): Why the restaurant did not accept the order, on a `rejected` order
                 and null otherwise. `out_of_stock`: something ran out. `saturated`:
                 the kitchen has too many orders. `closed`: the restaurant is closed.
                 `other`: the restaurant wrote its own reason in `rejection_note`.
@@ -133,27 +140,27 @@ class OrderStatusChanged:
     id: str
     store_id: str
     code: str
-    status: OrderStatus
+    status: OrderSnapshotStatus
     test: bool
     created_at: datetime.datetime
-    fulfillment: OrderFulfillment
-    payment: OrderPayment
-    lines: list[OrderLinesItem]
+    fulfillment: OrderSnapshotFulfillment
+    payment: OrderSnapshotPayment
+    lines: list[OrderSnapshotLinesItem]
     subtotal_cents: int
     offer_discount_cents: int
     food_cents: int
     customer_fee_cents: int
     total_cents: int
-    currency: OrderCurrency
-    customer: OrderCustomer
-    dropoff: None | OrderDropoffType0
+    currency: OrderSnapshotCurrency
+    customer: OrderSnapshotCustomer
+    dropoff: None | OrderSnapshotDropoffType0
     requested_for: datetime.datetime | None
     ready_at: datetime.datetime | None
     rejection_reason: (
         None
-        | OrderRejectionReasonType1
-        | OrderRejectionReasonType2Type1
-        | OrderRejectionReasonType3Type1
+        | OrderSnapshotRejectionReasonType1
+        | OrderSnapshotRejectionReasonType2Type1
+        | OrderSnapshotRejectionReasonType3Type1
     )
     rejection_note: None | str
     promotions: list[str]
@@ -167,7 +174,7 @@ class OrderStatusChanged:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.order_dropoff_type_0 import OrderDropoffType0
+        from ..models.order_snapshot_dropoff_type_0 import OrderSnapshotDropoffType0
 
         id = self.id
 
@@ -205,7 +212,7 @@ class OrderStatusChanged:
         customer = self.customer.to_dict()
 
         dropoff: dict[str, Any] | None
-        if isinstance(self.dropoff, OrderDropoffType0):
+        if isinstance(self.dropoff, OrderSnapshotDropoffType0):
             dropoff = self.dropoff.to_dict()
         else:
             dropoff = self.dropoff
@@ -224,9 +231,9 @@ class OrderStatusChanged:
 
         rejection_reason: None | str
         if (
-            isinstance(self.rejection_reason, OrderRejectionReasonType1)
-            or isinstance(self.rejection_reason, OrderRejectionReasonType2Type1)
-            or isinstance(self.rejection_reason, OrderRejectionReasonType3Type1)
+            isinstance(self.rejection_reason, OrderSnapshotRejectionReasonType1)
+            or isinstance(self.rejection_reason, OrderSnapshotRejectionReasonType2Type1)
+            or isinstance(self.rejection_reason, OrderSnapshotRejectionReasonType3Type1)
         ):
             rejection_reason = self.rejection_reason.value
         else:
@@ -289,10 +296,10 @@ class OrderStatusChanged:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
-        from ..models.order_customer import OrderCustomer
-        from ..models.order_dropoff_type_0 import OrderDropoffType0
-        from ..models.order_lines_item import OrderLinesItem
-        from ..models.order_payment import OrderPayment
+        from ..models.order_snapshot_customer import OrderSnapshotCustomer
+        from ..models.order_snapshot_dropoff_type_0 import OrderSnapshotDropoffType0
+        from ..models.order_snapshot_lines_item import OrderSnapshotLinesItem
+        from ..models.order_snapshot_payment import OrderSnapshotPayment
 
         d = dict(src_dict)
         id = d.pop("id")
@@ -301,20 +308,20 @@ class OrderStatusChanged:
 
         code = d.pop("code")
 
-        status = OrderStatus(d.pop("status"))
+        status = OrderSnapshotStatus(d.pop("status"))
 
         test = d.pop("test")
 
         created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
 
-        fulfillment = OrderFulfillment(d.pop("fulfillment"))
+        fulfillment = OrderSnapshotFulfillment(d.pop("fulfillment"))
 
-        payment = OrderPayment.from_dict(d.pop("payment"))
+        payment = OrderSnapshotPayment.from_dict(d.pop("payment"))
 
         lines = []
         _lines = d.pop("lines")
         for lines_item_data in _lines:
-            lines_item = OrderLinesItem.from_dict(lines_item_data)
+            lines_item = OrderSnapshotLinesItem.from_dict(lines_item_data)
 
             lines.append(lines_item)
 
@@ -328,22 +335,22 @@ class OrderStatusChanged:
 
         total_cents = d.pop("total_cents")
 
-        currency = OrderCurrency(d.pop("currency"))
+        currency = OrderSnapshotCurrency(d.pop("currency"))
 
-        customer = OrderCustomer.from_dict(d.pop("customer"))
+        customer = OrderSnapshotCustomer.from_dict(d.pop("customer"))
 
-        def _parse_dropoff(data: object) -> None | OrderDropoffType0:
+        def _parse_dropoff(data: object) -> None | OrderSnapshotDropoffType0:
             if data is None:
                 return data
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                dropoff_type_0 = OrderDropoffType0.from_dict(data)
+                dropoff_type_0 = OrderSnapshotDropoffType0.from_dict(data)
 
                 return dropoff_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | OrderDropoffType0, data)
+            return cast(None | OrderSnapshotDropoffType0, data)
 
         dropoff = _parse_dropoff(d.pop("dropoff"))
 
@@ -381,16 +388,16 @@ class OrderStatusChanged:
             data: object,
         ) -> (
             None
-            | OrderRejectionReasonType1
-            | OrderRejectionReasonType2Type1
-            | OrderRejectionReasonType3Type1
+            | OrderSnapshotRejectionReasonType1
+            | OrderSnapshotRejectionReasonType2Type1
+            | OrderSnapshotRejectionReasonType3Type1
         ):
             if data is None:
                 return data
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                rejection_reason_type_1 = OrderRejectionReasonType1(data)
+                rejection_reason_type_1 = OrderSnapshotRejectionReasonType1(data)
 
                 return rejection_reason_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -398,7 +405,9 @@ class OrderStatusChanged:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                rejection_reason_type_2_type_1 = OrderRejectionReasonType2Type1(data)
+                rejection_reason_type_2_type_1 = OrderSnapshotRejectionReasonType2Type1(
+                    data
+                )
 
                 return rejection_reason_type_2_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
@@ -406,16 +415,18 @@ class OrderStatusChanged:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                rejection_reason_type_3_type_1 = OrderRejectionReasonType3Type1(data)
+                rejection_reason_type_3_type_1 = OrderSnapshotRejectionReasonType3Type1(
+                    data
+                )
 
                 return rejection_reason_type_3_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
             return cast(
                 None
-                | OrderRejectionReasonType1
-                | OrderRejectionReasonType2Type1
-                | OrderRejectionReasonType3Type1,
+                | OrderSnapshotRejectionReasonType1
+                | OrderSnapshotRejectionReasonType2Type1
+                | OrderSnapshotRejectionReasonType3Type1,
                 data,
             )
 

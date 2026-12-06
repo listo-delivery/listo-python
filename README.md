@@ -126,7 +126,8 @@ never part of an error message.
 ## Idempotency
 
 The operations whose schema declares the `Idempotency-Key` header (create and refund a
-delivery, create a store, reactivate and cancel a store plan) always send it: yours when
+delivery, create a store, reactivate and cancel a store plan, accept and reject an order)
+always send it: yours when
 you pass `idempotency_key=`, otherwise a fresh UUID v4 for that call, reused only by that
 call's own retries. A key that is empty or only whitespace raises `ValueError`, and one
 that is not a `str` raises `TypeError`, both before any request. No other operation

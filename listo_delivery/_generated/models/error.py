@@ -1,10 +1,16 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, Self, TypeVar, cast
+from typing import TYPE_CHECKING, Any, Self, TypeVar, cast
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
+
+from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.error_details import ErrorDetails
+
 
 T = TypeVar("T", bound="Error")
 
@@ -38,6 +44,10 @@ class Error:
                 response header. Quote it to support, and filter
                 `GET /v1/request_logs` by it.
                  Example: 0b1f6c9a-7e2d-4c53-9a41-5d8e3f2a6b10.
+            details (ErrorDetails | Unset): Facts to branch on, present only on the codes whose page says so and
+                absent from every other error. `order_not_pending` carries the
+                order's current `status`, so a call you repeated, or whose answer
+                you lost, tells you where the order is now.
     """
 
     code: str
@@ -46,6 +56,7 @@ class Error:
     retryable: bool
     doc_url: str
     request_id: str
+    details: ErrorDetails | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -62,6 +73,10 @@ class Error:
 
         request_id = self.request_id
 
+        details: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.details, Unset):
+            details = self.details.to_dict()
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -74,11 +89,15 @@ class Error:
                 "request_id": request_id,
             }
         )
+        if details is not UNSET:
+            field_dict["details"] = details
 
         return field_dict
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.error_details import ErrorDetails
+
         d = dict(src_dict)
         code = d.pop("code")
 
@@ -97,6 +116,13 @@ class Error:
 
         request_id = d.pop("request_id")
 
+        _details = d.pop("details", UNSET)
+        details: ErrorDetails | Unset
+        if isinstance(_details, Unset):
+            details = UNSET
+        else:
+            details = ErrorDetails.from_dict(_details)
+
         error = cls(
             code=code,
             message=message,
@@ -104,6 +130,7 @@ class Error:
             retryable=retryable,
             doc_url=doc_url,
             request_id=request_id,
+            details=details,
         )
 
         error.additional_properties = d

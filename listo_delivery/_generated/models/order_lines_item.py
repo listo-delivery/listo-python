@@ -13,6 +13,11 @@ T = TypeVar("T", bound="OrderLinesItem")
 class OrderLinesItem:
     """
     Attributes:
+        id (str): The line's id, `oln_` prefixed. It names this line and no other
+            for as long as the order exists, however lines are added or
+            removed around it, so it is what you send as
+            `out_of_stock_lines` when you reject an order.
+             Example: oln_4f9c2a77b1d04e3aa6c1e0d2.
         name (str): The dish's name as it was when the order was placed. Example: Taco al pastor.
         quantity (int):  Example: 3.
         options (list[str]): What the customer chose on the dish, one string per question,
@@ -39,6 +44,7 @@ class OrderLinesItem:
              Example: 0.
     """
 
+    id: str
     name: str
     quantity: int
     options: list[str]
@@ -50,6 +56,8 @@ class OrderLinesItem:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        id = self.id
+
         name = self.name
 
         quantity = self.quantity
@@ -71,6 +79,7 @@ class OrderLinesItem:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "id": id,
                 "name": name,
                 "quantity": quantity,
                 "options": options,
@@ -87,6 +96,8 @@ class OrderLinesItem:
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
         d = dict(src_dict)
+        id = d.pop("id")
+
         name = d.pop("name")
 
         quantity = d.pop("quantity")
@@ -109,6 +120,7 @@ class OrderLinesItem:
         offer_discount_cents = d.pop("offer_discount_cents")
 
         order_lines_item = cls(
+            id=id,
             name=name,
             quantity=quantity,
             options=options,

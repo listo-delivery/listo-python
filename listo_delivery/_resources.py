@@ -6,6 +6,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from ._generated.models import (
+    AcceptOrderRequest,
     Balance,
     CancelDeliveryRequest,
     CardOnboardingLink,
@@ -28,6 +29,7 @@ from ._generated.models import (
     Ping,
     Quote,
     RefundDeliveryRequest,
+    RejectOrderRequest,
     RequestLogDetail,
     RequestLogList,
     RescheduleDeliveryRequest,
@@ -46,6 +48,16 @@ from ._operation import Operation, Resource
 from .events import UnknownEvent, parse_event_page, parse_event_response
 
 OPERATIONS: dict[str, Operation] = {
+    "acceptOrder": Operation(
+        operation_id="acceptOrder",
+        method="POST",
+        path="/v1/orders/{order_id}/acceptance",
+        path_params=("order_id",),
+        has_body=True,
+        body_required=False,
+        idempotent=True,
+        parse=Order.from_dict,
+    ),
     "cancelDelivery": Operation(
         operation_id="cancelDelivery",
         method="POST",
@@ -376,6 +388,16 @@ OPERATIONS: dict[str, Operation] = {
         idempotent=True,
         parse=Delivery.from_dict,
     ),
+    "rejectOrder": Operation(
+        operation_id="rejectOrder",
+        method="POST",
+        path="/v1/orders/{order_id}/rejection",
+        path_params=("order_id",),
+        has_body=True,
+        body_required=True,
+        idempotent=True,
+        parse=Order.from_dict,
+    ),
     "rescheduleDelivery": Operation(
         operation_id="rescheduleDelivery",
         method="PATCH",
@@ -603,9 +625,33 @@ class LedgerResource(Resource):
 class OrdersResource(Resource):
     """Operations under ``client.orders``."""
 
+    def accept(
+        self,
+        order_id: str,
+        body: AcceptOrderRequest | Mapping[str, Any] | None = None,
+        *,
+        idempotency_key: str | None = None,
+    ) -> Order:
+        """Accept an order (``POST /v1/orders/{order_id}/acceptance``)."""
+        return self._client._execute(
+            OPERATIONS["acceptOrder"], (order_id,), body, None, idempotency_key
+        )
+
     def list(self, query: Mapping[str, Any] | None = None) -> OrderList:
         """List orders (``GET /v1/orders``)."""
         return self._client._execute(OPERATIONS["listOrders"], (), None, query, None)
+
+    def reject(
+        self,
+        order_id: str,
+        body: RejectOrderRequest | Mapping[str, Any],
+        *,
+        idempotency_key: str | None = None,
+    ) -> Order:
+        """Reject an order (``POST /v1/orders/{order_id}/rejection``)."""
+        return self._client._execute(
+            OPERATIONS["rejectOrder"], (order_id,), body, None, idempotency_key
+        )
 
     def retrieve(self, id: str) -> Order:
         """Get an order (``GET /v1/orders/{id}``)."""
