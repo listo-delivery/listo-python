@@ -7,6 +7,7 @@ from enum import StrEnum
 class StoreDefaultFeeSplitMode(StrEnum):
     BUSINESS_AMOUNT = "business_amount"
     CUSTOMER_AMOUNT = "customer_amount"
+    DISTANCE = "distance"
     PERCENT = "percent"
 
     def __str__(self) -> str:

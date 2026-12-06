@@ -27,6 +27,11 @@ class Store:
 
         Attributes:
             id (str): The store id, `st_` prefixed. Example: st_4bR8kM2wQ7xT1nV5cZ9pLdYe.
+            branch_of (None | str): When this store shares an account with other stores of yours, the
+                `st_` id of the first of them (the one with the lowest id); `null`
+                for that first store itself and for a store that is alone in its
+                account. Stores that share an account share its menu, balance and
+                owner login. You create one with `branch_of` on `POST /v1/stores`.
             external_id (None | str): Your own reference for this location, if you sent one. Unique per
                 key world, and filterable on the list, so you can reconcile against
                 your own store book without storing our ids.
@@ -63,14 +68,24 @@ class Store:
                 by `default_business_fee_share`; `business_amount` means the store
                 covers up to `default_fee_split_amount_cents` of it and the customer
                 pays the rest; `customer_amount` is the mirror, the customer paying
-                up to that amount and the store covering the rest.
+                up to that amount and the store covering the rest. `distance` means
+                the restaurant set delivery by distance in its own Listo console
+                (a store with the full console can): the customer pays an amount
+                that depends on how far the trip is, and the store covers the rest.
+                In `distance` mode `default_business_fee_share` and
+                `default_fee_split_amount_cents` are not the split in force, and
+                the table itself is not published. Treat it as set by the
+                restaurant. Sending `default_business_fee_share` on the store
+                replaces it with that percent, and a split on a delivery overrides
+                it for that delivery. You can never send `distance` yourself.
 
                 Read-only. It is set by the restaurant in its own Listo console, and
                 sending `default_business_fee_share` on a create or an update moves
                 the store back to `percent`.
             default_fee_split_amount_cents (int | None): The amount the two amount modes divide the fee by, in cents. Null
                 in
-                `percent` mode, and never null in either amount mode. Read-only.
+                `percent` and `distance` mode, and never null in either amount mode.
+                Read-only.
             access_tier (StoreAccessTier): How much of Listo the store itself uses. An `api_only` store's
                 deliveries spend your balance, and a `wallet` or `full` store's
                 spend its own; `billing` says which. Writable on create and update
@@ -126,6 +141,7 @@ class Store:
     """
 
     id: str
+    branch_of: None | str
     external_id: None | str
     name: str
     phone: str
@@ -153,6 +169,9 @@ class Store:
         from ..models.store_plan_type_0 import StorePlanType0
 
         id = self.id
+
+        branch_of: None | str
+        branch_of = self.branch_of
 
         external_id: None | str
         external_id = self.external_id
@@ -213,6 +232,7 @@ class Store:
         field_dict.update(
             {
                 "id": id,
+                "branch_of": branch_of,
                 "external_id": external_id,
                 "name": name,
                 "phone": phone,
@@ -246,6 +266,13 @@ class Store:
 
         d = dict(src_dict)
         id = d.pop("id")
+
+        def _parse_branch_of(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        branch_of = _parse_branch_of(d.pop("branch_of"))
 
         def _parse_external_id(data: object) -> None | str:
             if data is None:
@@ -351,6 +378,7 @@ class Store:
 
         store = cls(
             id=id,
+            branch_of=branch_of,
             external_id=external_id,
             name=name,
             phone=phone,

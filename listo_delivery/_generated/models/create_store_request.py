@@ -34,6 +34,14 @@ class CreateStoreRequest:
         markup_cents (int | Unset): Your markup on each delivery, in centavos, up to 1000000.
         external_id (str | Unset): Your own reference for this location.
         owner_email (str | Unset): The restaurant owner to invite, for a store with a console.
+        branch_of (str | Unset): The `st_` id of one of your stores, in the mode of your key. The new
+            store joins that store's account instead of getting one of its own.
+            Every store of that account must be yours. The new store gets the
+            `access_tier` you send (or, on self-serve pricing, the tier its own
+            add-ons give it), whatever the other stores of the account hold. Not
+            stored: the store object's own `branch_of` is how you read the
+            grouping back.
+             Example: st_4bR8kM2wQ7xT1nV5cZ9pLdYe.
     """
 
     name: str
@@ -49,6 +57,7 @@ class CreateStoreRequest:
     markup_cents: int | Unset = UNSET
     external_id: str | Unset = UNSET
     owner_email: str | Unset = UNSET
+    branch_of: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -80,6 +89,8 @@ class CreateStoreRequest:
 
         owner_email = self.owner_email
 
+        branch_of = self.branch_of
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -109,6 +120,8 @@ class CreateStoreRequest:
             field_dict["external_id"] = external_id
         if owner_email is not UNSET:
             field_dict["owner_email"] = owner_email
+        if branch_of is not UNSET:
+            field_dict["branch_of"] = branch_of
 
         return field_dict
 
@@ -146,6 +159,8 @@ class CreateStoreRequest:
 
         owner_email = d.pop("owner_email", UNSET)
 
+        branch_of = d.pop("branch_of", UNSET)
+
         create_store_request = cls(
             name=name,
             phone=phone,
@@ -160,6 +175,7 @@ class CreateStoreRequest:
             markup_cents=markup_cents,
             external_id=external_id,
             owner_email=owner_email,
+            branch_of=branch_of,
         )
 
         create_store_request.additional_properties = d
