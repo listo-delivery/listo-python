@@ -115,6 +115,14 @@ def sync_detailed(
     delivery stays at `no_courier`, the attempt is recorded, and nothing is
     charged.
 
+    While the courier network is closed in the store's area, a retry is
+    refused with `409 courier_network_closed` and the delivery stays at
+    `no_courier`. `error.message` names the closure and the reopening, as
+    an ISO 8601 instant in the store's own time zone. It is not
+    `retryable`: the identical request fails until the network reopens, so
+    retry at that time. There is no `Retry-After` header on it, and nothing
+    is charged.
+
     Args:
         delivery_id (str):
         body (RetryDeliveryRequest | Unset): Optional. Send a body only to change the courier
@@ -177,6 +185,14 @@ def sync(
     delivery stays at `no_courier`, the attempt is recorded, and nothing is
     charged.
 
+    While the courier network is closed in the store's area, a retry is
+    refused with `409 courier_network_closed` and the delivery stays at
+    `no_courier`. `error.message` names the closure and the reopening, as
+    an ISO 8601 instant in the store's own time zone. It is not
+    `retryable`: the identical request fails until the network reopens, so
+    retry at that time. There is no `Retry-After` header on it, and nothing
+    is charged.
+
     Args:
         delivery_id (str):
         body (RetryDeliveryRequest | Unset): Optional. Send a body only to change the courier
@@ -233,6 +249,14 @@ async def asyncio_detailed(
     the code the quote and the create give the same fact. It is final: the
     delivery stays at `no_courier`, the attempt is recorded, and nothing is
     charged.
+
+    While the courier network is closed in the store's area, a retry is
+    refused with `409 courier_network_closed` and the delivery stays at
+    `no_courier`. `error.message` names the closure and the reopening, as
+    an ISO 8601 instant in the store's own time zone. It is not
+    `retryable`: the identical request fails until the network reopens, so
+    retry at that time. There is no `Retry-After` header on it, and nothing
+    is charged.
 
     Args:
         delivery_id (str):
@@ -293,6 +317,14 @@ async def asyncio(
     the code the quote and the create give the same fact. It is final: the
     delivery stays at `no_courier`, the attempt is recorded, and nothing is
     charged.
+
+    While the courier network is closed in the store's area, a retry is
+    refused with `409 courier_network_closed` and the delivery stays at
+    `no_courier`. `error.message` names the closure and the reopening, as
+    an ISO 8601 instant in the store's own time zone. It is not
+    `retryable`: the identical request fails until the network reopens, so
+    retry at that time. There is no `Retry-After` header on it, and nothing
+    is charged.
 
     Args:
         delivery_id (str):

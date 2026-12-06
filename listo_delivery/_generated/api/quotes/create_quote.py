@@ -195,6 +195,18 @@ def sync_detailed(
     fails until the plan is paid or restarted, or the cycle renews. See
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing).
 
+    While the courier network is closed in the store's area (a closure
+    Listo announces ahead, such as Christmas Eve and New Year's Eve), a
+    quote for a pickup now, or for a `pickup_ready_at` inside the closure,
+    is refused with `409 courier_network_closed` and nothing is priced.
+    `error.message` names the closure and the reopening, as an ISO 8601
+    instant in the store's own time zone. It is not `retryable`, which
+    here means a retry right now: the identical call fails until the
+    network reopens, so wait for that time instead of polling. There is no
+    `Retry-After` header on it. A `pickup_ready_at` at or after the
+    reopening is accepted while the closure runs, and a store in test mode
+    is never refused.
+
     A `prepaid` or `card` order, or a quote with no `payment_method` (which
     is judged as `prepaid`, because only a prepaid delivery can book it),
     whose `order_value_cents` is above the store's limit for that payment
@@ -337,6 +349,18 @@ def sync(
     fails until the plan is paid or restarted, or the cycle renews. See
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing).
 
+    While the courier network is closed in the store's area (a closure
+    Listo announces ahead, such as Christmas Eve and New Year's Eve), a
+    quote for a pickup now, or for a `pickup_ready_at` inside the closure,
+    is refused with `409 courier_network_closed` and nothing is priced.
+    `error.message` names the closure and the reopening, as an ISO 8601
+    instant in the store's own time zone. It is not `retryable`, which
+    here means a retry right now: the identical call fails until the
+    network reopens, so wait for that time instead of polling. There is no
+    `Retry-After` header on it. A `pickup_ready_at` at or after the
+    reopening is accepted while the closure runs, and a store in test mode
+    is never refused.
+
     A `prepaid` or `card` order, or a quote with no `payment_method` (which
     is judged as `prepaid`, because only a prepaid delivery can book it),
     whose `order_value_cents` is above the store's limit for that payment
@@ -473,6 +497,18 @@ async def asyncio_detailed(
     request couriers right now. It is not `retryable`: the identical call
     fails until the plan is paid or restarted, or the cycle renews. See
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing).
+
+    While the courier network is closed in the store's area (a closure
+    Listo announces ahead, such as Christmas Eve and New Year's Eve), a
+    quote for a pickup now, or for a `pickup_ready_at` inside the closure,
+    is refused with `409 courier_network_closed` and nothing is priced.
+    `error.message` names the closure and the reopening, as an ISO 8601
+    instant in the store's own time zone. It is not `retryable`, which
+    here means a retry right now: the identical call fails until the
+    network reopens, so wait for that time instead of polling. There is no
+    `Retry-After` header on it. A `pickup_ready_at` at or after the
+    reopening is accepted while the closure runs, and a store in test mode
+    is never refused.
 
     A `prepaid` or `card` order, or a quote with no `payment_method` (which
     is judged as `prepaid`, because only a prepaid delivery can book it),
@@ -613,6 +649,18 @@ async def asyncio(
     request couriers right now. It is not `retryable`: the identical call
     fails until the plan is paid or restarted, or the cycle renews. See
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing).
+
+    While the courier network is closed in the store's area (a closure
+    Listo announces ahead, such as Christmas Eve and New Year's Eve), a
+    quote for a pickup now, or for a `pickup_ready_at` inside the closure,
+    is refused with `409 courier_network_closed` and nothing is priced.
+    `error.message` names the closure and the reopening, as an ISO 8601
+    instant in the store's own time zone. It is not `retryable`, which
+    here means a retry right now: the identical call fails until the
+    network reopens, so wait for that time instead of polling. There is no
+    `Retry-After` header on it. A `pickup_ready_at` at or after the
+    reopening is accepted while the closure runs, and a store in test mode
+    is never refused.
 
     A `prepaid` or `card` order, or a quote with no `payment_method` (which
     is judged as `prepaid`, because only a prepaid delivery can book it),

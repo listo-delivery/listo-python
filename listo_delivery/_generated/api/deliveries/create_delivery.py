@@ -260,6 +260,20 @@ def sync_detailed(
     is not `retryable`. See
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing).
 
+    While the courier network is closed in the store's area (a closure
+    Listo announces ahead, such as Christmas Eve and New Year's Eve), a
+    create for a pickup now, or for a `pickup_ready_at` inside the closure,
+    is refused with `409 courier_network_closed`, and nothing is
+    dispatched or debited. `error.message` names the closure and the
+    reopening, as an ISO 8601 instant in the store's own time zone. It is
+    not `retryable`, which here means a retry right now: the identical
+    request fails until the network reopens, so wait for that time instead
+    of polling. There is no `Retry-After` header on it. A
+    `pickup_ready_at` at or after the reopening is accepted while the
+    closure runs, and a store in test mode is never refused. Nothing was
+    recorded under the `Idempotency-Key`, so the same key creates the order
+    once the network is open.
+
     A card create (`payment_method: card`) at a store of an account on
     self-serve pricing whose `card_payments` add-on is off is refused with
     `402 add_on_required`, `error.param` `payment_method`, and nothing is
@@ -485,6 +499,20 @@ def sync(
     is not `retryable`. See
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing).
 
+    While the courier network is closed in the store's area (a closure
+    Listo announces ahead, such as Christmas Eve and New Year's Eve), a
+    create for a pickup now, or for a `pickup_ready_at` inside the closure,
+    is refused with `409 courier_network_closed`, and nothing is
+    dispatched or debited. `error.message` names the closure and the
+    reopening, as an ISO 8601 instant in the store's own time zone. It is
+    not `retryable`, which here means a retry right now: the identical
+    request fails until the network reopens, so wait for that time instead
+    of polling. There is no `Retry-After` header on it. A
+    `pickup_ready_at` at or after the reopening is accepted while the
+    closure runs, and a store in test mode is never refused. Nothing was
+    recorded under the `Idempotency-Key`, so the same key creates the order
+    once the network is open.
+
     A card create (`payment_method: card`) at a store of an account on
     self-serve pricing whose `card_payments` add-on is off is refused with
     `402 add_on_required`, `error.param` `payment_method`, and nothing is
@@ -704,6 +732,20 @@ async def asyncio_detailed(
     or a store that cannot request couriers right now), and it
     is not `retryable`. See
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing).
+
+    While the courier network is closed in the store's area (a closure
+    Listo announces ahead, such as Christmas Eve and New Year's Eve), a
+    create for a pickup now, or for a `pickup_ready_at` inside the closure,
+    is refused with `409 courier_network_closed`, and nothing is
+    dispatched or debited. `error.message` names the closure and the
+    reopening, as an ISO 8601 instant in the store's own time zone. It is
+    not `retryable`, which here means a retry right now: the identical
+    request fails until the network reopens, so wait for that time instead
+    of polling. There is no `Retry-After` header on it. A
+    `pickup_ready_at` at or after the reopening is accepted while the
+    closure runs, and a store in test mode is never refused. Nothing was
+    recorded under the `Idempotency-Key`, so the same key creates the order
+    once the network is open.
 
     A card create (`payment_method: card`) at a store of an account on
     self-serve pricing whose `card_payments` add-on is off is refused with
@@ -927,6 +969,20 @@ async def asyncio(
     or a store that cannot request couriers right now), and it
     is not `retryable`. See
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing).
+
+    While the courier network is closed in the store's area (a closure
+    Listo announces ahead, such as Christmas Eve and New Year's Eve), a
+    create for a pickup now, or for a `pickup_ready_at` inside the closure,
+    is refused with `409 courier_network_closed`, and nothing is
+    dispatched or debited. `error.message` names the closure and the
+    reopening, as an ISO 8601 instant in the store's own time zone. It is
+    not `retryable`, which here means a retry right now: the identical
+    request fails until the network reopens, so wait for that time instead
+    of polling. There is no `Retry-After` header on it. A
+    `pickup_ready_at` at or after the reopening is accepted while the
+    closure runs, and a store in test mode is never refused. Nothing was
+    recorded under the `Idempotency-Key`, so the same key creates the order
+    once the network is open.
 
     A card create (`payment_method: card`) at a store of an account on
     self-serve pricing whose `card_payments` add-on is off is refused with

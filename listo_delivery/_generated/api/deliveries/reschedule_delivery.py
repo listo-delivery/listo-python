@@ -107,6 +107,15 @@ def sync_detailed(
     immediately. Once the delivery has left that status the window is fixed
     and this is a `409 not_reschedulable`.
 
+    While the courier network is closed in the store's area, moving the
+    pickup to a time inside the closure, or sending `now`, is refused with
+    `409 courier_network_closed`, and the delivery is left as it was.
+    `error.message` names the closure and the reopening, as an ISO 8601
+    instant in the store's own time zone. It is not `retryable`: the
+    identical request fails until the network reopens. A `pickup_ready_at`
+    at or after the reopening is accepted. Changing only `dropoff.notes` is
+    never refused for it.
+
     `dropoff.notes` is the one thing you can still tell a courier after the
     order is out: a corrected phone number, a gate they will not find. Up
     to 280 characters, the same ceiling the create enforces; a longer one
@@ -186,6 +195,15 @@ def sync(
     immediately. Once the delivery has left that status the window is fixed
     and this is a `409 not_reschedulable`.
 
+    While the courier network is closed in the store's area, moving the
+    pickup to a time inside the closure, or sending `now`, is refused with
+    `409 courier_network_closed`, and the delivery is left as it was.
+    `error.message` names the closure and the reopening, as an ISO 8601
+    instant in the store's own time zone. It is not `retryable`: the
+    identical request fails until the network reopens. A `pickup_ready_at`
+    at or after the reopening is accepted. Changing only `dropoff.notes` is
+    never refused for it.
+
     `dropoff.notes` is the one thing you can still tell a courier after the
     order is out: a corrected phone number, a gate they will not find. Up
     to 280 characters, the same ceiling the create enforces; a longer one
@@ -259,6 +277,15 @@ async def asyncio_detailed(
     `scheduled`, and passing the literal string `now` dispatches
     immediately. Once the delivery has left that status the window is fixed
     and this is a `409 not_reschedulable`.
+
+    While the courier network is closed in the store's area, moving the
+    pickup to a time inside the closure, or sending `now`, is refused with
+    `409 courier_network_closed`, and the delivery is left as it was.
+    `error.message` names the closure and the reopening, as an ISO 8601
+    instant in the store's own time zone. It is not `retryable`: the
+    identical request fails until the network reopens. A `pickup_ready_at`
+    at or after the reopening is accepted. Changing only `dropoff.notes` is
+    never refused for it.
 
     `dropoff.notes` is the one thing you can still tell a courier after the
     order is out: a corrected phone number, a gate they will not find. Up
@@ -336,6 +363,15 @@ async def asyncio(
     `scheduled`, and passing the literal string `now` dispatches
     immediately. Once the delivery has left that status the window is fixed
     and this is a `409 not_reschedulable`.
+
+    While the courier network is closed in the store's area, moving the
+    pickup to a time inside the closure, or sending `now`, is refused with
+    `409 courier_network_closed`, and the delivery is left as it was.
+    `error.message` names the closure and the reopening, as an ISO 8601
+    instant in the store's own time zone. It is not `retryable`: the
+    identical request fails until the network reopens. A `pickup_ready_at`
+    at or after the reopening is accepted. Changing only `dropoff.notes` is
+    never refused for it.
 
     `dropoff.notes` is the one thing you can still tell a courier after the
     order is out: a corrected phone number, a gate they will not find. Up
