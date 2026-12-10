@@ -28,6 +28,11 @@ class StoreUpdatedEvent:
             with `branch_of` optional. It is the `data` of `store.updated` and
             `store.connected`.
 
+            `menu_editable` in an event is its value when the event was recorded, not
+            the store's value now: read the store (`GET /v1/stores/{id}`) for the
+            current answer. A store event recorded before the menu routes is returned
+            unchanged too, so it has no `menu_editable`.
+
             A store event recorded before release 1.56.0 is returned unchanged (the
             event list, the fetch and a resend deliver the stored event), so it has
             no `branch_of`. That says nothing about whether the store shared an

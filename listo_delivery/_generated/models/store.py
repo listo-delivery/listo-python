@@ -138,6 +138,19 @@ class Store:
                 (prepaid and card) or `cash_over_cap` (cash). The limits can change
                 without a `store.updated` event, for example during a special limit,
                 so read them from the store when you need them.
+            menu_editable (bool): Whether this store is eligible for menu writes by its owner and its
+                account: `POST /v1/stores/{id}/products` and `/product_updates`. It is
+                true for a store of a restaurant account your integration created, and
+                for one that connected to you whose owner turned on the setting that
+                lets you edit its menu and stock and whose every branch is yours. It
+                is false when the account also holds a venue that is not yours, when a
+                connected restaurant's owner has not allowed it, or when the
+                restaurant does not have the menu feature. It does not promise that a
+                write is accepted: each write still checks your key (a read-only key is
+                refused with `403 read_only_key`) and the register (a branch whose menu
+                comes from its register, or a field the register owns, is refused with
+                `menu_managed_by_register`). Reading the menu never needs it. A store
+                whose owner changes the setting gets a `store.updated` event.
     """
 
     id: str
@@ -162,6 +175,7 @@ class Store:
     plan: None | StorePlanType0
     add_ons: None | StoreAddOnsType0
     order_value_limits: StoreOrderValueLimits
+    menu_editable: bool
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -227,6 +241,8 @@ class Store:
 
         order_value_limits = self.order_value_limits.to_dict()
 
+        menu_editable = self.menu_editable
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -253,6 +269,7 @@ class Store:
                 "plan": plan,
                 "add_ons": add_ons,
                 "order_value_limits": order_value_limits,
+                "menu_editable": menu_editable,
             }
         )
 
@@ -376,6 +393,8 @@ class Store:
             d.pop("order_value_limits")
         )
 
+        menu_editable = d.pop("menu_editable")
+
         store = cls(
             id=id,
             branch_of=branch_of,
@@ -399,6 +418,7 @@ class Store:
             plan=plan,
             add_ons=add_ons,
             order_value_limits=order_value_limits,
+            menu_editable=menu_editable,
         )
 
         store.additional_properties = d

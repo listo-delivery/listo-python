@@ -11,10 +11,12 @@ from ._generated.models import (
     CancelDeliveryRequest,
     CardOnboardingLink,
     CardStatus,
+    CategoryList,
     ConnectRequest,
     CreateConnectRequestRequest,
     CreateConnectionRequest,
     CreateDeliveryRequest,
+    CreateProductsRequest,
     CreateQuoteRequest,
     CreateStoreOwnerRequest,
     CreateStoreRequest,
@@ -23,10 +25,12 @@ from ._generated.models import (
     DeliveryList,
     EventList,
     LedgerEntryList,
+    MenuWriteResult,
     Order,
     OrderList,
     OwnerInvitation,
     Ping,
+    ProductList,
     Quote,
     RefundDeliveryRequest,
     RejectOrderRequest,
@@ -38,6 +42,7 @@ from ._generated.models import (
     Store,
     StoreBalance,
     StoreList,
+    UpdateProductsRequest,
     UpdateStoreRequest,
     WebhookDeliveryList,
     Withdrawal,
@@ -157,6 +162,16 @@ OPERATIONS: dict[str, Operation] = {
         body_required=True,
         idempotent=False,
         parse=OwnerInvitation.from_dict,
+    ),
+    "createStoreProducts": Operation(
+        operation_id="createStoreProducts",
+        method="POST",
+        path="/v1/stores/{store_id}/products",
+        path_params=("store_id",),
+        has_body=True,
+        body_required=True,
+        idempotent=True,
+        parse=MenuWriteResult.from_dict,
     ),
     "createWithdrawal": Operation(
         operation_id="createWithdrawal",
@@ -318,6 +333,16 @@ OPERATIONS: dict[str, Operation] = {
         idempotent=False,
         parse=RequestLogList.from_dict,
     ),
+    "listStoreCategories": Operation(
+        operation_id="listStoreCategories",
+        method="GET",
+        path="/v1/stores/{store_id}/categories",
+        path_params=("store_id",),
+        has_body=False,
+        body_required=False,
+        idempotent=False,
+        parse=CategoryList.from_dict,
+    ),
     "listStoreLedgerEntries": Operation(
         operation_id="listStoreLedgerEntries",
         method="GET",
@@ -327,6 +352,16 @@ OPERATIONS: dict[str, Operation] = {
         body_required=False,
         idempotent=False,
         parse=LedgerEntryList.from_dict,
+    ),
+    "listStoreProducts": Operation(
+        operation_id="listStoreProducts",
+        method="GET",
+        path="/v1/stores/{store_id}/products",
+        path_params=("store_id",),
+        has_body=False,
+        body_required=False,
+        idempotent=False,
+        parse=ProductList.from_dict,
     ),
     "listStores": Operation(
         operation_id="listStores",
@@ -458,6 +493,16 @@ OPERATIONS: dict[str, Operation] = {
         idempotent=False,
         parse=Store.from_dict,
     ),
+    "updateStoreProducts": Operation(
+        operation_id="updateStoreProducts",
+        method="POST",
+        path="/v1/stores/{store_id}/product_updates",
+        path_params=("store_id",),
+        has_body=True,
+        body_required=True,
+        idempotent=True,
+        parse=MenuWriteResult.from_dict,
+    ),
 }
 
 
@@ -498,6 +543,18 @@ class CardOnboardingResource(Resource):
         """Read a store's card readiness (``GET /v1/stores/{store_id}/stripe_status``)."""
         return self._client._execute(
             OPERATIONS["getStoreCardStatus"], (store_id,), None, None, None
+        )
+
+
+class CategoriesResource(Resource):
+    """Operations under ``client.categories``."""
+
+    def list_for_store(
+        self, store_id: str, query: Mapping[str, Any] | None = None
+    ) -> CategoryList:
+        """List a store's menu sections (``GET /v1/stores/{store_id}/categories``)."""
+        return self._client._execute(
+            OPERATIONS["listStoreCategories"], (store_id,), None, query, None
         )
 
 
@@ -658,6 +715,42 @@ class OrdersResource(Resource):
         return self._client._execute(OPERATIONS["getOrder"], (id,), None, None, None)
 
 
+class ProductsResource(Resource):
+    """Operations under ``client.products``."""
+
+    def create_for_store(
+        self,
+        store_id: str,
+        body: CreateProductsRequest | Mapping[str, Any],
+        *,
+        idempotency_key: str | None = None,
+    ) -> MenuWriteResult:
+        """Create dishes (``POST /v1/stores/{store_id}/products``)."""
+        return self._client._execute(
+            OPERATIONS["createStoreProducts"], (store_id,), body, None, idempotency_key
+        )
+
+    def list_for_store(
+        self, store_id: str, query: Mapping[str, Any] | None = None
+    ) -> ProductList:
+        """List a store's dishes (``GET /v1/stores/{store_id}/products``)."""
+        return self._client._execute(
+            OPERATIONS["listStoreProducts"], (store_id,), None, query, None
+        )
+
+    def update_for_store(
+        self,
+        store_id: str,
+        body: UpdateProductsRequest | Mapping[str, Any],
+        *,
+        idempotency_key: str | None = None,
+    ) -> MenuWriteResult:
+        """Change dishes and stock (``POST /v1/stores/{store_id}/product_updates``)."""
+        return self._client._execute(
+            OPERATIONS["updateStoreProducts"], (store_id,), body, None, idempotency_key
+        )
+
+
 class QuotesResource(Resource):
     """Operations under ``client.quotes``."""
 
@@ -794,12 +887,14 @@ class RootOperations:
 RESOURCES: dict[str, type[Resource]] = {
     "balance": BalanceResource,
     "card_onboarding": CardOnboardingResource,
+    "categories": CategoriesResource,
     "connect_requests": ConnectRequestsResource,
     "connections": ConnectionsResource,
     "deliveries": DeliveriesResource,
     "events": EventsResource,
     "ledger": LedgerResource,
     "orders": OrdersResource,
+    "products": ProductsResource,
     "quotes": QuotesResource,
     "request_logs": RequestLogsResource,
     "stores": StoresResource,

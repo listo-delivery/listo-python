@@ -8,6 +8,8 @@ from .cancel_delivery_request_reason import CancelDeliveryRequestReason
 from .card_onboarding_link import CardOnboardingLink
 from .card_status import CardStatus
 from .card_status_status import CardStatusStatus
+from .category import Category
+from .category_list import CategoryList
 from .connect_request import ConnectRequest
 from .courier_ping import CourierPing
 from .courier_ping_location import CourierPingLocation
@@ -20,6 +22,9 @@ from .create_delivery_request_payment_method import CreateDeliveryRequestPayment
 from .create_delivery_request_simulate import CreateDeliveryRequestSimulate
 from .create_delivery_request_vehicle import CreateDeliveryRequestVehicle
 from .create_delivery_request_verification import CreateDeliveryRequestVerification
+from .create_product_item import CreateProductItem
+from .create_product_item_pause import CreateProductItemPause
+from .create_products_request import CreateProductsRequest
 from .create_quote_request import CreateQuoteRequest
 from .create_quote_request_dropoff import CreateQuoteRequestDropoff
 from .create_quote_request_payment_method import CreateQuoteRequestPaymentMethod
@@ -112,6 +117,11 @@ from .manifest_item_size_type_1 import ManifestItemSizeType1
 from .manifest_item_size_type_2_type_1 import ManifestItemSizeType2Type1
 from .manifest_item_size_type_3_type_1 import ManifestItemSizeType3Type1
 from .manifest_type_0 import ManifestType0
+from .menu_item_result import MenuItemResult
+from .menu_item_result_error_type_0 import MenuItemResultErrorType0
+from .menu_item_result_error_type_0_details import MenuItemResultErrorType0Details
+from .menu_item_result_status import MenuItemResultStatus
+from .menu_write_result import MenuWriteResult
 from .order import Order
 from .order_currency import OrderCurrency
 from .order_customer import OrderCustomer
@@ -161,6 +171,14 @@ from .owner_invitation import OwnerInvitation
 from .ping import Ping
 from .ping_mode import PingMode
 from .ping_partner import PingPartner
+from .product import Product
+from .product_list import ProductList
+from .product_menu import ProductMenu
+from .product_pause_type_0 import ProductPauseType0
+from .product_pause_type_0_mode import ProductPauseType0Mode
+from .product_pause_type_0_set_by import ProductPauseType0SetBy
+from .product_sale_type_0 import ProductSaleType0
+from .product_sale_type_0_state import ProductSaleType0State
 from .quote import Quote
 from .quote_currency import QuoteCurrency
 from .quote_vehicle import QuoteVehicle
@@ -212,6 +230,12 @@ from .store_plan_type_0_paid_by import StorePlanType0PaidBy
 from .store_plan_type_0_status import StorePlanType0Status
 from .store_updated_event import StoreUpdatedEvent
 from .store_updated_event_type import StoreUpdatedEventType
+from .update_product_item import UpdateProductItem
+from .update_product_item_pause_type_1 import UpdateProductItemPauseType1
+from .update_product_item_pause_type_2_type_1 import UpdateProductItemPauseType2Type1
+from .update_product_item_pause_type_3_type_1 import UpdateProductItemPauseType3Type1
+from .update_product_item_sale_type_0 import UpdateProductItemSaleType0
+from .update_products_request import UpdateProductsRequest
 from .update_store_request import UpdateStoreRequest
 from .update_store_request_access_tier import UpdateStoreRequestAccessTier
 from .update_store_request_add_ons import UpdateStoreRequestAddOns
@@ -236,6 +260,8 @@ __all__ = (
     "CardOnboardingLink",
     "CardStatus",
     "CardStatusStatus",
+    "Category",
+    "CategoryList",
     "ConnectRequest",
     "CourierPing",
     "CourierPingLocation",
@@ -248,6 +274,9 @@ __all__ = (
     "CreateDeliveryRequestSimulate",
     "CreateDeliveryRequestVehicle",
     "CreateDeliveryRequestVerification",
+    "CreateProductItem",
+    "CreateProductItemPause",
+    "CreateProductsRequest",
     "CreateQuoteRequest",
     "CreateQuoteRequestDropoff",
     "CreateQuoteRequestPaymentMethod",
@@ -330,6 +359,11 @@ __all__ = (
     "ManifestItemSizeType2Type1",
     "ManifestItemSizeType3Type1",
     "ManifestType0",
+    "MenuItemResult",
+    "MenuItemResultErrorType0",
+    "MenuItemResultErrorType0Details",
+    "MenuItemResultStatus",
+    "MenuWriteResult",
     "Order",
     "OrderCurrency",
     "OrderCustomer",
@@ -369,6 +403,14 @@ __all__ = (
     "Ping",
     "PingMode",
     "PingPartner",
+    "Product",
+    "ProductList",
+    "ProductMenu",
+    "ProductPauseType0",
+    "ProductPauseType0Mode",
+    "ProductPauseType0SetBy",
+    "ProductSaleType0",
+    "ProductSaleType0State",
     "Quote",
     "QuoteCurrency",
     "QuoteVehicle",
@@ -416,6 +458,12 @@ __all__ = (
     "StorePlanType0Status",
     "StoreUpdatedEvent",
     "StoreUpdatedEventType",
+    "UpdateProductItem",
+    "UpdateProductItemPauseType1",
+    "UpdateProductItemPauseType2Type1",
+    "UpdateProductItemPauseType3Type1",
+    "UpdateProductItemSaleType0",
+    "UpdateProductsRequest",
     "UpdateStoreRequest",
     "UpdateStoreRequestAccessTier",
     "UpdateStoreRequestAddOns",

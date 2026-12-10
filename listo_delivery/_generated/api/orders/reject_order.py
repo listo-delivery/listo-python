@@ -91,9 +91,12 @@ def sync_detailed(
     `note`, the restaurant's own words, which the customer reads; no other
     reason takes one. `out_of_stock` needs `out_of_stock_lines`, the `id`
     of each line that ran out (the `id` of an element of the order's
-    `lines`): those dishes are taken off the menu at that store until it
-    next opens. Naming a line by its `id` means the same line however the
-    order changed after you read it. A line that is not on this order is
+    `lines`). A dish the store counts (`stock` on the dish is a number)
+    is set to `0` and stays sold out until somebody restocks it: opening
+    the store does not bring it back. A dish the store does not count is
+    taken off the menu at that store until it next opens. Naming a line by
+    its `id` means the same line however the order changed after you read
+    it. A line that is not on this order is
     `422 validation_failed` naming `out_of_stock_lines`.
 
     `unanswered` is not a reason you can send: it is what an order nobody
@@ -150,9 +153,12 @@ def sync(
     `note`, the restaurant's own words, which the customer reads; no other
     reason takes one. `out_of_stock` needs `out_of_stock_lines`, the `id`
     of each line that ran out (the `id` of an element of the order's
-    `lines`): those dishes are taken off the menu at that store until it
-    next opens. Naming a line by its `id` means the same line however the
-    order changed after you read it. A line that is not on this order is
+    `lines`). A dish the store counts (`stock` on the dish is a number)
+    is set to `0` and stays sold out until somebody restocks it: opening
+    the store does not bring it back. A dish the store does not count is
+    taken off the menu at that store until it next opens. Naming a line by
+    its `id` means the same line however the order changed after you read
+    it. A line that is not on this order is
     `422 validation_failed` naming `out_of_stock_lines`.
 
     `unanswered` is not a reason you can send: it is what an order nobody
@@ -204,9 +210,12 @@ async def asyncio_detailed(
     `note`, the restaurant's own words, which the customer reads; no other
     reason takes one. `out_of_stock` needs `out_of_stock_lines`, the `id`
     of each line that ran out (the `id` of an element of the order's
-    `lines`): those dishes are taken off the menu at that store until it
-    next opens. Naming a line by its `id` means the same line however the
-    order changed after you read it. A line that is not on this order is
+    `lines`). A dish the store counts (`stock` on the dish is a number)
+    is set to `0` and stays sold out until somebody restocks it: opening
+    the store does not bring it back. A dish the store does not count is
+    taken off the menu at that store until it next opens. Naming a line by
+    its `id` means the same line however the order changed after you read
+    it. A line that is not on this order is
     `422 validation_failed` naming `out_of_stock_lines`.
 
     `unanswered` is not a reason you can send: it is what an order nobody
@@ -261,9 +270,12 @@ async def asyncio(
     `note`, the restaurant's own words, which the customer reads; no other
     reason takes one. `out_of_stock` needs `out_of_stock_lines`, the `id`
     of each line that ran out (the `id` of an element of the order's
-    `lines`): those dishes are taken off the menu at that store until it
-    next opens. Naming a line by its `id` means the same line however the
-    order changed after you read it. A line that is not on this order is
+    `lines`). A dish the store counts (`stock` on the dish is a number)
+    is set to `0` and stays sold out until somebody restocks it: opening
+    the store does not bring it back. A dish the store does not count is
+    taken off the menu at that store until it next opens. Naming a line by
+    its `id` means the same line however the order changed after you read
+    it. A line that is not on this order is
     `422 validation_failed` naming `out_of_stock_lines`.
 
     `unanswered` is not a reason you can send: it is what an order nobody

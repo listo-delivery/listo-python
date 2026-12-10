@@ -31,6 +31,11 @@ class StoreEventData:
     with `branch_of` optional. It is the `data` of `store.updated` and
     `store.connected`.
 
+    `menu_editable` in an event is its value when the event was recorded, not
+    the store's value now: read the store (`GET /v1/stores/{id}`) for the
+    current answer. A store event recorded before the menu routes is returned
+    unchanged too, so it has no `menu_editable`.
+
     A store event recorded before release 1.56.0 is returned unchanged (the
     event list, the fetch and a resend deliver the stored event), so it has
     no `branch_of`. That says nothing about whether the store shared an
@@ -152,6 +157,19 @@ class StoreEventData:
                 for that first store itself and for a store that is alone in its
                 account. Stores that share an account share its menu, balance and
                 owner login. You create one with `branch_of` on `POST /v1/stores`.
+            menu_editable (bool | Unset): Whether this store is eligible for menu writes by its owner and its
+                account: `POST /v1/stores/{id}/products` and `/product_updates`. It is
+                true for a store of a restaurant account your integration created, and
+                for one that connected to you whose owner turned on the setting that
+                lets you edit its menu and stock and whose every branch is yours. It
+                is false when the account also holds a venue that is not yours, when a
+                connected restaurant's owner has not allowed it, or when the
+                restaurant does not have the menu feature. It does not promise that a
+                write is accepted: each write still checks your key (a read-only key is
+                refused with `403 read_only_key`) and the register (a branch whose menu
+                comes from its register, or a field the register owns, is refused with
+                `menu_managed_by_register`). Reading the menu never needs it. A store
+                whose owner changes the setting gets a `store.updated` event.
     """
 
     id: str
@@ -176,6 +194,7 @@ class StoreEventData:
     add_ons: None | StoreEventDataAddOnsType0
     order_value_limits: StoreEventDataOrderValueLimits
     branch_of: None | str | Unset = UNSET
+    menu_editable: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -244,6 +263,8 @@ class StoreEventData:
         else:
             branch_of = self.branch_of
 
+        menu_editable = self.menu_editable
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -273,6 +294,8 @@ class StoreEventData:
         )
         if branch_of is not UNSET:
             field_dict["branch_of"] = branch_of
+        if menu_editable is not UNSET:
+            field_dict["menu_editable"] = menu_editable
 
         return field_dict
 
@@ -398,6 +421,8 @@ class StoreEventData:
 
         branch_of = _parse_branch_of(d.pop("branch_of", UNSET))
 
+        menu_editable = d.pop("menu_editable", UNSET)
+
         store_event_data = cls(
             id=id,
             external_id=external_id,
@@ -421,6 +446,7 @@ class StoreEventData:
             add_ons=add_ons,
             order_value_limits=order_value_limits,
             branch_of=branch_of,
+            menu_editable=menu_editable,
         )
 
         store_event_data.additional_properties = d

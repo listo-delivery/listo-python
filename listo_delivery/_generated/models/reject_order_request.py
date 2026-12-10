@@ -23,9 +23,11 @@ class RejectOrderRequest:
             `reason` is `other` and refused with any other reason.
              Example: Se acabo el gas..
         out_of_stock_lines (list[str] | Unset): The `id` of each line that ran out, as read on the order's `lines`.
-            Those dishes are taken off the menu at that store until it next
-            opens. Required, and not empty, when `reason` is `out_of_stock`;
-            refused with any other reason.
+            A dish the store counts is set to `0` and stays sold out until
+            somebody restocks it (opening the store does not bring it back); a
+            dish it does not count is taken off the menu at that store until it
+            next opens. Required, and not empty, when `reason` is
+            `out_of_stock`; refused with any other reason.
              Example: ['oln_4f9c2a77b1d04e3aa6c1e0d2'].
     """
 
