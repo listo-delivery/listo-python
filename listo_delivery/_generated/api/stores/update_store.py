@@ -131,7 +131,17 @@ def sync_detailed(
     last day, and the store goes from `full` to `wallet` that day. Switching
     Restaurant balance on while Full console is on is refused with
     `422 validation_failed` and `param: "add_ons.wallet"`, because Full
-    console includes it. On a test store they read `available: false`, and
+    console includes it, and so is switching `ratings` on (`422
+    validation_failed`, `param: "add_ons.ratings"`): while Full console is
+    on, the food rating, the WhatsApp updates and the payment links are
+    included in it, with no charge of their own on any of the store's
+    deliveries or payments, the ones you create through the API included,
+    and the rating still reaches you on the delivery and by webhook.
+    Switching `full_console` on while the store pays for `ratings` ends that
+    monthly add-on with no refund. On a store of an account on monthly
+    terms, `full_console` is the store's Plan Listo and it replaces the
+    store's monthly API plan, never charged on top of it. On a test store they read `available: false`,
+    and
     asking to switch either on is refused with `422 validation_failed` and
     `param: "add_ons.wallet"` or `"add_ons.full_console"`, before anything
     is changed or charged. A request that switches on more than one add-on
@@ -222,7 +232,17 @@ def sync(
     last day, and the store goes from `full` to `wallet` that day. Switching
     Restaurant balance on while Full console is on is refused with
     `422 validation_failed` and `param: "add_ons.wallet"`, because Full
-    console includes it. On a test store they read `available: false`, and
+    console includes it, and so is switching `ratings` on (`422
+    validation_failed`, `param: "add_ons.ratings"`): while Full console is
+    on, the food rating, the WhatsApp updates and the payment links are
+    included in it, with no charge of their own on any of the store's
+    deliveries or payments, the ones you create through the API included,
+    and the rating still reaches you on the delivery and by webhook.
+    Switching `full_console` on while the store pays for `ratings` ends that
+    monthly add-on with no refund. On a store of an account on monthly
+    terms, `full_console` is the store's Plan Listo and it replaces the
+    store's monthly API plan, never charged on top of it. On a test store they read `available: false`,
+    and
     asking to switch either on is refused with `422 validation_failed` and
     `param: "add_ons.wallet"` or `"add_ons.full_console"`, before anything
     is changed or charged. A request that switches on more than one add-on
@@ -308,7 +328,17 @@ async def asyncio_detailed(
     last day, and the store goes from `full` to `wallet` that day. Switching
     Restaurant balance on while Full console is on is refused with
     `422 validation_failed` and `param: "add_ons.wallet"`, because Full
-    console includes it. On a test store they read `available: false`, and
+    console includes it, and so is switching `ratings` on (`422
+    validation_failed`, `param: "add_ons.ratings"`): while Full console is
+    on, the food rating, the WhatsApp updates and the payment links are
+    included in it, with no charge of their own on any of the store's
+    deliveries or payments, the ones you create through the API included,
+    and the rating still reaches you on the delivery and by webhook.
+    Switching `full_console` on while the store pays for `ratings` ends that
+    monthly add-on with no refund. On a store of an account on monthly
+    terms, `full_console` is the store's Plan Listo and it replaces the
+    store's monthly API plan, never charged on top of it. On a test store they read `available: false`,
+    and
     asking to switch either on is refused with `422 validation_failed` and
     `param: "add_ons.wallet"` or `"add_ons.full_console"`, before anything
     is changed or charged. A request that switches on more than one add-on
@@ -397,7 +427,17 @@ async def asyncio(
     last day, and the store goes from `full` to `wallet` that day. Switching
     Restaurant balance on while Full console is on is refused with
     `422 validation_failed` and `param: "add_ons.wallet"`, because Full
-    console includes it. On a test store they read `available: false`, and
+    console includes it, and so is switching `ratings` on (`422
+    validation_failed`, `param: "add_ons.ratings"`): while Full console is
+    on, the food rating, the WhatsApp updates and the payment links are
+    included in it, with no charge of their own on any of the store's
+    deliveries or payments, the ones you create through the API included,
+    and the rating still reaches you on the delivery and by webhook.
+    Switching `full_console` on while the store pays for `ratings` ends that
+    monthly add-on with no refund. On a store of an account on monthly
+    terms, `full_console` is the store's Plan Listo and it replaces the
+    store's monthly API plan, never charged on top of it. On a test store they read `available: false`,
+    and
     asking to switch either on is refused with `422 validation_failed` and
     `param: "add_ons.wallet"` or `"add_ons.full_console"`, before anything
     is changed or charged. A request that switches on more than one add-on

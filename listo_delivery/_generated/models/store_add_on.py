@@ -24,7 +24,10 @@ class StoreAddOn:
     `full_console` gives the store its own console and its Plan Listo.
 
         Attributes:
-            status (StoreAddOnStatus): `off` is not switched on. `on` is switched on. `ending` is a monthly
+            status (StoreAddOnStatus): `off` is not switched on. `on` is switched on. While the store's
+                `full_console` is on, `ratings`, `customer_whatsapp` and
+                `card_payments` read `on` too, at `price_cents` 0, because Full
+                console includes them. `ending` is a monthly
                 add-on you switched off that keeps running until `ends_on`, the end
                 of the month already paid (`ends_on` is null only while a payment
                 for the next month is still being confirmed). `scheduled` is
@@ -37,6 +40,8 @@ class StoreAddOn:
             price_cents (int): What the add-on costs, in cents before IVA: per month for a
                 `monthly` add-on and per use for the other two. While it is off this
                 is today's price; once it is on it is the price it was switched on at.
+                It is 0 for the add-ons that the store's `full_console` includes
+                while it is on.
                  Example: 9900.
             charged (StoreAddOnCharged): How it is charged. `per_delivered_trip` is once for each trip that
                 is delivered, `per_paid_payment` once for each card payment that is

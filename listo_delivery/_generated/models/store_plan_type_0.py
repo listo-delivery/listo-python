@@ -22,8 +22,9 @@ class StorePlanType0:
     their own Plan Listo) and the restaurant has not bought one yet: the
     restaurant buys it in its own console, and there is nothing for you
     to pay or to reactivate. It is also `null` for a store your account
-    created itself on Listo's self-serve pricing, which needs no plan (a
-    restaurant that connected to such an account keeps its own plan).
+    created itself on Listo's self-serve pricing with no monthly fee,
+    which needs no plan (a restaurant that connected to a self-serve
+    account keeps its own plan).
     When it is an object every
     key is present, and the ones that do not apply are `null`. See
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing).
