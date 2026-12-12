@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
 
 import httpx
 
@@ -20,7 +20,11 @@ def _get_kwargs(
     payment_status: str | Unset = UNSET,
     status: str | Unset = UNSET,
     store_id: str | Unset = UNSET,
+    if_none_match: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(if_none_match, Unset):
+        headers["If-None-Match"] = if_none_match
 
     params: dict[str, Any] = {}
 
@@ -48,16 +52,21 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> DeliveryList | ErrorResponse | None:
+) -> Any | DeliveryList | ErrorResponse | None:
     if response.status_code == 200:
         response_200 = DeliveryList.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 304:
+        response_304 = cast(Any, None)
+        return response_304
 
     if response.status_code == 401:
         response_401 = ErrorResponse.from_dict(response.json())
@@ -82,7 +91,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[DeliveryList | ErrorResponse]:
+) -> Response[Any | DeliveryList | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -102,7 +111,8 @@ def sync_detailed(
     payment_status: str | Unset = UNSET,
     status: str | Unset = UNSET,
     store_id: str | Unset = UNSET,
-) -> Response[DeliveryList | ErrorResponse]:
+    if_none_match: str | Unset = UNSET,
+) -> Response[Any | DeliveryList | ErrorResponse]:
     """List deliveries
 
      Your deliveries, newest first, keyset-paginated the same way stores are.
@@ -127,13 +137,14 @@ def sync_detailed(
         payment_status (str | Unset):
         status (str | Unset):
         store_id (str | Unset):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DeliveryList | ErrorResponse]
+        Response[Any | DeliveryList | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -145,6 +156,7 @@ def sync_detailed(
         payment_status=payment_status,
         status=status,
         store_id=store_id,
+        if_none_match=if_none_match,
     )
 
     response = client.get_httpx_client().request(
@@ -165,7 +177,8 @@ def sync(
     payment_status: str | Unset = UNSET,
     status: str | Unset = UNSET,
     store_id: str | Unset = UNSET,
-) -> DeliveryList | ErrorResponse | None:
+    if_none_match: str | Unset = UNSET,
+) -> Any | DeliveryList | ErrorResponse | None:
     """List deliveries
 
      Your deliveries, newest first, keyset-paginated the same way stores are.
@@ -190,13 +203,14 @@ def sync(
         payment_status (str | Unset):
         status (str | Unset):
         store_id (str | Unset):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DeliveryList | ErrorResponse
+        Any | DeliveryList | ErrorResponse
     """
 
     return sync_detailed(
@@ -209,6 +223,7 @@ def sync(
         payment_status=payment_status,
         status=status,
         store_id=store_id,
+        if_none_match=if_none_match,
     ).parsed
 
 
@@ -223,7 +238,8 @@ async def asyncio_detailed(
     payment_status: str | Unset = UNSET,
     status: str | Unset = UNSET,
     store_id: str | Unset = UNSET,
-) -> Response[DeliveryList | ErrorResponse]:
+    if_none_match: str | Unset = UNSET,
+) -> Response[Any | DeliveryList | ErrorResponse]:
     """List deliveries
 
      Your deliveries, newest first, keyset-paginated the same way stores are.
@@ -248,13 +264,14 @@ async def asyncio_detailed(
         payment_status (str | Unset):
         status (str | Unset):
         store_id (str | Unset):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DeliveryList | ErrorResponse]
+        Response[Any | DeliveryList | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
@@ -266,6 +283,7 @@ async def asyncio_detailed(
         payment_status=payment_status,
         status=status,
         store_id=store_id,
+        if_none_match=if_none_match,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -284,7 +302,8 @@ async def asyncio(
     payment_status: str | Unset = UNSET,
     status: str | Unset = UNSET,
     store_id: str | Unset = UNSET,
-) -> DeliveryList | ErrorResponse | None:
+    if_none_match: str | Unset = UNSET,
+) -> Any | DeliveryList | ErrorResponse | None:
     """List deliveries
 
      Your deliveries, newest first, keyset-paginated the same way stores are.
@@ -309,13 +328,14 @@ async def asyncio(
         payment_status (str | Unset):
         status (str | Unset):
         store_id (str | Unset):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DeliveryList | ErrorResponse
+        Any | DeliveryList | ErrorResponse
     """
 
     return (
@@ -329,5 +349,6 @@ async def asyncio(
             payment_status=payment_status,
             status=status,
             store_id=store_id,
+            if_none_match=if_none_match,
         )
     ).parsed

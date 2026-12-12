@@ -73,7 +73,9 @@ def sync_detailed(
 
      Confirms that a key is valid and tells you which world it acts in.
     Build against this first: it exercises authentication, rate limiting
-    and the error envelope without creating anything.
+    (per partner and per mode, with the budget in the `x-ratelimit-limit`,
+    `x-ratelimit-remaining` and `x-ratelimit-reset` headers) and the error
+    envelope without creating anything.
 
     A read-only key can call this and every other `GET`. Any call that
     creates, changes or cancels something with a read-only key is refused
@@ -104,7 +106,9 @@ def sync(
 
      Confirms that a key is valid and tells you which world it acts in.
     Build against this first: it exercises authentication, rate limiting
-    and the error envelope without creating anything.
+    (per partner and per mode, with the budget in the `x-ratelimit-limit`,
+    `x-ratelimit-remaining` and `x-ratelimit-reset` headers) and the error
+    envelope without creating anything.
 
     A read-only key can call this and every other `GET`. Any call that
     creates, changes or cancels something with a read-only key is refused
@@ -131,7 +135,9 @@ async def asyncio_detailed(
 
      Confirms that a key is valid and tells you which world it acts in.
     Build against this first: it exercises authentication, rate limiting
-    and the error envelope without creating anything.
+    (per partner and per mode, with the budget in the `x-ratelimit-limit`,
+    `x-ratelimit-remaining` and `x-ratelimit-reset` headers) and the error
+    envelope without creating anything.
 
     A read-only key can call this and every other `GET`. Any call that
     creates, changes or cancels something with a read-only key is refused
@@ -160,7 +166,9 @@ async def asyncio(
 
      Confirms that a key is valid and tells you which world it acts in.
     Build against this first: it exercises authentication, rate limiting
-    and the error envelope without creating anything.
+    (per partner and per mode, with the budget in the `x-ratelimit-limit`,
+    `x-ratelimit-remaining` and `x-ratelimit-reset` headers) and the error
+    envelope without creating anything.
 
     A read-only key can call this and every other `GET`. Any call that
     creates, changes or cancels something with a read-only key is refused

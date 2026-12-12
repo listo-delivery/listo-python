@@ -119,7 +119,13 @@ def sync_detailed(
     yours in this mode or its restaurant has no menu feature, `422
     validation_failed` for a body that is not a list of 1 to 500 objects,
     and `429 rate_limited` (with `Retry-After`) past 30 menu writes a minute
-    from one key.
+    for your account in that mode (the limit is per partner and per mode,
+    shared by every key, OAuth connection and CLI token, and every response
+    to a request with a recognised credential carries `x-ratelimit-limit`,
+    `x-ratelimit-remaining` and `x-ratelimit-reset`, for whichever of this
+    call's limit and the overall limit has fewer requests left; a `401` carries
+    none, and a `429` from an endpoint's own hourly cap carries only
+    `Retry-After`).
 
     The store must be eligible for menu writes (`menu_editable` on the
     store), and each call still checks your key and the register:
@@ -188,7 +194,13 @@ def sync(
     yours in this mode or its restaurant has no menu feature, `422
     validation_failed` for a body that is not a list of 1 to 500 objects,
     and `429 rate_limited` (with `Retry-After`) past 30 menu writes a minute
-    from one key.
+    for your account in that mode (the limit is per partner and per mode,
+    shared by every key, OAuth connection and CLI token, and every response
+    to a request with a recognised credential carries `x-ratelimit-limit`,
+    `x-ratelimit-remaining` and `x-ratelimit-reset`, for whichever of this
+    call's limit and the overall limit has fewer requests left; a `401` carries
+    none, and a `429` from an endpoint's own hourly cap carries only
+    `Retry-After`).
 
     The store must be eligible for menu writes (`menu_editable` on the
     store), and each call still checks your key and the register:
@@ -252,7 +264,13 @@ async def asyncio_detailed(
     yours in this mode or its restaurant has no menu feature, `422
     validation_failed` for a body that is not a list of 1 to 500 objects,
     and `429 rate_limited` (with `Retry-After`) past 30 menu writes a minute
-    from one key.
+    for your account in that mode (the limit is per partner and per mode,
+    shared by every key, OAuth connection and CLI token, and every response
+    to a request with a recognised credential carries `x-ratelimit-limit`,
+    `x-ratelimit-remaining` and `x-ratelimit-reset`, for whichever of this
+    call's limit and the overall limit has fewer requests left; a `401` carries
+    none, and a `429` from an endpoint's own hourly cap carries only
+    `Retry-After`).
 
     The store must be eligible for menu writes (`menu_editable` on the
     store), and each call still checks your key and the register:
@@ -319,7 +337,13 @@ async def asyncio(
     yours in this mode or its restaurant has no menu feature, `422
     validation_failed` for a body that is not a list of 1 to 500 objects,
     and `429 rate_limited` (with `Retry-After`) past 30 menu writes a minute
-    from one key.
+    for your account in that mode (the limit is per partner and per mode,
+    shared by every key, OAuth connection and CLI token, and every response
+    to a request with a recognised credential carries `x-ratelimit-limit`,
+    `x-ratelimit-remaining` and `x-ratelimit-reset`, for whichever of this
+    call's limit and the overall limit has fewer requests left; a `401` carries
+    none, and a `429` from an endpoint's own hourly cap carries only
+    `Retry-After`).
 
     The store must be eligible for menu writes (`menu_editable` on the
     store), and each call still checks your key and the register:

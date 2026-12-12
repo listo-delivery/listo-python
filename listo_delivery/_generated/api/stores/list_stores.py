@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
 
 import httpx
 
@@ -14,7 +14,11 @@ def _get_kwargs(
     *,
     cursor: str | Unset = UNSET,
     external_id: str | Unset = UNSET,
+    if_none_match: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(if_none_match, Unset):
+        headers["If-None-Match"] = if_none_match
 
     params: dict[str, Any] = {}
 
@@ -30,16 +34,21 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ErrorResponse | StoreList | None:
+) -> Any | ErrorResponse | StoreList | None:
     if response.status_code == 200:
         response_200 = StoreList.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 304:
+        response_304 = cast(Any, None)
+        return response_304
 
     if response.status_code == 401:
         response_401 = ErrorResponse.from_dict(response.json())
@@ -59,7 +68,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ErrorResponse | StoreList]:
+) -> Response[Any | ErrorResponse | StoreList]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -73,7 +82,8 @@ def sync_detailed(
     client: AuthenticatedClient,
     cursor: str | Unset = UNSET,
     external_id: str | Unset = UNSET,
-) -> Response[ErrorResponse | StoreList]:
+    if_none_match: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | StoreList]:
     """List your stores
 
      Your stores, newest first, keyset-paginated. Pass the `cursor` from the
@@ -86,18 +96,20 @@ def sync_detailed(
     Args:
         cursor (str | Unset):
         external_id (str | Unset):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorResponse | StoreList]
+        Response[Any | ErrorResponse | StoreList]
     """
 
     kwargs = _get_kwargs(
         cursor=cursor,
         external_id=external_id,
+        if_none_match=if_none_match,
     )
 
     response = client.get_httpx_client().request(
@@ -112,7 +124,8 @@ def sync(
     client: AuthenticatedClient,
     cursor: str | Unset = UNSET,
     external_id: str | Unset = UNSET,
-) -> ErrorResponse | StoreList | None:
+    if_none_match: str | Unset = UNSET,
+) -> Any | ErrorResponse | StoreList | None:
     """List your stores
 
      Your stores, newest first, keyset-paginated. Pass the `cursor` from the
@@ -125,19 +138,21 @@ def sync(
     Args:
         cursor (str | Unset):
         external_id (str | Unset):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorResponse | StoreList
+        Any | ErrorResponse | StoreList
     """
 
     return sync_detailed(
         client=client,
         cursor=cursor,
         external_id=external_id,
+        if_none_match=if_none_match,
     ).parsed
 
 
@@ -146,7 +161,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient,
     cursor: str | Unset = UNSET,
     external_id: str | Unset = UNSET,
-) -> Response[ErrorResponse | StoreList]:
+    if_none_match: str | Unset = UNSET,
+) -> Response[Any | ErrorResponse | StoreList]:
     """List your stores
 
      Your stores, newest first, keyset-paginated. Pass the `cursor` from the
@@ -159,18 +175,20 @@ async def asyncio_detailed(
     Args:
         cursor (str | Unset):
         external_id (str | Unset):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorResponse | StoreList]
+        Response[Any | ErrorResponse | StoreList]
     """
 
     kwargs = _get_kwargs(
         cursor=cursor,
         external_id=external_id,
+        if_none_match=if_none_match,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -183,7 +201,8 @@ async def asyncio(
     client: AuthenticatedClient,
     cursor: str | Unset = UNSET,
     external_id: str | Unset = UNSET,
-) -> ErrorResponse | StoreList | None:
+    if_none_match: str | Unset = UNSET,
+) -> Any | ErrorResponse | StoreList | None:
     """List your stores
 
      Your stores, newest first, keyset-paginated. Pass the `cursor` from the
@@ -196,13 +215,14 @@ async def asyncio(
     Args:
         cursor (str | Unset):
         external_id (str | Unset):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorResponse | StoreList
+        Any | ErrorResponse | StoreList
     """
 
     return (
@@ -210,5 +230,6 @@ async def asyncio(
             client=client,
             cursor=cursor,
             external_id=external_id,
+            if_none_match=if_none_match,
         )
     ).parsed

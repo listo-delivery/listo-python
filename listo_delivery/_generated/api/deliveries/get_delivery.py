@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
 from urllib.parse import quote
 
 import httpx
@@ -8,12 +8,17 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.delivery import Delivery
 from ...models.error_response import ErrorResponse
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     id: str,
+    *,
+    if_none_match: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(if_none_match, Unset):
+        headers["If-None-Match"] = if_none_match
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -22,16 +27,21 @@ def _get_kwargs(
         ),
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Delivery | ErrorResponse | None:
+) -> Any | Delivery | ErrorResponse | None:
     if response.status_code == 200:
         response_200 = Delivery.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 304:
+        response_304 = cast(Any, None)
+        return response_304
 
     if response.status_code == 404:
         response_404 = ErrorResponse.from_dict(response.json())
@@ -46,7 +56,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Delivery | ErrorResponse]:
+) -> Response[Any | Delivery | ErrorResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -59,7 +69,8 @@ def sync_detailed(
     id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[Delivery | ErrorResponse]:
+    if_none_match: str | Unset = UNSET,
+) -> Response[Any | Delivery | ErrorResponse]:
     """Fetch a delivery
 
      Fetches one delivery by its `dlv_` id.
@@ -94,17 +105,19 @@ def sync_detailed(
 
     Args:
         id (str):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Delivery | ErrorResponse]
+        Response[Any | Delivery | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
         id=id,
+        if_none_match=if_none_match,
     )
 
     response = client.get_httpx_client().request(
@@ -118,7 +131,8 @@ def sync(
     id: str,
     *,
     client: AuthenticatedClient,
-) -> Delivery | ErrorResponse | None:
+    if_none_match: str | Unset = UNSET,
+) -> Any | Delivery | ErrorResponse | None:
     """Fetch a delivery
 
      Fetches one delivery by its `dlv_` id.
@@ -153,18 +167,20 @@ def sync(
 
     Args:
         id (str):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Delivery | ErrorResponse
+        Any | Delivery | ErrorResponse
     """
 
     return sync_detailed(
         id=id,
         client=client,
+        if_none_match=if_none_match,
     ).parsed
 
 
@@ -172,7 +188,8 @@ async def asyncio_detailed(
     id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[Delivery | ErrorResponse]:
+    if_none_match: str | Unset = UNSET,
+) -> Response[Any | Delivery | ErrorResponse]:
     """Fetch a delivery
 
      Fetches one delivery by its `dlv_` id.
@@ -207,17 +224,19 @@ async def asyncio_detailed(
 
     Args:
         id (str):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Delivery | ErrorResponse]
+        Response[Any | Delivery | ErrorResponse]
     """
 
     kwargs = _get_kwargs(
         id=id,
+        if_none_match=if_none_match,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -229,7 +248,8 @@ async def asyncio(
     id: str,
     *,
     client: AuthenticatedClient,
-) -> Delivery | ErrorResponse | None:
+    if_none_match: str | Unset = UNSET,
+) -> Any | Delivery | ErrorResponse | None:
     """Fetch a delivery
 
      Fetches one delivery by its `dlv_` id.
@@ -264,18 +284,20 @@ async def asyncio(
 
     Args:
         id (str):
+        if_none_match (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Delivery | ErrorResponse
+        Any | Delivery | ErrorResponse
     """
 
     return (
         await asyncio_detailed(
             id=id,
             client=client,
+            if_none_match=if_none_match,
         )
     ).parsed
