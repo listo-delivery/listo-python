@@ -7,6 +7,10 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 if TYPE_CHECKING:
+    from ..models.conversation_handed_to_person_event import (
+        ConversationHandedToPersonEvent,
+    )
+    from ..models.conversation_handoff_ended_event import ConversationHandoffEndedEvent
     from ..models.delivery_courier_location_event import DeliveryCourierLocationEvent
     from ..models.delivery_created_event import DeliveryCreatedEvent
     from ..models.delivery_message_skipped_event import DeliveryMessageSkippedEvent
@@ -27,15 +31,18 @@ class EventList:
     """One page of events, newest first.
 
     Attributes:
-        data (list[DeliveryCourierLocationEvent | DeliveryCreatedEvent | DeliveryMessageSkippedEvent |
-            DeliveryRatedEvent | DeliveryStatusChangedEvent | DeliveryUpdatedEvent | OrderStatusChangedEvent |
-            StoreConnectedEvent | StoreUpdatedEvent | WithdrawalUpdatedEvent]):
+        data (list[ConversationHandedToPersonEvent | ConversationHandoffEndedEvent | DeliveryCourierLocationEvent |
+            DeliveryCreatedEvent | DeliveryMessageSkippedEvent | DeliveryRatedEvent | DeliveryStatusChangedEvent |
+            DeliveryUpdatedEvent | OrderStatusChangedEvent | StoreConnectedEvent | StoreUpdatedEvent |
+            WithdrawalUpdatedEvent]):
         has_more (bool): True when a further page exists.
         cursor (None | str): Pass as `cursor` to read the next page. Null on the last page.
     """
 
     data: list[
-        DeliveryCourierLocationEvent
+        ConversationHandedToPersonEvent
+        | ConversationHandoffEndedEvent
+        | DeliveryCourierLocationEvent
         | DeliveryCreatedEvent
         | DeliveryMessageSkippedEvent
         | DeliveryRatedEvent
@@ -51,6 +58,9 @@ class EventList:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.conversation_handed_to_person_event import (
+            ConversationHandedToPersonEvent,
+        )
         from ..models.delivery_courier_location_event import (
             DeliveryCourierLocationEvent,
         )
@@ -59,6 +69,7 @@ class EventList:
         from ..models.delivery_rated_event import DeliveryRatedEvent
         from ..models.delivery_status_changed_event import DeliveryStatusChangedEvent
         from ..models.delivery_updated_event import DeliveryUpdatedEvent
+        from ..models.order_status_changed_event import OrderStatusChangedEvent
         from ..models.store_connected_event import StoreConnectedEvent
         from ..models.store_updated_event import StoreUpdatedEvent
         from ..models.withdrawal_updated_event import WithdrawalUpdatedEvent
@@ -76,6 +87,8 @@ class EventList:
                 or isinstance(data_item_data, DeliveryMessageSkippedEvent)
                 or isinstance(data_item_data, DeliveryRatedEvent)
                 or isinstance(data_item_data, DeliveryCreatedEvent)
+                or isinstance(data_item_data, OrderStatusChangedEvent)
+                or isinstance(data_item_data, ConversationHandedToPersonEvent)
             ):
                 data_item = data_item_data.to_dict()
             else:
@@ -102,6 +115,12 @@ class EventList:
 
     @classmethod
     def from_dict(cls, src_dict: Mapping[str, Any]) -> Self:
+        from ..models.conversation_handed_to_person_event import (
+            ConversationHandedToPersonEvent,
+        )
+        from ..models.conversation_handoff_ended_event import (
+            ConversationHandoffEndedEvent,
+        )
         from ..models.delivery_courier_location_event import (
             DeliveryCourierLocationEvent,
         )
@@ -123,7 +142,9 @@ class EventList:
             def _parse_data_item(
                 data: object,
             ) -> (
-                DeliveryCourierLocationEvent
+                ConversationHandedToPersonEvent
+                | ConversationHandoffEndedEvent
+                | DeliveryCourierLocationEvent
                 | DeliveryCreatedEvent
                 | DeliveryMessageSkippedEvent
                 | DeliveryRatedEvent
@@ -224,13 +245,33 @@ class EventList:
                     return componentsschemas_webhook_event_type_8
                 except (TypeError, ValueError, AttributeError, KeyError):
                     pass
+                try:
+                    if not isinstance(data, dict):
+                        raise TypeError()
+                    componentsschemas_webhook_event_type_9 = (
+                        OrderStatusChangedEvent.from_dict(data)
+                    )
+
+                    return componentsschemas_webhook_event_type_9
+                except (TypeError, ValueError, AttributeError, KeyError):
+                    pass
+                try:
+                    if not isinstance(data, dict):
+                        raise TypeError()
+                    componentsschemas_webhook_event_type_10 = (
+                        ConversationHandedToPersonEvent.from_dict(data)
+                    )
+
+                    return componentsschemas_webhook_event_type_10
+                except (TypeError, ValueError, AttributeError, KeyError):
+                    pass
                 if not isinstance(data, dict):
                     raise TypeError()
-                componentsschemas_webhook_event_type_9 = (
-                    OrderStatusChangedEvent.from_dict(data)
+                componentsschemas_webhook_event_type_11 = (
+                    ConversationHandoffEndedEvent.from_dict(data)
                 )
 
-                return componentsschemas_webhook_event_type_9
+                return componentsschemas_webhook_event_type_11
 
             data_item = _parse_data_item(data_item_data)
 

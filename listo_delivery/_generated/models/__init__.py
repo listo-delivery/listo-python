@@ -11,6 +11,12 @@ from .card_status_status import CardStatusStatus
 from .category import Category
 from .category_list import CategoryList
 from .connect_request import ConnectRequest
+from .conversation_handed_to_person_event import ConversationHandedToPersonEvent
+from .conversation_handed_to_person_event_type import (
+    ConversationHandedToPersonEventType,
+)
+from .conversation_handoff_ended_event import ConversationHandoffEndedEvent
+from .conversation_handoff_ended_event_type import ConversationHandoffEndedEventType
 from .courier_ping import CourierPing
 from .courier_ping_location import CourierPingLocation
 from .create_connect_request_request import CreateConnectRequestRequest
@@ -106,9 +112,24 @@ from .error import Error
 from .error_details import ErrorDetails
 from .error_response import ErrorResponse
 from .event_list import EventList
+from .handoff import Handoff
+from .handoff_customer import HandoffCustomer
+from .handoff_ended_by_type_1 import HandoffEndedByType1
+from .handoff_ended_by_type_2_type_1 import HandoffEndedByType2Type1
+from .handoff_ended_by_type_3_type_1 import HandoffEndedByType3Type1
+from .handoff_kind import HandoffKind
+from .handoff_list import HandoffList
+from .handoff_reason_locale_type_1 import HandoffReasonLocaleType1
+from .handoff_reason_locale_type_2_type_1 import HandoffReasonLocaleType2Type1
+from .handoff_reason_locale_type_3_type_1 import HandoffReasonLocaleType3Type1
+from .handoff_status import HandoffStatus
+from .handoff_summary_locale_type_1 import HandoffSummaryLocaleType1
+from .handoff_summary_locale_type_2_type_1 import HandoffSummaryLocaleType2Type1
+from .handoff_summary_locale_type_3_type_1 import HandoffSummaryLocaleType3Type1
 from .ledger_entry import LedgerEntry
 from .ledger_entry_list import LedgerEntryList
 from .list_events_type import ListEventsType
+from .list_handoffs_status import ListHandoffsStatus
 from .list_orders_status import ListOrdersStatus
 from .list_request_logs_status import ListRequestLogsStatus
 from .list_webhook_deliveries_status import ListWebhookDeliveriesStatus
@@ -263,6 +284,10 @@ __all__ = (
     "Category",
     "CategoryList",
     "ConnectRequest",
+    "ConversationHandedToPersonEvent",
+    "ConversationHandedToPersonEventType",
+    "ConversationHandoffEndedEvent",
+    "ConversationHandoffEndedEventType",
     "CourierPing",
     "CourierPingLocation",
     "CreateConnectRequestRequest",
@@ -348,9 +373,24 @@ __all__ = (
     "ErrorDetails",
     "ErrorResponse",
     "EventList",
+    "Handoff",
+    "HandoffCustomer",
+    "HandoffEndedByType1",
+    "HandoffEndedByType2Type1",
+    "HandoffEndedByType3Type1",
+    "HandoffKind",
+    "HandoffList",
+    "HandoffReasonLocaleType1",
+    "HandoffReasonLocaleType2Type1",
+    "HandoffReasonLocaleType3Type1",
+    "HandoffStatus",
+    "HandoffSummaryLocaleType1",
+    "HandoffSummaryLocaleType2Type1",
+    "HandoffSummaryLocaleType3Type1",
     "LedgerEntry",
     "LedgerEntryList",
     "ListEventsType",
+    "ListHandoffsStatus",
     "ListOrdersStatus",
     "ListRequestLogsStatus",
     "ListWebhookDeliveriesStatus",

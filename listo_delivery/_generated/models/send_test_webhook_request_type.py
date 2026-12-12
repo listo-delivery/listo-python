@@ -5,6 +5,8 @@ from enum import StrEnum
 # one new value into a parse failure for the whole response. An unknown value
 # comes back as a member carrying that exact string instead.
 class SendTestWebhookRequestType(StrEnum):
+    CONVERSATION_HANDED_TO_PERSON = "conversation.handed_to_person"
+    CONVERSATION_HANDOFF_ENDED = "conversation.handoff_ended"
     DELIVERY_COURIER_LOCATION = "delivery.courier_location"
     DELIVERY_CREATED = "delivery.created"
     DELIVERY_MESSAGE_SKIPPED = "delivery.message_skipped"

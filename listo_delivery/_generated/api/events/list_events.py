@@ -16,6 +16,7 @@ def _get_kwargs(
     type_: ListEventsType | Unset = UNSET,
     delivery_id: str | Unset = UNSET,
     order_id: str | Unset = UNSET,
+    handoff_id: str | Unset = UNSET,
     created_after: str | Unset = UNSET,
     created_before: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
@@ -32,6 +33,8 @@ def _get_kwargs(
     params["delivery_id"] = delivery_id
 
     params["order_id"] = order_id
+
+    params["handoff_id"] = handoff_id
 
     params["created_after"] = created_after
 
@@ -86,6 +89,7 @@ def sync_detailed(
     type_: ListEventsType | Unset = UNSET,
     delivery_id: str | Unset = UNSET,
     order_id: str | Unset = UNSET,
+    handoff_id: str | Unset = UNSET,
     created_after: str | Unset = UNSET,
     created_before: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
@@ -100,8 +104,8 @@ def sync_detailed(
     carries `test: true`.
 
     Filter by `type`, `delivery_id` (the events about one delivery),
-    `order_id` (the events about one order), `created_after` and
-    `created_before`. `delivery.courier_location` is
+    `order_id` (the events about one order), `handoff_id` (the events about
+    one hand-off), `created_after` and `created_before`. `delivery.courier_location` is
     left out of an unfiltered list: it is emitted about every twenty seconds
     for every trip on the road and is never sent again, so it would bury
     everything else. Ask for it with `type=delivery.courier_location`.
@@ -113,6 +117,7 @@ def sync_detailed(
         type_ (ListEventsType | Unset):
         delivery_id (str | Unset):
         order_id (str | Unset):
+        handoff_id (str | Unset):
         created_after (str | Unset):
         created_before (str | Unset):
         cursor (str | Unset):
@@ -129,6 +134,7 @@ def sync_detailed(
         type_=type_,
         delivery_id=delivery_id,
         order_id=order_id,
+        handoff_id=handoff_id,
         created_after=created_after,
         created_before=created_before,
         cursor=cursor,
@@ -147,6 +153,7 @@ def sync(
     type_: ListEventsType | Unset = UNSET,
     delivery_id: str | Unset = UNSET,
     order_id: str | Unset = UNSET,
+    handoff_id: str | Unset = UNSET,
     created_after: str | Unset = UNSET,
     created_before: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
@@ -161,8 +168,8 @@ def sync(
     carries `test: true`.
 
     Filter by `type`, `delivery_id` (the events about one delivery),
-    `order_id` (the events about one order), `created_after` and
-    `created_before`. `delivery.courier_location` is
+    `order_id` (the events about one order), `handoff_id` (the events about
+    one hand-off), `created_after` and `created_before`. `delivery.courier_location` is
     left out of an unfiltered list: it is emitted about every twenty seconds
     for every trip on the road and is never sent again, so it would bury
     everything else. Ask for it with `type=delivery.courier_location`.
@@ -174,6 +181,7 @@ def sync(
         type_ (ListEventsType | Unset):
         delivery_id (str | Unset):
         order_id (str | Unset):
+        handoff_id (str | Unset):
         created_after (str | Unset):
         created_before (str | Unset):
         cursor (str | Unset):
@@ -191,6 +199,7 @@ def sync(
         type_=type_,
         delivery_id=delivery_id,
         order_id=order_id,
+        handoff_id=handoff_id,
         created_after=created_after,
         created_before=created_before,
         cursor=cursor,
@@ -203,6 +212,7 @@ async def asyncio_detailed(
     type_: ListEventsType | Unset = UNSET,
     delivery_id: str | Unset = UNSET,
     order_id: str | Unset = UNSET,
+    handoff_id: str | Unset = UNSET,
     created_after: str | Unset = UNSET,
     created_before: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
@@ -217,8 +227,8 @@ async def asyncio_detailed(
     carries `test: true`.
 
     Filter by `type`, `delivery_id` (the events about one delivery),
-    `order_id` (the events about one order), `created_after` and
-    `created_before`. `delivery.courier_location` is
+    `order_id` (the events about one order), `handoff_id` (the events about
+    one hand-off), `created_after` and `created_before`. `delivery.courier_location` is
     left out of an unfiltered list: it is emitted about every twenty seconds
     for every trip on the road and is never sent again, so it would bury
     everything else. Ask for it with `type=delivery.courier_location`.
@@ -230,6 +240,7 @@ async def asyncio_detailed(
         type_ (ListEventsType | Unset):
         delivery_id (str | Unset):
         order_id (str | Unset):
+        handoff_id (str | Unset):
         created_after (str | Unset):
         created_before (str | Unset):
         cursor (str | Unset):
@@ -246,6 +257,7 @@ async def asyncio_detailed(
         type_=type_,
         delivery_id=delivery_id,
         order_id=order_id,
+        handoff_id=handoff_id,
         created_after=created_after,
         created_before=created_before,
         cursor=cursor,
@@ -262,6 +274,7 @@ async def asyncio(
     type_: ListEventsType | Unset = UNSET,
     delivery_id: str | Unset = UNSET,
     order_id: str | Unset = UNSET,
+    handoff_id: str | Unset = UNSET,
     created_after: str | Unset = UNSET,
     created_before: str | Unset = UNSET,
     cursor: str | Unset = UNSET,
@@ -276,8 +289,8 @@ async def asyncio(
     carries `test: true`.
 
     Filter by `type`, `delivery_id` (the events about one delivery),
-    `order_id` (the events about one order), `created_after` and
-    `created_before`. `delivery.courier_location` is
+    `order_id` (the events about one order), `handoff_id` (the events about
+    one hand-off), `created_after` and `created_before`. `delivery.courier_location` is
     left out of an unfiltered list: it is emitted about every twenty seconds
     for every trip on the road and is never sent again, so it would bury
     everything else. Ask for it with `type=delivery.courier_location`.
@@ -289,6 +302,7 @@ async def asyncio(
         type_ (ListEventsType | Unset):
         delivery_id (str | Unset):
         order_id (str | Unset):
+        handoff_id (str | Unset):
         created_after (str | Unset):
         created_before (str | Unset):
         cursor (str | Unset):
@@ -307,6 +321,7 @@ async def asyncio(
             type_=type_,
             delivery_id=delivery_id,
             order_id=order_id,
+            handoff_id=handoff_id,
             created_after=created_after,
             created_before=created_before,
             cursor=cursor,

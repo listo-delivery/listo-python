@@ -1,6 +1,8 @@
 # Generated from Listo's API definition. Do not edit.
 
 from ._generated.models import (
+    ConversationHandedToPersonEvent,
+    ConversationHandoffEndedEvent,
     DeliveryCourierLocationEvent,
     DeliveryCreatedEvent,
     DeliveryMessageSkippedEvent,
@@ -14,7 +16,9 @@ from ._generated.models import (
 )
 
 WebhookEvent = (
-    DeliveryCourierLocationEvent
+    ConversationHandedToPersonEvent
+    | ConversationHandoffEndedEvent
+    | DeliveryCourierLocationEvent
     | DeliveryCreatedEvent
     | DeliveryMessageSkippedEvent
     | DeliveryRatedEvent
@@ -27,6 +31,8 @@ WebhookEvent = (
 )
 
 EVENT_TYPES: dict[str, type] = {
+    "conversation.handed_to_person": ConversationHandedToPersonEvent,
+    "conversation.handoff_ended": ConversationHandoffEndedEvent,
     "delivery.courier_location": DeliveryCourierLocationEvent,
     "delivery.created": DeliveryCreatedEvent,
     "delivery.message_skipped": DeliveryMessageSkippedEvent,

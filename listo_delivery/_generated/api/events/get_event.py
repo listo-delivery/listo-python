@@ -6,6 +6,10 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.conversation_handed_to_person_event import (
+    ConversationHandedToPersonEvent,
+)
+from ...models.conversation_handoff_ended_event import ConversationHandoffEndedEvent
 from ...models.delivery_courier_location_event import DeliveryCourierLocationEvent
 from ...models.delivery_created_event import DeliveryCreatedEvent
 from ...models.delivery_message_skipped_event import DeliveryMessageSkippedEvent
@@ -36,7 +40,9 @@ def _get_kwargs(
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> (
-    DeliveryCourierLocationEvent
+    ConversationHandedToPersonEvent
+    | ConversationHandoffEndedEvent
+    | DeliveryCourierLocationEvent
     | DeliveryCreatedEvent
     | DeliveryMessageSkippedEvent
     | DeliveryRatedEvent
@@ -53,7 +59,9 @@ def _parse_response(
         def _parse_response_200(
             data: object,
         ) -> (
-            DeliveryCourierLocationEvent
+            ConversationHandedToPersonEvent
+            | ConversationHandoffEndedEvent
+            | DeliveryCourierLocationEvent
             | DeliveryCreatedEvent
             | DeliveryMessageSkippedEvent
             | DeliveryRatedEvent
@@ -154,13 +162,33 @@ def _parse_response(
                 return componentsschemas_webhook_event_type_8
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_webhook_event_type_9 = (
+                    OrderStatusChangedEvent.from_dict(data)
+                )
+
+                return componentsschemas_webhook_event_type_9
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_webhook_event_type_10 = (
+                    ConversationHandedToPersonEvent.from_dict(data)
+                )
+
+                return componentsschemas_webhook_event_type_10
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
             if not isinstance(data, dict):
                 raise TypeError()
-            componentsschemas_webhook_event_type_9 = OrderStatusChangedEvent.from_dict(
-                data
+            componentsschemas_webhook_event_type_11 = (
+                ConversationHandoffEndedEvent.from_dict(data)
             )
 
-            return componentsschemas_webhook_event_type_9
+            return componentsschemas_webhook_event_type_11
 
         response_200 = _parse_response_200(response.json())
 
@@ -175,7 +203,9 @@ def _parse_response(
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    DeliveryCourierLocationEvent
+    ConversationHandedToPersonEvent
+    | ConversationHandoffEndedEvent
+    | DeliveryCourierLocationEvent
     | DeliveryCreatedEvent
     | DeliveryMessageSkippedEvent
     | DeliveryRatedEvent
@@ -199,7 +229,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[
-    DeliveryCourierLocationEvent
+    ConversationHandedToPersonEvent
+    | ConversationHandoffEndedEvent
+    | DeliveryCourierLocationEvent
     | DeliveryCreatedEvent
     | DeliveryMessageSkippedEvent
     | DeliveryRatedEvent
@@ -223,7 +255,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DeliveryCourierLocationEvent | DeliveryCreatedEvent | DeliveryMessageSkippedEvent | DeliveryRatedEvent | DeliveryStatusChangedEvent | DeliveryUpdatedEvent | OrderStatusChangedEvent | StoreConnectedEvent | StoreUpdatedEvent | WithdrawalUpdatedEvent]
+        Response[ConversationHandedToPersonEvent | ConversationHandoffEndedEvent | DeliveryCourierLocationEvent | DeliveryCreatedEvent | DeliveryMessageSkippedEvent | DeliveryRatedEvent | DeliveryStatusChangedEvent | DeliveryUpdatedEvent | OrderStatusChangedEvent | StoreConnectedEvent | StoreUpdatedEvent | WithdrawalUpdatedEvent]
     """
 
     kwargs = _get_kwargs(
@@ -242,7 +274,9 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> (
-    DeliveryCourierLocationEvent
+    ConversationHandedToPersonEvent
+    | ConversationHandoffEndedEvent
+    | DeliveryCourierLocationEvent
     | DeliveryCreatedEvent
     | DeliveryMessageSkippedEvent
     | DeliveryRatedEvent
@@ -267,7 +301,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DeliveryCourierLocationEvent | DeliveryCreatedEvent | DeliveryMessageSkippedEvent | DeliveryRatedEvent | DeliveryStatusChangedEvent | DeliveryUpdatedEvent | OrderStatusChangedEvent | StoreConnectedEvent | StoreUpdatedEvent | WithdrawalUpdatedEvent
+        ConversationHandedToPersonEvent | ConversationHandoffEndedEvent | DeliveryCourierLocationEvent | DeliveryCreatedEvent | DeliveryMessageSkippedEvent | DeliveryRatedEvent | DeliveryStatusChangedEvent | DeliveryUpdatedEvent | OrderStatusChangedEvent | StoreConnectedEvent | StoreUpdatedEvent | WithdrawalUpdatedEvent
     """
 
     return sync_detailed(
@@ -281,7 +315,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[
-    DeliveryCourierLocationEvent
+    ConversationHandedToPersonEvent
+    | ConversationHandoffEndedEvent
+    | DeliveryCourierLocationEvent
     | DeliveryCreatedEvent
     | DeliveryMessageSkippedEvent
     | DeliveryRatedEvent
@@ -305,7 +341,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[DeliveryCourierLocationEvent | DeliveryCreatedEvent | DeliveryMessageSkippedEvent | DeliveryRatedEvent | DeliveryStatusChangedEvent | DeliveryUpdatedEvent | OrderStatusChangedEvent | StoreConnectedEvent | StoreUpdatedEvent | WithdrawalUpdatedEvent]
+        Response[ConversationHandedToPersonEvent | ConversationHandoffEndedEvent | DeliveryCourierLocationEvent | DeliveryCreatedEvent | DeliveryMessageSkippedEvent | DeliveryRatedEvent | DeliveryStatusChangedEvent | DeliveryUpdatedEvent | OrderStatusChangedEvent | StoreConnectedEvent | StoreUpdatedEvent | WithdrawalUpdatedEvent]
     """
 
     kwargs = _get_kwargs(
@@ -322,7 +358,9 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> (
-    DeliveryCourierLocationEvent
+    ConversationHandedToPersonEvent
+    | ConversationHandoffEndedEvent
+    | DeliveryCourierLocationEvent
     | DeliveryCreatedEvent
     | DeliveryMessageSkippedEvent
     | DeliveryRatedEvent
@@ -347,7 +385,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        DeliveryCourierLocationEvent | DeliveryCreatedEvent | DeliveryMessageSkippedEvent | DeliveryRatedEvent | DeliveryStatusChangedEvent | DeliveryUpdatedEvent | OrderStatusChangedEvent | StoreConnectedEvent | StoreUpdatedEvent | WithdrawalUpdatedEvent
+        ConversationHandedToPersonEvent | ConversationHandoffEndedEvent | DeliveryCourierLocationEvent | DeliveryCreatedEvent | DeliveryMessageSkippedEvent | DeliveryRatedEvent | DeliveryStatusChangedEvent | DeliveryUpdatedEvent | OrderStatusChangedEvent | StoreConnectedEvent | StoreUpdatedEvent | WithdrawalUpdatedEvent
     """
 
     return (

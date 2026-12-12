@@ -24,6 +24,8 @@ from ._generated.models import (
     Delivery,
     DeliveryList,
     EventList,
+    Handoff,
+    HandoffList,
     LedgerEntryList,
     MenuWriteResult,
     Order,
@@ -223,6 +225,16 @@ OPERATIONS: dict[str, Operation] = {
         idempotent=False,
         parse=parse_event_response,
     ),
+    "getHandoff": Operation(
+        operation_id="getHandoff",
+        method="GET",
+        path="/v1/handoffs/{id}",
+        path_params=("id",),
+        has_body=False,
+        body_required=False,
+        idempotent=False,
+        parse=Handoff.from_dict,
+    ),
     "getOrder": Operation(
         operation_id="getOrder",
         method="GET",
@@ -302,6 +314,16 @@ OPERATIONS: dict[str, Operation] = {
         body_required=False,
         idempotent=False,
         parse=parse_event_page(EventList),
+    ),
+    "listHandoffs": Operation(
+        operation_id="listHandoffs",
+        method="GET",
+        path="/v1/handoffs",
+        path_params=(),
+        has_body=False,
+        body_required=False,
+        idempotent=False,
+        parse=HandoffList.from_dict,
     ),
     "listLedgerEntries": Operation(
         operation_id="listLedgerEntries",
@@ -661,6 +683,18 @@ class EventsResource(Resource):
         return self._client._execute(OPERATIONS["getEvent"], (id,), None, None, None)
 
 
+class HandoffsResource(Resource):
+    """Operations under ``client.handoffs``."""
+
+    def list(self, query: Mapping[str, Any] | None = None) -> HandoffList:
+        """List handoffs (``GET /v1/handoffs``)."""
+        return self._client._execute(OPERATIONS["listHandoffs"], (), None, query, None)
+
+    def retrieve(self, id: str) -> Handoff:
+        """Get a handoff (``GET /v1/handoffs/{id}``)."""
+        return self._client._execute(OPERATIONS["getHandoff"], (id,), None, None, None)
+
+
 class LedgerResource(Resource):
     """Operations under ``client.ledger``."""
 
@@ -892,6 +926,7 @@ RESOURCES: dict[str, type[Resource]] = {
     "connections": ConnectionsResource,
     "deliveries": DeliveriesResource,
     "events": EventsResource,
+    "handoffs": HandoffsResource,
     "ledger": LedgerResource,
     "orders": OrdersResource,
     "products": ProductsResource,
