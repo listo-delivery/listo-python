@@ -46,8 +46,8 @@ class Delivery:
     that answers a delivery (the create, the fetch, a list row, the
     reschedule, the cancel, the retry and the refund), so ONE type holds
     all of them. The `data` of a delivery event is the same object as
-    `DeliverySnapshot`, which differs in one thing: `incentive_cents` is
-    optional there.
+    `DeliverySnapshot`, which differs in two things: `incentive_cents` and
+    `tip_iva_cents` are optional there.
 
     Every operation returns the whole object. A field that a given call
     cannot yet have is present and null rather than missing: a create
@@ -126,11 +126,12 @@ class Delivery:
             tip_cents (int): The customer's tip for the courier, in Mexican peso cents: what your
                 own checkout collected and you sent on this delivery. It comes out of
                 the balance that pays for your store's deliveries when the delivery is
-                created, and it is passed to the courier once the delivery is
-                delivered. If the delivery never is delivered, the amount goes back to
-                the balance. It goes whole to the courier, with no margin taken, and
-                is deliberately OUTSIDE `fee_cents`. 0 when you sent none, and never
-                null.
+                created, plus 16% IVA (read the IVA as `tip_iva_cents`), and it is
+                passed to the courier once the delivery is delivered. If the delivery
+                never is delivered, the amount goes back to the balance with its IVA.
+                It goes whole to the courier, with no margin taken and without the
+                IVA, and is deliberately OUTSIDE `fee_cents`. 0 when you sent none,
+                and never null.
 
                 On an event recorded before release 1.54.0 (one with no
                 `incentive_cents`) this field is the business's incentive, the only
@@ -145,7 +146,7 @@ class Delivery:
                 and on any order booked while the charge was off. It is the figure
                 charged when the order was created, so it does not change if the
                 charge is later turned on or off. A create whose balance cannot
-                cover it together with `business_fee_cents`, `incentive_cents` and `tip_cents` is
+                cover it together with `business_fee_cents`, `incentive_cents`, `tip_cents` and `tip_iva_cents` is
                 refused with `402 insufficient_balance` and nothing is created. If
                 the order is canceled before the courier picks it up, the charge
                 goes back to the balance; an order that was picked up and then
@@ -347,9 +348,10 @@ class Delivery:
             updated_at (datetime.datetime):
             incentive_cents (int | Unset): The incentive you paid for the courier of this delivery, in Mexican
                 peso cents. It comes out of the balance that pays for your store's
-                deliveries when the delivery is created, and it is sent to the courier
-                network with the delivery, so a courier sees it before accepting the
-                order. It goes whole to the courier, with no margin taken.
+                deliveries when the delivery is created, plus 16% IVA (read the IVA
+                as `tip_iva_cents`), and it is sent to the courier network with the
+                delivery, so a courier sees it before accepting the order. It goes
+                whole to the courier, with no margin taken and without the IVA.
                 Deliberately OUTSIDE `fee_cents`, which is the delivery fee
                 `business_fee_cents` and `customer_fee_cents` sum back to. 0 when you
                 sent none, and never null on a delivery you read.
@@ -358,6 +360,22 @@ class Delivery:
                 (a resend delivers the stored event unchanged): on such an event
                 `tip_cents` is the incentive, so read the absent `incentive_cents`
                 as the `tip_cents` of that event and the customer's tip as 0.
+            tip_iva_cents (int | Unset): The IVA charged on `incentive_cents` plus `tip_cents`, in Mexican peso
+                cents: 16% on top of each, taken from the same balance with them, and
+                never sent to the courier, who receives the incentive and the tip
+                alone (an incentive of `3000` and a tip of `1000` are charged
+                $30.00 plus $4.80 and $10.00 plus $1.60, so this field is `640`).
+                Never null. It is 0 on a delivery whose incentive and tip were
+                charged before December 15, 2026 and have not been charged again
+                since: a retry charges the IVA on the incentive and the tip the
+                delivery carries, and from then on this field shows it. It is
+                deliberately OUTSIDE `fee_cents`, `incentive_cents` and `tip_cents`.
+                A create or a retry whose balance cannot cover it together with the
+                rest is refused with `402 insufficient_balance`.
+
+                An event recorded before release 1.63.0 (a resend delivers the stored
+                event unchanged) does not carry this field: read an absent
+                `tip_iva_cents` on an event as 0.
     """
 
     id: str
@@ -411,6 +429,7 @@ class Delivery:
     created_at: datetime.datetime
     updated_at: datetime.datetime
     incentive_cents: int | Unset = UNSET
+    tip_iva_cents: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -591,6 +610,8 @@ class Delivery:
 
         incentive_cents = self.incentive_cents
 
+        tip_iva_cents = self.tip_iva_cents
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -644,6 +665,8 @@ class Delivery:
         )
         if incentive_cents is not UNSET:
             field_dict["incentive_cents"] = incentive_cents
+        if tip_iva_cents is not UNSET:
+            field_dict["tip_iva_cents"] = tip_iva_cents
 
         return field_dict
 
@@ -1025,6 +1048,8 @@ class Delivery:
 
         incentive_cents = d.pop("incentive_cents", UNSET)
 
+        tip_iva_cents = d.pop("tip_iva_cents", UNSET)
+
         delivery = cls(
             id=id,
             external_id=external_id,
@@ -1072,6 +1097,7 @@ class Delivery:
             created_at=created_at,
             updated_at=updated_at,
             incentive_cents=incentive_cents,
+            tip_iva_cents=tip_iva_cents,
         )
 
         delivery.additional_properties = d

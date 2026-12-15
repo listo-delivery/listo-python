@@ -105,7 +105,11 @@ def sync_detailed(
     of the fee, the order protection when the order paid it, the courier
     incentive of the new attempt (`incentive_cents`, which the body may
     change) and the delivery's customer tip (`tip_cents`, which stays with
-    the delivery and cannot be changed). A balance that cannot cover the
+    the delivery and cannot be changed), plus `tip_iva_cents`: the 16% IVA
+    on those two amounts only, because the order protection already
+    includes its own IVA. The debit is `business_fee_cents +
+    order_protection_cents + incentive_cents + tip_cents +
+    tip_iva_cents`. A balance that cannot cover the
     sum refuses the retry with `402 insufficient_balance`, and the delivery
     stays at `no_courier`.
 
@@ -175,7 +179,11 @@ def sync(
     of the fee, the order protection when the order paid it, the courier
     incentive of the new attempt (`incentive_cents`, which the body may
     change) and the delivery's customer tip (`tip_cents`, which stays with
-    the delivery and cannot be changed). A balance that cannot cover the
+    the delivery and cannot be changed), plus `tip_iva_cents`: the 16% IVA
+    on those two amounts only, because the order protection already
+    includes its own IVA. The debit is `business_fee_cents +
+    order_protection_cents + incentive_cents + tip_cents +
+    tip_iva_cents`. A balance that cannot cover the
     sum refuses the retry with `402 insufficient_balance`, and the delivery
     stays at `no_courier`.
 
@@ -240,7 +248,11 @@ async def asyncio_detailed(
     of the fee, the order protection when the order paid it, the courier
     incentive of the new attempt (`incentive_cents`, which the body may
     change) and the delivery's customer tip (`tip_cents`, which stays with
-    the delivery and cannot be changed). A balance that cannot cover the
+    the delivery and cannot be changed), plus `tip_iva_cents`: the 16% IVA
+    on those two amounts only, because the order protection already
+    includes its own IVA. The debit is `business_fee_cents +
+    order_protection_cents + incentive_cents + tip_cents +
+    tip_iva_cents`. A balance that cannot cover the
     sum refuses the retry with `402 insufficient_balance`, and the delivery
     stays at `no_courier`.
 
@@ -308,7 +320,11 @@ async def asyncio(
     of the fee, the order protection when the order paid it, the courier
     incentive of the new attempt (`incentive_cents`, which the body may
     change) and the delivery's customer tip (`tip_cents`, which stays with
-    the delivery and cannot be changed). A balance that cannot cover the
+    the delivery and cannot be changed), plus `tip_iva_cents`: the 16% IVA
+    on those two amounts only, because the order protection already
+    includes its own IVA. The debit is `business_fee_cents +
+    order_protection_cents + incentive_cents + tip_cents +
+    tip_iva_cents`. A balance that cannot cover the
     sum refuses the retry with `402 insufficient_balance`, and the delivery
     stays at `no_courier`.
 
