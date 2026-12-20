@@ -102,16 +102,24 @@ def sync_detailed(
 
     A retry charges again what the failed attempt gave back, as one debit
     on the balance that pays for the store's deliveries: the store's share
-    of the fee, the order protection when the order paid it, the courier
-    incentive of the new attempt (`incentive_cents`, which the body may
-    change) and the delivery's customer tip (`tip_cents`, which stays with
-    the delivery and cannot be changed), plus `tip_iva_cents`: the 16% IVA
-    on those two amounts only, because the order protection already
-    includes its own IVA. The debit is `business_fee_cents +
-    order_protection_cents + incentive_cents + tip_cents +
-    tip_iva_cents`. A balance that cannot cover the
-    sum refuses the retry with `402 insufficient_balance`, and the delivery
-    stays at `no_courier`.
+    of the fee, the order protection when the order paid it from the
+    balance, the courier incentive of the new attempt (`incentive_cents`,
+    which the body may change) and the delivery's customer tip
+    (`tip_cents`, which stays with the delivery and cannot be changed),
+    plus `tip_iva_cents`: the 16% IVA on those two amounts only, because
+    the order protection already includes its own IVA. The debit is
+    `business_fee_cents + order_protection_cents + incentive_cents +
+    tip_cents + tip_iva_cents` when the delivery's
+    `order_protection_paid_from` is `balance`, and `business_fee_cents +
+    incentive_cents + tip_cents + tip_iva_cents` when it is
+    `card_payment`: that order protection came out of the customer's card
+    payment and was never taken from the balance, so a retry does not
+    charge it. Read the delivery's own `order_protection_paid_from`, never
+    its `payment_method`: a `card` delivery booked before release 1.64.0
+    (or created from an order placed before it) has its order protection
+    taken from the balance and a retry charges it again. A balance that
+    cannot cover the sum refuses the retry with `402
+    insufficient_balance`, and the delivery stays at `no_courier`.
 
     A retry the courier network refuses for its distance, at the very edge
     of the store's 15 km service area, answers `422 out_of_service_area`,
@@ -176,16 +184,24 @@ def sync(
 
     A retry charges again what the failed attempt gave back, as one debit
     on the balance that pays for the store's deliveries: the store's share
-    of the fee, the order protection when the order paid it, the courier
-    incentive of the new attempt (`incentive_cents`, which the body may
-    change) and the delivery's customer tip (`tip_cents`, which stays with
-    the delivery and cannot be changed), plus `tip_iva_cents`: the 16% IVA
-    on those two amounts only, because the order protection already
-    includes its own IVA. The debit is `business_fee_cents +
-    order_protection_cents + incentive_cents + tip_cents +
-    tip_iva_cents`. A balance that cannot cover the
-    sum refuses the retry with `402 insufficient_balance`, and the delivery
-    stays at `no_courier`.
+    of the fee, the order protection when the order paid it from the
+    balance, the courier incentive of the new attempt (`incentive_cents`,
+    which the body may change) and the delivery's customer tip
+    (`tip_cents`, which stays with the delivery and cannot be changed),
+    plus `tip_iva_cents`: the 16% IVA on those two amounts only, because
+    the order protection already includes its own IVA. The debit is
+    `business_fee_cents + order_protection_cents + incentive_cents +
+    tip_cents + tip_iva_cents` when the delivery's
+    `order_protection_paid_from` is `balance`, and `business_fee_cents +
+    incentive_cents + tip_cents + tip_iva_cents` when it is
+    `card_payment`: that order protection came out of the customer's card
+    payment and was never taken from the balance, so a retry does not
+    charge it. Read the delivery's own `order_protection_paid_from`, never
+    its `payment_method`: a `card` delivery booked before release 1.64.0
+    (or created from an order placed before it) has its order protection
+    taken from the balance and a retry charges it again. A balance that
+    cannot cover the sum refuses the retry with `402
+    insufficient_balance`, and the delivery stays at `no_courier`.
 
     A retry the courier network refuses for its distance, at the very edge
     of the store's 15 km service area, answers `422 out_of_service_area`,
@@ -245,16 +261,24 @@ async def asyncio_detailed(
 
     A retry charges again what the failed attempt gave back, as one debit
     on the balance that pays for the store's deliveries: the store's share
-    of the fee, the order protection when the order paid it, the courier
-    incentive of the new attempt (`incentive_cents`, which the body may
-    change) and the delivery's customer tip (`tip_cents`, which stays with
-    the delivery and cannot be changed), plus `tip_iva_cents`: the 16% IVA
-    on those two amounts only, because the order protection already
-    includes its own IVA. The debit is `business_fee_cents +
-    order_protection_cents + incentive_cents + tip_cents +
-    tip_iva_cents`. A balance that cannot cover the
-    sum refuses the retry with `402 insufficient_balance`, and the delivery
-    stays at `no_courier`.
+    of the fee, the order protection when the order paid it from the
+    balance, the courier incentive of the new attempt (`incentive_cents`,
+    which the body may change) and the delivery's customer tip
+    (`tip_cents`, which stays with the delivery and cannot be changed),
+    plus `tip_iva_cents`: the 16% IVA on those two amounts only, because
+    the order protection already includes its own IVA. The debit is
+    `business_fee_cents + order_protection_cents + incentive_cents +
+    tip_cents + tip_iva_cents` when the delivery's
+    `order_protection_paid_from` is `balance`, and `business_fee_cents +
+    incentive_cents + tip_cents + tip_iva_cents` when it is
+    `card_payment`: that order protection came out of the customer's card
+    payment and was never taken from the balance, so a retry does not
+    charge it. Read the delivery's own `order_protection_paid_from`, never
+    its `payment_method`: a `card` delivery booked before release 1.64.0
+    (or created from an order placed before it) has its order protection
+    taken from the balance and a retry charges it again. A balance that
+    cannot cover the sum refuses the retry with `402
+    insufficient_balance`, and the delivery stays at `no_courier`.
 
     A retry the courier network refuses for its distance, at the very edge
     of the store's 15 km service area, answers `422 out_of_service_area`,
@@ -317,16 +341,24 @@ async def asyncio(
 
     A retry charges again what the failed attempt gave back, as one debit
     on the balance that pays for the store's deliveries: the store's share
-    of the fee, the order protection when the order paid it, the courier
-    incentive of the new attempt (`incentive_cents`, which the body may
-    change) and the delivery's customer tip (`tip_cents`, which stays with
-    the delivery and cannot be changed), plus `tip_iva_cents`: the 16% IVA
-    on those two amounts only, because the order protection already
-    includes its own IVA. The debit is `business_fee_cents +
-    order_protection_cents + incentive_cents + tip_cents +
-    tip_iva_cents`. A balance that cannot cover the
-    sum refuses the retry with `402 insufficient_balance`, and the delivery
-    stays at `no_courier`.
+    of the fee, the order protection when the order paid it from the
+    balance, the courier incentive of the new attempt (`incentive_cents`,
+    which the body may change) and the delivery's customer tip
+    (`tip_cents`, which stays with the delivery and cannot be changed),
+    plus `tip_iva_cents`: the 16% IVA on those two amounts only, because
+    the order protection already includes its own IVA. The debit is
+    `business_fee_cents + order_protection_cents + incentive_cents +
+    tip_cents + tip_iva_cents` when the delivery's
+    `order_protection_paid_from` is `balance`, and `business_fee_cents +
+    incentive_cents + tip_cents + tip_iva_cents` when it is
+    `card_payment`: that order protection came out of the customer's card
+    payment and was never taken from the balance, so a retry does not
+    charge it. Read the delivery's own `order_protection_paid_from`, never
+    its `payment_method`: a `card` delivery booked before release 1.64.0
+    (or created from an order placed before it) has its order protection
+    taken from the balance and a retry charges it again. A balance that
+    cannot cover the sum refuses the retry with `402
+    insufficient_balance`, and the delivery stays at `no_courier`.
 
     A retry the courier network refuses for its distance, at the very edge
     of the store's 15 km service area, answers `422 out_of_service_area`,

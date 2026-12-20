@@ -129,12 +129,22 @@ def sync_detailed(
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
       Read the same figure on the delivery as `order_protection_cents`.
+      A delivery whose `order_protection_paid_from` is `card_payment` has
+      no such row: its order protection comes out of the customer's card
+      payment (see `order_protection_cents`), so nothing leaves the balance
+      for it. A delivery whose `order_protection_paid_from` is `balance`
+      has the row as described, whatever its `payment_method`: that is
+      every cash and `prepaid` delivery, and also a `card` delivery booked
+      before release 1.64.0 or created from an order placed before it.
     - `order_protection_refund` is that charge coming back, in full, when
       the order is canceled before the courier picked it up. Positive, and
       posted as its own row against the same `delivery_id`; a retried order
       can carry several debit and credit pairs, so net them by
       `delivery_id`. An order that was picked up and then lost or returned
-      keeps the charge, so it has no refund row.
+      keeps the charge, so it has no refund row. A delivery whose
+      `order_protection_paid_from` is `card_payment` has no refund row
+      either: its order protection goes back inside the refund of that card
+      payment, never to the balance.
     - `listo_charge_correction` is a charge Listo made in error and gave
       back: a `provider_charge` that turned out not to be yours to pay.
       Positive, tied to the order it corrects, and posted as its own row
@@ -261,12 +271,22 @@ def sync(
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
       Read the same figure on the delivery as `order_protection_cents`.
+      A delivery whose `order_protection_paid_from` is `card_payment` has
+      no such row: its order protection comes out of the customer's card
+      payment (see `order_protection_cents`), so nothing leaves the balance
+      for it. A delivery whose `order_protection_paid_from` is `balance`
+      has the row as described, whatever its `payment_method`: that is
+      every cash and `prepaid` delivery, and also a `card` delivery booked
+      before release 1.64.0 or created from an order placed before it.
     - `order_protection_refund` is that charge coming back, in full, when
       the order is canceled before the courier picked it up. Positive, and
       posted as its own row against the same `delivery_id`; a retried order
       can carry several debit and credit pairs, so net them by
       `delivery_id`. An order that was picked up and then lost or returned
-      keeps the charge, so it has no refund row.
+      keeps the charge, so it has no refund row. A delivery whose
+      `order_protection_paid_from` is `card_payment` has no refund row
+      either: its order protection goes back inside the refund of that card
+      payment, never to the balance.
     - `listo_charge_correction` is a charge Listo made in error and gave
       back: a `provider_charge` that turned out not to be yours to pay.
       Positive, tied to the order it corrects, and posted as its own row
@@ -388,12 +408,22 @@ async def asyncio_detailed(
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
       Read the same figure on the delivery as `order_protection_cents`.
+      A delivery whose `order_protection_paid_from` is `card_payment` has
+      no such row: its order protection comes out of the customer's card
+      payment (see `order_protection_cents`), so nothing leaves the balance
+      for it. A delivery whose `order_protection_paid_from` is `balance`
+      has the row as described, whatever its `payment_method`: that is
+      every cash and `prepaid` delivery, and also a `card` delivery booked
+      before release 1.64.0 or created from an order placed before it.
     - `order_protection_refund` is that charge coming back, in full, when
       the order is canceled before the courier picked it up. Positive, and
       posted as its own row against the same `delivery_id`; a retried order
       can carry several debit and credit pairs, so net them by
       `delivery_id`. An order that was picked up and then lost or returned
-      keeps the charge, so it has no refund row.
+      keeps the charge, so it has no refund row. A delivery whose
+      `order_protection_paid_from` is `card_payment` has no refund row
+      either: its order protection goes back inside the refund of that card
+      payment, never to the balance.
     - `listo_charge_correction` is a charge Listo made in error and gave
       back: a `provider_charge` that turned out not to be yours to pay.
       Positive, tied to the order it corrects, and posted as its own row
@@ -518,12 +548,22 @@ async def asyncio(
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
       Read the same figure on the delivery as `order_protection_cents`.
+      A delivery whose `order_protection_paid_from` is `card_payment` has
+      no such row: its order protection comes out of the customer's card
+      payment (see `order_protection_cents`), so nothing leaves the balance
+      for it. A delivery whose `order_protection_paid_from` is `balance`
+      has the row as described, whatever its `payment_method`: that is
+      every cash and `prepaid` delivery, and also a `card` delivery booked
+      before release 1.64.0 or created from an order placed before it.
     - `order_protection_refund` is that charge coming back, in full, when
       the order is canceled before the courier picked it up. Positive, and
       posted as its own row against the same `delivery_id`; a retried order
       can carry several debit and credit pairs, so net them by
       `delivery_id`. An order that was picked up and then lost or returned
-      keeps the charge, so it has no refund row.
+      keeps the charge, so it has no refund row. A delivery whose
+      `order_protection_paid_from` is `card_payment` has no refund row
+      either: its order protection goes back inside the refund of that card
+      payment, never to the balance.
     - `listo_charge_correction` is a charge Listo made in error and gave
       back: a `provider_charge` that turned out not to be yours to pay.
       Positive, tied to the order it corrects, and posted as its own row

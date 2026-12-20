@@ -15,6 +15,15 @@ from ..models.delivery_failure_reason_type_2_type_1 import (
 from ..models.delivery_failure_reason_type_3_type_1 import (
     DeliveryFailureReasonType3Type1,
 )
+from ..models.delivery_order_protection_paid_from_type_1 import (
+    DeliveryOrderProtectionPaidFromType1,
+)
+from ..models.delivery_order_protection_paid_from_type_2_type_1 import (
+    DeliveryOrderProtectionPaidFromType2Type1,
+)
+from ..models.delivery_order_protection_paid_from_type_3_type_1 import (
+    DeliveryOrderProtectionPaidFromType3Type1,
+)
 from ..models.delivery_origin import DeliveryOrigin
 from ..models.delivery_status import DeliveryStatus
 from ..models.delivery_vehicle import DeliveryVehicle
@@ -46,8 +55,8 @@ class Delivery:
     that answers a delivery (the create, the fetch, a list row, the
     reschedule, the cancel, the retry and the refund), so ONE type holds
     all of them. The `data` of a delivery event is the same object as
-    `DeliverySnapshot`, which differs in two things: `incentive_cents` and
-    `tip_iva_cents` are optional there.
+    `DeliverySnapshot`, which differs in three things: `incentive_cents`,
+    `tip_iva_cents` and `order_protection_paid_from` are optional there.
 
     Every operation returns the whole object. A field that a given call
     cannot yet have is present and null rather than missing: a create
@@ -139,18 +148,42 @@ class Delivery:
             order_protection_cents (int): The order protection charged on this delivery, in Mexican peso
                 cents: 2% of `order_value_cents` plus 16% IVA on an order above
                 $1,000 (a $1,200 order is charged $24.00 plus $3.84 of IVA, which
-                is `2784`), taken from the balance that pays for your store's
-                deliveries as its own line and never inside `fee_cents`,
-                `business_fee_cents` or `customer_fee_cents`. It is the whole
-                amount that left the balance, IVA included. 0, never null, on an order of $1,000 or less
-                and on any order booked while the charge was off. It is the figure
-                charged when the order was created, so it does not change if the
-                charge is later turned on or off. A create whose balance cannot
-                cover it together with `business_fee_cents`, `incentive_cents`, `tip_cents` and `tip_iva_cents` is
-                refused with `402 insufficient_balance` and nothing is created. If
-                the order is canceled before the courier picks it up, the charge
-                goes back to the balance; an order that was picked up and then
-                returned keeps it.
+                is `2784`), never inside `fee_cents`, `business_fee_cents` or
+                `customer_fee_cents`. It is the whole amount, IVA included. 0,
+                never null, on an order of $1,000 or less and on any order booked
+                while the charge was off. It is the figure charged when the order
+                was created, so it does not change if the charge is later turned
+                on or off.
+
+                Where it is collected is `order_protection_paid_from`, which each
+                delivery carries from the moment it is created and never changes.
+                Read it there, never from `payment_method` or from the date the
+                delivery was booked.
+
+                When `order_protection_paid_from` is `balance`, it is taken from
+                the balance that pays for your store's deliveries, as its own
+                ledger line. A create whose balance cannot cover it together with
+                `business_fee_cents`, `incentive_cents`, `tip_cents` and
+                `tip_iva_cents` is refused with `402 insufficient_balance` and
+                nothing is created. If the order is canceled before the courier
+                picks it up, the charge goes back to the balance; an order that was
+                picked up and then returned keeps it. This is every cash and
+                `prepaid` delivery, and also a `card` delivery booked before
+                release 1.64.0 or created from an order placed before it.
+
+                When `order_protection_paid_from` is `card_payment`, the order
+                protection comes out of the customer's card payment, before the
+                payment reaches the account that receives it. The customer does
+                not pay it: what they are charged is the order plus their share of
+                the delivery fee, as before. It is not taken from the balance, it
+                has no ledger line, and a balance that cannot cover it never
+                refuses the create: the balance check counts only what is taken
+                from the balance. If the order is canceled before the courier picks
+                it up, the customer's card payment is refunded in full and the
+                order protection goes back to you with it; a partial refund keeps
+                the whole order protection, and an order that was picked up keeps
+                it. Release 1.64.0 is the first that can produce it, for a `card`
+                delivery booked from then on.
 
                 Whatever the charge, if a picked-up order is lost Listo pays back
                 half its `order_value_cents`, on any order whatever its value and
@@ -376,6 +409,29 @@ class Delivery:
                 An event recorded before release 1.63.0 (a resend delivers the stored
                 event unchanged) does not carry this field: read an absent
                 `tip_iva_cents` on an event as 0.
+            order_protection_paid_from (DeliveryOrderProtectionPaidFromType1 | DeliveryOrderProtectionPaidFromType2Type1 |
+                DeliveryOrderProtectionPaidFromType3Type1 | None | Unset): Which pocket paid this delivery's order protection
+                (`order_protection_cents`), decided when the delivery is created
+                and never changed afterwards.
+
+                - `balance`: it was taken from the balance that pays for your
+                  store's deliveries, as an `order_protection` ledger line. Every
+                  cash and `prepaid` delivery, and a `card` delivery booked before
+                  release 1.64.0 or created from an order placed before it, read
+                  this.
+                - `card_payment`: it came out of the customer's card payment, with
+                  no ledger line, and the customer did not pay it on top. Only a
+                  `card` delivery booked from release 1.64.0 can read this.
+                - `null`: no order protection was paid (`order_protection_cents`
+                  is 0).
+
+                Read this field, never `payment_method`, to know where it was
+                collected: two `card` deliveries can differ. It is always present,
+                with `null` as an answer. An event recorded before release 1.64.0
+                (a resend delivers the stored event unchanged) does not carry it:
+                read `balance` when its `order_protection_cents` is above 0, as
+                every order protection was taken from the balance until then, and
+                `null` when it is 0.
     """
 
     id: str
@@ -430,6 +486,13 @@ class Delivery:
     updated_at: datetime.datetime
     incentive_cents: int | Unset = UNSET
     tip_iva_cents: int | Unset = UNSET
+    order_protection_paid_from: (
+        DeliveryOrderProtectionPaidFromType1
+        | DeliveryOrderProtectionPaidFromType2Type1
+        | DeliveryOrderProtectionPaidFromType3Type1
+        | None
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -612,6 +675,26 @@ class Delivery:
 
         tip_iva_cents = self.tip_iva_cents
 
+        order_protection_paid_from: None | str | Unset
+        if isinstance(self.order_protection_paid_from, Unset):
+            order_protection_paid_from = UNSET
+        elif (
+            isinstance(
+                self.order_protection_paid_from, DeliveryOrderProtectionPaidFromType1
+            )
+            or isinstance(
+                self.order_protection_paid_from,
+                DeliveryOrderProtectionPaidFromType2Type1,
+            )
+            or isinstance(
+                self.order_protection_paid_from,
+                DeliveryOrderProtectionPaidFromType3Type1,
+            )
+        ):
+            order_protection_paid_from = self.order_protection_paid_from.value
+        else:
+            order_protection_paid_from = self.order_protection_paid_from
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -667,6 +750,8 @@ class Delivery:
             field_dict["incentive_cents"] = incentive_cents
         if tip_iva_cents is not UNSET:
             field_dict["tip_iva_cents"] = tip_iva_cents
+        if order_protection_paid_from is not UNSET:
+            field_dict["order_protection_paid_from"] = order_protection_paid_from
 
         return field_dict
 
@@ -1050,6 +1135,62 @@ class Delivery:
 
         tip_iva_cents = d.pop("tip_iva_cents", UNSET)
 
+        def _parse_order_protection_paid_from(
+            data: object,
+        ) -> (
+            DeliveryOrderProtectionPaidFromType1
+            | DeliveryOrderProtectionPaidFromType2Type1
+            | DeliveryOrderProtectionPaidFromType3Type1
+            | None
+            | Unset
+        ):
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                order_protection_paid_from_type_1 = (
+                    DeliveryOrderProtectionPaidFromType1(data)
+                )
+
+                return order_protection_paid_from_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                order_protection_paid_from_type_2_type_1 = (
+                    DeliveryOrderProtectionPaidFromType2Type1(data)
+                )
+
+                return order_protection_paid_from_type_2_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                order_protection_paid_from_type_3_type_1 = (
+                    DeliveryOrderProtectionPaidFromType3Type1(data)
+                )
+
+                return order_protection_paid_from_type_3_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                DeliveryOrderProtectionPaidFromType1
+                | DeliveryOrderProtectionPaidFromType2Type1
+                | DeliveryOrderProtectionPaidFromType3Type1
+                | None
+                | Unset,
+                data,
+            )
+
+        order_protection_paid_from = _parse_order_protection_paid_from(
+            d.pop("order_protection_paid_from", UNSET)
+        )
+
         delivery = cls(
             id=id,
             external_id=external_id,
@@ -1098,6 +1239,7 @@ class Delivery:
             updated_at=updated_at,
             incentive_cents=incentive_cents,
             tip_iva_cents=tip_iva_cents,
+            order_protection_paid_from=order_protection_paid_from,
         )
 
         delivery.additional_properties = d

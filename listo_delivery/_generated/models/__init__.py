@@ -82,6 +82,15 @@ from .delivery_message_skipped_event import DeliveryMessageSkippedEvent
 from .delivery_message_skipped_event_type import DeliveryMessageSkippedEventType
 from .delivery_message_skipped_moment import DeliveryMessageSkippedMoment
 from .delivery_message_skipped_reason import DeliveryMessageSkippedReason
+from .delivery_order_protection_paid_from_type_1 import (
+    DeliveryOrderProtectionPaidFromType1,
+)
+from .delivery_order_protection_paid_from_type_2_type_1 import (
+    DeliveryOrderProtectionPaidFromType2Type1,
+)
+from .delivery_order_protection_paid_from_type_3_type_1 import (
+    DeliveryOrderProtectionPaidFromType3Type1,
+)
 from .delivery_origin import DeliveryOrigin
 from .delivery_payment import DeliveryPayment
 from .delivery_payment_method import DeliveryPaymentMethod
@@ -343,6 +352,9 @@ __all__ = (
     "DeliveryMessageSkippedEventType",
     "DeliveryMessageSkippedMoment",
     "DeliveryMessageSkippedReason",
+    "DeliveryOrderProtectionPaidFromType1",
+    "DeliveryOrderProtectionPaidFromType2Type1",
+    "DeliveryOrderProtectionPaidFromType3Type1",
     "DeliveryOrigin",
     "DeliveryPayment",
     "DeliveryPaymentMethod",
