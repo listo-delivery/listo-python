@@ -15,51 +15,54 @@ T = TypeVar("T", bound="StoreEventDataAddOnsType0")
 
 @_attrs_define
 class StoreEventDataAddOnsType0:
-    """The store's paid add-ons, or `null` when the store cannot hold any.
-    On Listo's self-serve pricing, the stores your account created itself
-    can hold add-ons; any other store shows `add_ons: null`.
-    When it is an object it has all five keys, each with every field.
-    Switch them on and off with `PATCH /v1/stores/{id}`. `wallet` and
-    `full_console` change the store's `access_tier` and are for live
-    stores: on a test store they read `available: false`. See
+    """The store's paid add-ons, or `null` when the store has none. It is
+    `null` where the plan already includes everything: see
+    [What every store includes](https://docs.listo.delivery/en/guides/whats-included).
+    It is an object only on the stores created by an account whose terms
+    have add-ons: one created before December 22, 2026, or that agreed
+    those terms in writing with Listo. When it is an object it has all
+    five keys, each with every field. Switch them on and off with
+    `PATCH /v1/stores/{id}`. `wallet` and `full_console` change the
+    store's `access_tier` and are for live stores: on a test store they
+    read `available: false`. See
     [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons).
 
         Attributes:
-            customer_whatsapp (StoreAddOn): One paid add-on of a store and where it stands. `customer_whatsapp`
-                sends the customer WhatsApp updates on each delivered trip, `ratings`
-                gives you the customer's rating of the food on the delivery (`rating`)
-                and sends a `delivery.rated` event, for the ratings given while it is on;
-                `card_payments` lets the store take
-                card payments, `wallet` gives the store its own balance, and
-                `full_console` gives the store its own console and its Plan Listo.
-            ratings (StoreAddOn): One paid add-on of a store and where it stands. `customer_whatsapp`
-                sends the customer WhatsApp updates on each delivered trip, `ratings`
-                gives you the customer's rating of the food on the delivery (`rating`)
-                and sends a `delivery.rated` event, for the ratings given while it is on;
-                `card_payments` lets the store take
-                card payments, `wallet` gives the store its own balance, and
-                `full_console` gives the store its own console and its Plan Listo.
-            card_payments (StoreAddOn): One paid add-on of a store and where it stands. `customer_whatsapp`
-                sends the customer WhatsApp updates on each delivered trip, `ratings`
-                gives you the customer's rating of the food on the delivery (`rating`)
-                and sends a `delivery.rated` event, for the ratings given while it is on;
-                `card_payments` lets the store take
-                card payments, `wallet` gives the store its own balance, and
-                `full_console` gives the store its own console and its Plan Listo.
-            wallet (StoreAddOn): One paid add-on of a store and where it stands. `customer_whatsapp`
-                sends the customer WhatsApp updates on each delivered trip, `ratings`
-                gives you the customer's rating of the food on the delivery (`rating`)
-                and sends a `delivery.rated` event, for the ratings given while it is on;
-                `card_payments` lets the store take
-                card payments, `wallet` gives the store its own balance, and
-                `full_console` gives the store its own console and its Plan Listo.
-            full_console (StoreAddOn): One paid add-on of a store and where it stands. `customer_whatsapp`
-                sends the customer WhatsApp updates on each delivered trip, `ratings`
-                gives you the customer's rating of the food on the delivery (`rating`)
-                and sends a `delivery.rated` event, for the ratings given while it is on;
-                `card_payments` lets the store take
-                card payments, `wallet` gives the store its own balance, and
-                `full_console` gives the store its own console and its Plan Listo.
+            customer_whatsapp (StoreAddOn): One paid add-on of a store that holds add-ons, and where it stands.
+                `customer_whatsapp` sends the customer WhatsApp updates on each
+                delivered trip, `ratings` gives you the customer's rating of the food on
+                the delivery (`rating`) and sends a `delivery.rated` event, for the
+                ratings given while it is on; `card_payments` lets the store take card
+                payments, `wallet` gives the store its own balance, and `full_console`
+                gives the store its own console and its Plan Listo.
+            ratings (StoreAddOn): One paid add-on of a store that holds add-ons, and where it stands.
+                `customer_whatsapp` sends the customer WhatsApp updates on each
+                delivered trip, `ratings` gives you the customer's rating of the food on
+                the delivery (`rating`) and sends a `delivery.rated` event, for the
+                ratings given while it is on; `card_payments` lets the store take card
+                payments, `wallet` gives the store its own balance, and `full_console`
+                gives the store its own console and its Plan Listo.
+            card_payments (StoreAddOn): One paid add-on of a store that holds add-ons, and where it stands.
+                `customer_whatsapp` sends the customer WhatsApp updates on each
+                delivered trip, `ratings` gives you the customer's rating of the food on
+                the delivery (`rating`) and sends a `delivery.rated` event, for the
+                ratings given while it is on; `card_payments` lets the store take card
+                payments, `wallet` gives the store its own balance, and `full_console`
+                gives the store its own console and its Plan Listo.
+            wallet (StoreAddOn): One paid add-on of a store that holds add-ons, and where it stands.
+                `customer_whatsapp` sends the customer WhatsApp updates on each
+                delivered trip, `ratings` gives you the customer's rating of the food on
+                the delivery (`rating`) and sends a `delivery.rated` event, for the
+                ratings given while it is on; `card_payments` lets the store take card
+                payments, `wallet` gives the store its own balance, and `full_console`
+                gives the store its own console and its Plan Listo.
+            full_console (StoreAddOn): One paid add-on of a store that holds add-ons, and where it stands.
+                `customer_whatsapp` sends the customer WhatsApp updates on each
+                delivered trip, `ratings` gives you the customer's rating of the food on
+                the delivery (`rating`) and sends a `delivery.rated` event, for the
+                ratings given while it is on; `card_payments` lets the store take card
+                payments, `wallet` gives the store its own balance, and `full_console`
+                gives the store its own console and its Plan Listo.
     """
 
     customer_whatsapp: StoreAddOn

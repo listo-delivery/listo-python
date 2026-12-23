@@ -16,14 +16,16 @@ T = TypeVar("T", bound="DeliveryRatingType0")
 
 @_attrs_define
 class DeliveryRatingType0:
-    """What the customer rated the FOOD, for a store with the `ratings`
-    add-on. Null for every other delivery, so the key is always there.
-    It is filled only for a rating the customer gave while the add-on
-    was on for the store: a rating given before you switched it on, or
-    after it ended, stays null for good, and a rating given while it was
-    on stays here after the add-on ends. The customer rates the food and
-    the delivery separately; only the food half is here. The `delivery.rated`
-    event carries the delivery with this filled, once.
+    """What the customer rated the FOOD, or null when there is no rating of
+    the food, so the key is always there. It is always null on a delivery
+    of a restaurant that connected to you. The customer rates the food and
+    the delivery separately; only the food half is here. The
+    `delivery.rated` event carries the delivery with this filled, once.
+    On an account that is not on the December 22, 2026 terms, ratings come
+    only from a store whose `ratings` add-on is on, so a store without
+    add-ons gets none. A rating given before you switched it on, or after
+    it ended, stays null for good, and a rating given while it was on stays here after
+    the add-on ends.
 
         Attributes:
             food_stars (int): The customer's stars for the food, 1 to 5. Example: 2.

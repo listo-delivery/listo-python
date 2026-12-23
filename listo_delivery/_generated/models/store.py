@@ -88,21 +88,19 @@ class Store:
                 Read-only.
             access_tier (StoreAccessTier): How much of Listo the store itself uses. An `api_only` store's
                 deliveries spend your balance, and a `wallet` or `full` store's
-                spend its own; `billing` says which. Writable on create and update
-                on a store of an account that does not buy add-ons. On a store your
-                account creates with add-ons, the tier follows the Restaurant balance
-                and Full console add-ons (`wallet` and `full` come only from
-                switching one on, and `api_only` only from the add-on ending), so a
-                create that asks for `wallet` or `full` is refused, and so is an
-                update that asks for a tier other than the one the store holds (an
-                update sending `api_only` to a store that holds `wallet` or `full`
-                included), with `422 validation_failed` and
-                `param: "access_tier"`; sending back the tier it holds is accepted.
-                Always `api_only` on a test store. A live store of an account
-                whose restaurants pay their own Plan Listo cannot be `api_only`: it
-                has no console to buy a plan from, so a create or an update that
-                asks for it is refused with `422 validation_failed` and
-                `param: "access_tier"`.
+                spend its own; `billing` says which. You choose it on create and
+                update, and changing it costs nothing. Always `api_only` on a test
+                store. Two cases of earlier terms are different. Where the store
+                holds add-ons, the tier follows its Restaurant balance and Full
+                console add-ons (`wallet` and `full` come only from switching one
+                on, and `api_only` only from the add-on ending): a create that asks
+                for `wallet` or `full`, and an update that asks for a tier other
+                than the one the store holds, are refused with
+                `422 validation_failed` and `param: "access_tier"`; sending back the
+                tier it holds is accepted. Where each restaurant pays its own Plan
+                Listo, a live store cannot be `api_only`, because it would have no
+                console to buy a plan from: a create or an update that asks for it
+                is refused the same way.
             markup_cents (int): Your own markup on every delivery of this store, in cents. It is
                 added to the delivery fee, split with the customer like the rest of
                 the fee, and credited to your balance when the delivery is
@@ -111,28 +109,45 @@ class Store:
                 so you never have to derive it: `partner` is yours, `store` is the
                 store's own. Read-only. It is not who pays the store's plan, which
                 is `plan.paid_by`.
+            customer_whatsapp_enabled (bool): Whether Listo sends this store's customers WhatsApp updates while a
+                trip is under way, from Listo's own number. On an account on the
+                December 22, 2026 terms (every account created from December 22, 2026,
+                unless it agreed earlier terms in writing with Listo) it is `true` for every
+                new store, and you turn it off or on for each store, at no cost, on
+                the create or on the update. It is read when each message leaves, so
+                a change also applies to the trips already on the way. With it
+                `false` the customer still gets the drop-off code, on a delivery
+                that asked for one, and the payment link of a `card` delivery, and
+                your webhooks carry every status as before. On any other account it
+                is read-only: on a store that holds add-ons it says whether the
+                `customer_whatsapp` add-on is on, and on any other store it is
+                always `true`. A restaurant that connected to you always reads
+                `true`.
+                 Example: True.
             test (bool):
             created_at (datetime.datetime):
-            plan (None | StorePlanType0): The store's Plan Listo, or `null` when the store needs no plan: a
-                test store, or a live store created before Plan Listo existed, which
+            plan (None | StorePlanType0): The store's plan (Plan Listo, or another plan on an account with
+                earlier terms), or `null` when the store needs no plan: a test
+                store, or a live store created before Plan Listo existed, which
                 keeps requesting couriers without one. It is also `null` when the
                 store pays its own plan (every store of an account whose stores pay
                 their own Plan Listo) and the restaurant has not bought one yet: the
                 restaurant buys it in its own console, and there is nothing for you
-                to pay or to reactivate. It is also `null` for a store your account
-                created itself on Listo's self-serve pricing with no monthly fee,
-                which needs no plan (a restaurant that connected to a self-serve
-                account keeps its own plan).
-                When it is an object every
-                key is present, and the ones that do not apply are `null`. See
+                to pay or to reactivate. It is also `null` for the stores created by
+                an account with no monthly fee (only in earlier terms), which need
+                no plan. When it is an object every key is present, and the ones
+                that do not apply are `null`. See
                 [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing).
-            add_ons (None | StoreAddOnsType0): The store's paid add-ons, or `null` when the store cannot hold any.
-                On Listo's self-serve pricing, the stores your account created itself
-                can hold add-ons; any other store shows `add_ons: null`.
-                When it is an object it has all five keys, each with every field.
-                Switch them on and off with `PATCH /v1/stores/{id}`. `wallet` and
-                `full_console` change the store's `access_tier` and are for live
-                stores: on a test store they read `available: false`. See
+            add_ons (None | StoreAddOnsType0): The store's paid add-ons, or `null` when the store has none. It is
+                `null` where the plan already includes everything: see
+                [What every store includes](https://docs.listo.delivery/en/guides/whats-included).
+                It is an object only on the stores created by an account whose terms
+                have add-ons: one created before December 22, 2026, or that agreed
+                those terms in writing with Listo. When it is an object it has all
+                five keys, each with every field. Switch them on and off with
+                `PATCH /v1/stores/{id}`. `wallet` and `full_console` change the
+                store's `access_tier` and are for live stores: on a test store they
+                read `available: false`. See
                 [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons).
             order_value_limits (StoreOrderValueLimits): The most an order may be worth at this store right now, per payment
                 type. A request above it is refused with `order_value_over_cap`
@@ -171,6 +186,7 @@ class Store:
     access_tier: StoreAccessTier
     markup_cents: int
     billing: StoreBilling
+    customer_whatsapp_enabled: bool
     test: bool
     created_at: datetime.datetime
     plan: None | StorePlanType0
@@ -224,6 +240,8 @@ class Store:
 
         billing = self.billing.value
 
+        customer_whatsapp_enabled = self.customer_whatsapp_enabled
+
         test = self.test
 
         created_at = self.created_at.isoformat()
@@ -265,6 +283,7 @@ class Store:
                 "access_tier": access_tier,
                 "markup_cents": markup_cents,
                 "billing": billing,
+                "customer_whatsapp_enabled": customer_whatsapp_enabled,
                 "test": test,
                 "created_at": created_at,
                 "plan": plan,
@@ -356,6 +375,8 @@ class Store:
 
         billing = StoreBilling(d.pop("billing"))
 
+        customer_whatsapp_enabled = d.pop("customer_whatsapp_enabled")
+
         test = d.pop("test")
 
         created_at = datetime.datetime.fromisoformat(d.pop("created_at"))
@@ -414,6 +435,7 @@ class Store:
             access_tier=access_tier,
             markup_cents=markup_cents,
             billing=billing,
+            customer_whatsapp_enabled=customer_whatsapp_enabled,
             test=test,
             created_at=created_at,
             plan=plan,

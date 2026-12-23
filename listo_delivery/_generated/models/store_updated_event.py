@@ -39,6 +39,10 @@ class StoreUpdatedEvent:
             account then: read the store (`GET /v1/stores/{id}`) for the current
             answer. An event recorded from 1.56.0 on carries it, `null` when there
             is nothing to name.
+
+            A store event recorded before `customer_whatsapp_enabled` was added is
+            returned unchanged too, so it does not carry it: read the store
+            (`GET /v1/stores/{id}`) for the current answer.
         test (bool | Unset): Present, and true, only on a test event you asked for with
             `POST /v1/test_webhooks`. A real event does not carry the field at
             all. A test event's `data` is a sample whose ids resolve to nothing.

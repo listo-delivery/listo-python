@@ -26,22 +26,28 @@ class CreateStoreRequest:
         pickup_notes (str | Unset): Instructions for the courier at the store, up to 280 characters.
         timezone (str | Unset): An IANA time zone name.
         default_business_fee_share (int | Unset): The percent of the delivery fee the store pays by default.
-        access_tier (CreateStoreRequestAccessTier | Unset): What the store gets besides the API. On a store your account
-            creates with add-ons, `wallet` and `full` come only from the
-            Restaurant balance and Full console add-ons, so a create that asks
-            for either tier is refused with `422 validation_failed` and
-            `param: "access_tier"`. `api_only` is accepted.
+        access_tier (CreateStoreRequestAccessTier | Unset): What the store gets besides the API: nothing (`api_only`,
+            the
+            default), its own balance (`wallet`), or the whole Listo console too
+            (`full`). Changing it later costs nothing. Where your stores hold
+            add-ons, `wallet` and `full` come only from the Restaurant balance
+            and Full console add-ons, so a create that asks for either tier is
+            refused with `422 validation_failed` and `param: "access_tier"`.
         markup_cents (int | Unset): Your markup on each delivery, in centavos, up to 1000000.
         external_id (str | Unset): Your own reference for this location.
         owner_email (str | Unset): The restaurant owner to invite, for a store with a console.
         branch_of (str | Unset): The `st_` id of one of your stores, in the mode of your key. The new
             store joins that store's account instead of getting one of its own.
             Every store of that account must be yours. The new store gets the
-            `access_tier` you send (or, on self-serve pricing, the tier its own
-            add-ons give it), whatever the other stores of the account hold. Not
-            stored: the store object's own `branch_of` is how you read the
-            grouping back.
+            `access_tier` you send (or, where your stores hold add-ons, the tier
+            its own add-ons give it), whatever the other stores of the account
+            hold. Not stored: the store object's own `branch_of` is how you read
+            the grouping back.
              Example: st_4bR8kM2wQ7xT1nV5cZ9pLdYe.
+        customer_whatsapp_enabled (bool | Unset): Whether Listo sends this store's customers its WhatsApp updates. Left
+            out, they are on. `false` is accepted on an account on the December
+            22, 2026 terms. On a store that holds add-ons they follow the
+            `customer_whatsapp` add-on.
     """
 
     name: str
@@ -58,6 +64,7 @@ class CreateStoreRequest:
     external_id: str | Unset = UNSET
     owner_email: str | Unset = UNSET
     branch_of: str | Unset = UNSET
+    customer_whatsapp_enabled: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -91,6 +98,8 @@ class CreateStoreRequest:
 
         branch_of = self.branch_of
 
+        customer_whatsapp_enabled = self.customer_whatsapp_enabled
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -122,6 +131,8 @@ class CreateStoreRequest:
             field_dict["owner_email"] = owner_email
         if branch_of is not UNSET:
             field_dict["branch_of"] = branch_of
+        if customer_whatsapp_enabled is not UNSET:
+            field_dict["customer_whatsapp_enabled"] = customer_whatsapp_enabled
 
         return field_dict
 
@@ -161,6 +172,8 @@ class CreateStoreRequest:
 
         branch_of = d.pop("branch_of", UNSET)
 
+        customer_whatsapp_enabled = d.pop("customer_whatsapp_enabled", UNSET)
+
         create_store_request = cls(
             name=name,
             phone=phone,
@@ -176,6 +189,7 @@ class CreateStoreRequest:
             external_id=external_id,
             owner_email=owner_email,
             branch_of=branch_of,
+            customer_whatsapp_enabled=customer_whatsapp_enabled,
         )
 
         create_store_request.additional_properties = d

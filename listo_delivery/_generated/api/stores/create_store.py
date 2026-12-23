@@ -159,10 +159,18 @@ def sync_detailed(
     account also holds a venue that is not yours, the refusal is
     `409 branch_account_not_exclusive`. Each store keeps its own
     `access_tier`, also inside a shared account: the new store gets the
-    tier you send (or, on self-serve pricing, the tier its own add-ons give
-    it), and changing the tier of one store never changes another.
-    The store object tells you which stores share an account through its
-    own `branch_of`.
+    tier you send (or, where your stores hold add-ons, the tier its own
+    add-ons give it), and changing the tier of one store never changes
+    another. The store object tells you which stores share an account
+    through its own `branch_of`.
+
+    `customer_whatsapp_enabled` is optional: send `false` when your platform
+    already writes to its customers, so Listo does not send them its WhatsApp
+    updates. Left out, the updates are on, except on a store that holds
+    add-ons, where they follow its `customer_whatsapp` add-on. Only an
+    account on the December 22, 2026 terms can turn them off; on any other,
+    the value the store cannot have is refused with `422 validation_failed`
+    and `param: "customer_whatsapp_enabled"`, and nothing is created.
 
     Listo delivers in Mexico, and a `street` that resolves to another
     country is refused with `422 unsupported_country`: nothing is created,
@@ -170,12 +178,15 @@ def sync_detailed(
     cannot resolve at all is not refused. It is stored as you sent it and
     located on the first delivery.
 
-    What a live create does about the store's plan depends on who
-    pays it on your account (see
-    [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)).
+    A live create starts the store's plan (see
+    [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)): Plan Listo, one price a
+    month with
+    [everything included](https://docs.listo.delivery/en/guides/whats-included),
+    charged to you. An account created before December 22, 2026, or that
+    agreed earlier terms in writing with Listo, keeps those terms, which can
+    be another plan.
 
-    If you pay your stores' plans (the monthly API plan of Listo's self-serve
-    pricing, MX$999 plus IVA a month, or Plan Listo), the store starts its plan. Unless
+    Unless
     Listo granted your account live trial deliveries and you still have
     some left, its first month is charged to you in this same request, from
     your live balance or from the card saved on your account. If you do
@@ -195,16 +206,15 @@ def sync_detailed(
     first month: if neither your balance nor your card covers it, the store
     waits as before).
 
-    If your account is set up so that each restaurant pays its own plan,
-    nothing is charged to you: the store is created with no plan (`plan` is
-    `null`) and the restaurant buys its own Plan Listo in its Listo console.
-    Its deliveries are refused with `402 plan_required` until it does.
+    If those terms have each restaurant pay its own plan, nothing is charged
+    to you: the store is created with no plan (`plan` is `null`) and the
+    restaurant buys its own Plan Listo in its Listo console. Its deliveries
+    are refused with `402 plan_required` until it does.
 
-    If your account joined Listo's self-serve pricing with no monthly fee,
-    the store you create carries no plan: it is created with no plan (`plan`
-    is `null`), nothing is charged for a plan, and its deliveries are not
-    refused for lack of one. You pay for each trip and for the add-ons you
-    switch on.
+    If they have no monthly fee, the store you create carries no plan: it is
+    created with no plan (`plan` is `null`), nothing is charged for a plan,
+    and its deliveries are not refused for lack of one. You pay for each
+    trip and for the add-ons you switch on.
 
     A test store has no plan.
 
@@ -308,10 +318,18 @@ def sync(
     account also holds a venue that is not yours, the refusal is
     `409 branch_account_not_exclusive`. Each store keeps its own
     `access_tier`, also inside a shared account: the new store gets the
-    tier you send (or, on self-serve pricing, the tier its own add-ons give
-    it), and changing the tier of one store never changes another.
-    The store object tells you which stores share an account through its
-    own `branch_of`.
+    tier you send (or, where your stores hold add-ons, the tier its own
+    add-ons give it), and changing the tier of one store never changes
+    another. The store object tells you which stores share an account
+    through its own `branch_of`.
+
+    `customer_whatsapp_enabled` is optional: send `false` when your platform
+    already writes to its customers, so Listo does not send them its WhatsApp
+    updates. Left out, the updates are on, except on a store that holds
+    add-ons, where they follow its `customer_whatsapp` add-on. Only an
+    account on the December 22, 2026 terms can turn them off; on any other,
+    the value the store cannot have is refused with `422 validation_failed`
+    and `param: "customer_whatsapp_enabled"`, and nothing is created.
 
     Listo delivers in Mexico, and a `street` that resolves to another
     country is refused with `422 unsupported_country`: nothing is created,
@@ -319,12 +337,15 @@ def sync(
     cannot resolve at all is not refused. It is stored as you sent it and
     located on the first delivery.
 
-    What a live create does about the store's plan depends on who
-    pays it on your account (see
-    [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)).
+    A live create starts the store's plan (see
+    [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)): Plan Listo, one price a
+    month with
+    [everything included](https://docs.listo.delivery/en/guides/whats-included),
+    charged to you. An account created before December 22, 2026, or that
+    agreed earlier terms in writing with Listo, keeps those terms, which can
+    be another plan.
 
-    If you pay your stores' plans (the monthly API plan of Listo's self-serve
-    pricing, MX$999 plus IVA a month, or Plan Listo), the store starts its plan. Unless
+    Unless
     Listo granted your account live trial deliveries and you still have
     some left, its first month is charged to you in this same request, from
     your live balance or from the card saved on your account. If you do
@@ -344,16 +365,15 @@ def sync(
     first month: if neither your balance nor your card covers it, the store
     waits as before).
 
-    If your account is set up so that each restaurant pays its own plan,
-    nothing is charged to you: the store is created with no plan (`plan` is
-    `null`) and the restaurant buys its own Plan Listo in its Listo console.
-    Its deliveries are refused with `402 plan_required` until it does.
+    If those terms have each restaurant pay its own plan, nothing is charged
+    to you: the store is created with no plan (`plan` is `null`) and the
+    restaurant buys its own Plan Listo in its Listo console. Its deliveries
+    are refused with `402 plan_required` until it does.
 
-    If your account joined Listo's self-serve pricing with no monthly fee,
-    the store you create carries no plan: it is created with no plan (`plan`
-    is `null`), nothing is charged for a plan, and its deliveries are not
-    refused for lack of one. You pay for each trip and for the add-ons you
-    switch on.
+    If they have no monthly fee, the store you create carries no plan: it is
+    created with no plan (`plan` is `null`), nothing is charged for a plan,
+    and its deliveries are not refused for lack of one. You pay for each
+    trip and for the add-ons you switch on.
 
     A test store has no plan.
 
@@ -452,10 +472,18 @@ async def asyncio_detailed(
     account also holds a venue that is not yours, the refusal is
     `409 branch_account_not_exclusive`. Each store keeps its own
     `access_tier`, also inside a shared account: the new store gets the
-    tier you send (or, on self-serve pricing, the tier its own add-ons give
-    it), and changing the tier of one store never changes another.
-    The store object tells you which stores share an account through its
-    own `branch_of`.
+    tier you send (or, where your stores hold add-ons, the tier its own
+    add-ons give it), and changing the tier of one store never changes
+    another. The store object tells you which stores share an account
+    through its own `branch_of`.
+
+    `customer_whatsapp_enabled` is optional: send `false` when your platform
+    already writes to its customers, so Listo does not send them its WhatsApp
+    updates. Left out, the updates are on, except on a store that holds
+    add-ons, where they follow its `customer_whatsapp` add-on. Only an
+    account on the December 22, 2026 terms can turn them off; on any other,
+    the value the store cannot have is refused with `422 validation_failed`
+    and `param: "customer_whatsapp_enabled"`, and nothing is created.
 
     Listo delivers in Mexico, and a `street` that resolves to another
     country is refused with `422 unsupported_country`: nothing is created,
@@ -463,12 +491,15 @@ async def asyncio_detailed(
     cannot resolve at all is not refused. It is stored as you sent it and
     located on the first delivery.
 
-    What a live create does about the store's plan depends on who
-    pays it on your account (see
-    [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)).
+    A live create starts the store's plan (see
+    [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)): Plan Listo, one price a
+    month with
+    [everything included](https://docs.listo.delivery/en/guides/whats-included),
+    charged to you. An account created before December 22, 2026, or that
+    agreed earlier terms in writing with Listo, keeps those terms, which can
+    be another plan.
 
-    If you pay your stores' plans (the monthly API plan of Listo's self-serve
-    pricing, MX$999 plus IVA a month, or Plan Listo), the store starts its plan. Unless
+    Unless
     Listo granted your account live trial deliveries and you still have
     some left, its first month is charged to you in this same request, from
     your live balance or from the card saved on your account. If you do
@@ -488,16 +519,15 @@ async def asyncio_detailed(
     first month: if neither your balance nor your card covers it, the store
     waits as before).
 
-    If your account is set up so that each restaurant pays its own plan,
-    nothing is charged to you: the store is created with no plan (`plan` is
-    `null`) and the restaurant buys its own Plan Listo in its Listo console.
-    Its deliveries are refused with `402 plan_required` until it does.
+    If those terms have each restaurant pay its own plan, nothing is charged
+    to you: the store is created with no plan (`plan` is `null`) and the
+    restaurant buys its own Plan Listo in its Listo console. Its deliveries
+    are refused with `402 plan_required` until it does.
 
-    If your account joined Listo's self-serve pricing with no monthly fee,
-    the store you create carries no plan: it is created with no plan (`plan`
-    is `null`), nothing is charged for a plan, and its deliveries are not
-    refused for lack of one. You pay for each trip and for the add-ons you
-    switch on.
+    If they have no monthly fee, the store you create carries no plan: it is
+    created with no plan (`plan` is `null`), nothing is charged for a plan,
+    and its deliveries are not refused for lack of one. You pay for each
+    trip and for the add-ons you switch on.
 
     A test store has no plan.
 
@@ -599,10 +629,18 @@ async def asyncio(
     account also holds a venue that is not yours, the refusal is
     `409 branch_account_not_exclusive`. Each store keeps its own
     `access_tier`, also inside a shared account: the new store gets the
-    tier you send (or, on self-serve pricing, the tier its own add-ons give
-    it), and changing the tier of one store never changes another.
-    The store object tells you which stores share an account through its
-    own `branch_of`.
+    tier you send (or, where your stores hold add-ons, the tier its own
+    add-ons give it), and changing the tier of one store never changes
+    another. The store object tells you which stores share an account
+    through its own `branch_of`.
+
+    `customer_whatsapp_enabled` is optional: send `false` when your platform
+    already writes to its customers, so Listo does not send them its WhatsApp
+    updates. Left out, the updates are on, except on a store that holds
+    add-ons, where they follow its `customer_whatsapp` add-on. Only an
+    account on the December 22, 2026 terms can turn them off; on any other,
+    the value the store cannot have is refused with `422 validation_failed`
+    and `param: "customer_whatsapp_enabled"`, and nothing is created.
 
     Listo delivers in Mexico, and a `street` that resolves to another
     country is refused with `422 unsupported_country`: nothing is created,
@@ -610,12 +648,15 @@ async def asyncio(
     cannot resolve at all is not refused. It is stored as you sent it and
     located on the first delivery.
 
-    What a live create does about the store's plan depends on who
-    pays it on your account (see
-    [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)).
+    A live create starts the store's plan (see
+    [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)): Plan Listo, one price a
+    month with
+    [everything included](https://docs.listo.delivery/en/guides/whats-included),
+    charged to you. An account created before December 22, 2026, or that
+    agreed earlier terms in writing with Listo, keeps those terms, which can
+    be another plan.
 
-    If you pay your stores' plans (the monthly API plan of Listo's self-serve
-    pricing, MX$999 plus IVA a month, or Plan Listo), the store starts its plan. Unless
+    Unless
     Listo granted your account live trial deliveries and you still have
     some left, its first month is charged to you in this same request, from
     your live balance or from the card saved on your account. If you do
@@ -635,16 +676,15 @@ async def asyncio(
     first month: if neither your balance nor your card covers it, the store
     waits as before).
 
-    If your account is set up so that each restaurant pays its own plan,
-    nothing is charged to you: the store is created with no plan (`plan` is
-    `null`) and the restaurant buys its own Plan Listo in its Listo console.
-    Its deliveries are refused with `402 plan_required` until it does.
+    If those terms have each restaurant pay its own plan, nothing is charged
+    to you: the store is created with no plan (`plan` is `null`) and the
+    restaurant buys its own Plan Listo in its Listo console. Its deliveries
+    are refused with `402 plan_required` until it does.
 
-    If your account joined Listo's self-serve pricing with no monthly fee,
-    the store you create carries no plan: it is created with no plan (`plan`
-    is `null`), nothing is charged for a plan, and its deliveries are not
-    refused for lack of one. You pay for each trip and for the add-ons you
-    switch on.
+    If they have no monthly fee, the store you create carries no plan: it is
+    created with no plan (`plan` is `null`), nothing is charged for a plan,
+    and its deliveries are not refused for lack of one. You pay for each
+    trip and for the add-ons you switch on.
 
     A test store has no plan.
 

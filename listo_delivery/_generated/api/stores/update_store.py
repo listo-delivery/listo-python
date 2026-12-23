@@ -107,48 +107,61 @@ def sync_detailed(
     `422 unsupported_country`, exactly as on the create, and the store keeps
     the address it had.
 
-    `add_ons` switches the store's paid add-ons on and off. On Listo's
-    self-serve pricing, the stores your account created itself can hold
-    add-ons; any other store answers `422 add_ons_unavailable`. Send only the keys you are changing; a
-    key you
-    leave out is untouched. Switching a pay-per-use add-on on or off
+    `customer_whatsapp_enabled` turns the WhatsApp updates Listo sends this
+    store's customers off or on, on the stores created by an account on the
+    December 22, 2026 terms (every account created from December 22, 2026,
+    unless it agreed earlier terms in writing with Listo). It costs nothing
+    and applies at once, also to the trips already on the way. With it off
+    the customer still gets the drop-off code, on a delivery that asked for
+    one, and the payment link of a `card` delivery. On any other store the
+    field is read-only: sending back the value it reads is accepted, and the
+    other one is refused with `422 validation_failed` and
+    `param: "customer_whatsapp_enabled"`. See
+    [What every store includes](https://docs.listo.delivery/en/guides/whats-included).
+
+    `add_ons` switches a store's paid add-ons on and off. Only a store that
+    holds add-ons has them to switch: its `add_ons` is an object. Those are
+    the stores created by an account whose earlier terms have add-ons. Where
+    `add_ons` is `null`, because the plan already includes everything or the
+    account's terms have no add-ons, this field answers
+    `422 add_ons_unavailable`. Send only the keys you are changing; a key
+    you leave out is untouched. Switching a pay-per-use add-on on or off
     (`customer_whatsapp`, `card_payments`) is free and immediate, and it is
     charged afterwards, per use. Switching the monthly add-on `ratings` on
     charges its first month now, from your balance, or from your saved card
     if you chose card, and the add-on is on only once that month is paid. If
-    it cannot be paid the request is refused with `402
-    insufficient_balance`, nothing is charged, the add-on stays off and none
-    of the other fields in the same request is saved. Switching a monthly
-    add-on off keeps it
-    running until the end of the month already paid. A card payment the bank
-    has not answered yet answers `409 charge_in_flight`; repeat the request
-    shortly. `wallet` (Restaurant balance) and `full_console` (Full console)
-    are monthly like `ratings`, are for live stores, and move the store's
-    `access_tier` in the same act: `wallet` for Restaurant balance, `full`
-    for Full console, and back to `api_only` when the paid month ends,
-    unless another add-on starts the next day: a Restaurant balance paid
-    while Full console is running out starts the day after Full console's
-    last day, and the store goes from `full` to `wallet` that day. Switching
-    Restaurant balance on while Full console is on is refused with
-    `422 validation_failed` and `param: "add_ons.wallet"`, because Full
-    console includes it, and so is switching `ratings` on (`422
-    validation_failed`, `param: "add_ons.ratings"`): while Full console is
-    on, the food rating, the WhatsApp updates and the payment links are
-    included in it, with no charge of their own on any of the store's
-    deliveries or payments, the ones you create through the API included,
-    and the rating still reaches you on the delivery and by webhook.
-    Switching `full_console` on while the store pays for `ratings` ends that
-    monthly add-on with no refund. On a store of an account on monthly
-    terms, `full_console` is the store's Plan Listo and it replaces the
-    store's monthly API plan, never charged on top of it. On a test store they read `available: false`,
-    and
-    asking to switch either on is refused with `422 validation_failed` and
-    `param: "add_ons.wallet"` or `"add_ons.full_console"`, before anything
-    is changed or charged. A request that switches on more than one add-on
-    that would charge is refused with `422 validation_failed` and
-    `param: "add_ons.<key>"`, before anything is changed or charged: send
-    them in separate requests. On a store of this kind `access_tier` is not
-    set directly. See
+    it cannot be paid the request is refused with
+    `402 insufficient_balance`, nothing is charged, the add-on stays off and
+    none of the other fields in the same request is saved. Switching a
+    monthly add-on off keeps it running until the end of the month already
+    paid. A card payment the bank has not answered yet answers
+    `409 charge_in_flight`; repeat the request shortly. `wallet` (Restaurant
+    balance) and `full_console` (Full console) are monthly like `ratings`,
+    are for live stores, and move the store's `access_tier` in the same act:
+    `wallet` for Restaurant balance, `full` for Full console, and back to
+    `api_only` when the paid month ends, unless another add-on starts the
+    next day: a Restaurant balance paid while Full console is running out
+    starts the day after Full console's last day, and the store goes from
+    `full` to `wallet` that day. Switching Restaurant balance on while Full
+    console is on is refused with `422 validation_failed` and
+    `param: "add_ons.wallet"`, because Full console includes it, and so is
+    switching `ratings` on (`422 validation_failed`,
+    `param: "add_ons.ratings"`): while Full console is on, the food rating,
+    the WhatsApp updates and the payment links are included in it, with no
+    charge of their own on any of the store's deliveries or payments, the
+    ones you create through the API included, and the rating still reaches
+    you on the delivery and by webhook. Switching `full_console` on while
+    the store pays for `ratings` ends that monthly add-on with no refund. On
+    a store that pays the monthly API plan (MX$999 plus IVA, only in earlier
+    terms), `full_console` is the store's Plan Listo and it replaces that
+    plan, never charged on top of it. On a test store they read
+    `available: false`, and asking to switch either on is refused with
+    `422 validation_failed` and `param: "add_ons.wallet"` or
+    `"add_ons.full_console"`, before anything is changed or charged. A
+    request that switches on more than one add-on that would charge is
+    refused with `422 validation_failed` and `param: "add_ons.<key>"`,
+    before anything is changed or charged: send them in separate requests.
+    On a store of this kind `access_tier` is not set directly. See
     [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons).
 
     Args:
@@ -208,48 +221,61 @@ def sync(
     `422 unsupported_country`, exactly as on the create, and the store keeps
     the address it had.
 
-    `add_ons` switches the store's paid add-ons on and off. On Listo's
-    self-serve pricing, the stores your account created itself can hold
-    add-ons; any other store answers `422 add_ons_unavailable`. Send only the keys you are changing; a
-    key you
-    leave out is untouched. Switching a pay-per-use add-on on or off
+    `customer_whatsapp_enabled` turns the WhatsApp updates Listo sends this
+    store's customers off or on, on the stores created by an account on the
+    December 22, 2026 terms (every account created from December 22, 2026,
+    unless it agreed earlier terms in writing with Listo). It costs nothing
+    and applies at once, also to the trips already on the way. With it off
+    the customer still gets the drop-off code, on a delivery that asked for
+    one, and the payment link of a `card` delivery. On any other store the
+    field is read-only: sending back the value it reads is accepted, and the
+    other one is refused with `422 validation_failed` and
+    `param: "customer_whatsapp_enabled"`. See
+    [What every store includes](https://docs.listo.delivery/en/guides/whats-included).
+
+    `add_ons` switches a store's paid add-ons on and off. Only a store that
+    holds add-ons has them to switch: its `add_ons` is an object. Those are
+    the stores created by an account whose earlier terms have add-ons. Where
+    `add_ons` is `null`, because the plan already includes everything or the
+    account's terms have no add-ons, this field answers
+    `422 add_ons_unavailable`. Send only the keys you are changing; a key
+    you leave out is untouched. Switching a pay-per-use add-on on or off
     (`customer_whatsapp`, `card_payments`) is free and immediate, and it is
     charged afterwards, per use. Switching the monthly add-on `ratings` on
     charges its first month now, from your balance, or from your saved card
     if you chose card, and the add-on is on only once that month is paid. If
-    it cannot be paid the request is refused with `402
-    insufficient_balance`, nothing is charged, the add-on stays off and none
-    of the other fields in the same request is saved. Switching a monthly
-    add-on off keeps it
-    running until the end of the month already paid. A card payment the bank
-    has not answered yet answers `409 charge_in_flight`; repeat the request
-    shortly. `wallet` (Restaurant balance) and `full_console` (Full console)
-    are monthly like `ratings`, are for live stores, and move the store's
-    `access_tier` in the same act: `wallet` for Restaurant balance, `full`
-    for Full console, and back to `api_only` when the paid month ends,
-    unless another add-on starts the next day: a Restaurant balance paid
-    while Full console is running out starts the day after Full console's
-    last day, and the store goes from `full` to `wallet` that day. Switching
-    Restaurant balance on while Full console is on is refused with
-    `422 validation_failed` and `param: "add_ons.wallet"`, because Full
-    console includes it, and so is switching `ratings` on (`422
-    validation_failed`, `param: "add_ons.ratings"`): while Full console is
-    on, the food rating, the WhatsApp updates and the payment links are
-    included in it, with no charge of their own on any of the store's
-    deliveries or payments, the ones you create through the API included,
-    and the rating still reaches you on the delivery and by webhook.
-    Switching `full_console` on while the store pays for `ratings` ends that
-    monthly add-on with no refund. On a store of an account on monthly
-    terms, `full_console` is the store's Plan Listo and it replaces the
-    store's monthly API plan, never charged on top of it. On a test store they read `available: false`,
-    and
-    asking to switch either on is refused with `422 validation_failed` and
-    `param: "add_ons.wallet"` or `"add_ons.full_console"`, before anything
-    is changed or charged. A request that switches on more than one add-on
-    that would charge is refused with `422 validation_failed` and
-    `param: "add_ons.<key>"`, before anything is changed or charged: send
-    them in separate requests. On a store of this kind `access_tier` is not
-    set directly. See
+    it cannot be paid the request is refused with
+    `402 insufficient_balance`, nothing is charged, the add-on stays off and
+    none of the other fields in the same request is saved. Switching a
+    monthly add-on off keeps it running until the end of the month already
+    paid. A card payment the bank has not answered yet answers
+    `409 charge_in_flight`; repeat the request shortly. `wallet` (Restaurant
+    balance) and `full_console` (Full console) are monthly like `ratings`,
+    are for live stores, and move the store's `access_tier` in the same act:
+    `wallet` for Restaurant balance, `full` for Full console, and back to
+    `api_only` when the paid month ends, unless another add-on starts the
+    next day: a Restaurant balance paid while Full console is running out
+    starts the day after Full console's last day, and the store goes from
+    `full` to `wallet` that day. Switching Restaurant balance on while Full
+    console is on is refused with `422 validation_failed` and
+    `param: "add_ons.wallet"`, because Full console includes it, and so is
+    switching `ratings` on (`422 validation_failed`,
+    `param: "add_ons.ratings"`): while Full console is on, the food rating,
+    the WhatsApp updates and the payment links are included in it, with no
+    charge of their own on any of the store's deliveries or payments, the
+    ones you create through the API included, and the rating still reaches
+    you on the delivery and by webhook. Switching `full_console` on while
+    the store pays for `ratings` ends that monthly add-on with no refund. On
+    a store that pays the monthly API plan (MX$999 plus IVA, only in earlier
+    terms), `full_console` is the store's Plan Listo and it replaces that
+    plan, never charged on top of it. On a test store they read
+    `available: false`, and asking to switch either on is refused with
+    `422 validation_failed` and `param: "add_ons.wallet"` or
+    `"add_ons.full_console"`, before anything is changed or charged. A
+    request that switches on more than one add-on that would charge is
+    refused with `422 validation_failed` and `param: "add_ons.<key>"`,
+    before anything is changed or charged: send them in separate requests.
+    On a store of this kind `access_tier` is not set directly. See
     [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons).
 
     Args:
@@ -304,48 +330,61 @@ async def asyncio_detailed(
     `422 unsupported_country`, exactly as on the create, and the store keeps
     the address it had.
 
-    `add_ons` switches the store's paid add-ons on and off. On Listo's
-    self-serve pricing, the stores your account created itself can hold
-    add-ons; any other store answers `422 add_ons_unavailable`. Send only the keys you are changing; a
-    key you
-    leave out is untouched. Switching a pay-per-use add-on on or off
+    `customer_whatsapp_enabled` turns the WhatsApp updates Listo sends this
+    store's customers off or on, on the stores created by an account on the
+    December 22, 2026 terms (every account created from December 22, 2026,
+    unless it agreed earlier terms in writing with Listo). It costs nothing
+    and applies at once, also to the trips already on the way. With it off
+    the customer still gets the drop-off code, on a delivery that asked for
+    one, and the payment link of a `card` delivery. On any other store the
+    field is read-only: sending back the value it reads is accepted, and the
+    other one is refused with `422 validation_failed` and
+    `param: "customer_whatsapp_enabled"`. See
+    [What every store includes](https://docs.listo.delivery/en/guides/whats-included).
+
+    `add_ons` switches a store's paid add-ons on and off. Only a store that
+    holds add-ons has them to switch: its `add_ons` is an object. Those are
+    the stores created by an account whose earlier terms have add-ons. Where
+    `add_ons` is `null`, because the plan already includes everything or the
+    account's terms have no add-ons, this field answers
+    `422 add_ons_unavailable`. Send only the keys you are changing; a key
+    you leave out is untouched. Switching a pay-per-use add-on on or off
     (`customer_whatsapp`, `card_payments`) is free and immediate, and it is
     charged afterwards, per use. Switching the monthly add-on `ratings` on
     charges its first month now, from your balance, or from your saved card
     if you chose card, and the add-on is on only once that month is paid. If
-    it cannot be paid the request is refused with `402
-    insufficient_balance`, nothing is charged, the add-on stays off and none
-    of the other fields in the same request is saved. Switching a monthly
-    add-on off keeps it
-    running until the end of the month already paid. A card payment the bank
-    has not answered yet answers `409 charge_in_flight`; repeat the request
-    shortly. `wallet` (Restaurant balance) and `full_console` (Full console)
-    are monthly like `ratings`, are for live stores, and move the store's
-    `access_tier` in the same act: `wallet` for Restaurant balance, `full`
-    for Full console, and back to `api_only` when the paid month ends,
-    unless another add-on starts the next day: a Restaurant balance paid
-    while Full console is running out starts the day after Full console's
-    last day, and the store goes from `full` to `wallet` that day. Switching
-    Restaurant balance on while Full console is on is refused with
-    `422 validation_failed` and `param: "add_ons.wallet"`, because Full
-    console includes it, and so is switching `ratings` on (`422
-    validation_failed`, `param: "add_ons.ratings"`): while Full console is
-    on, the food rating, the WhatsApp updates and the payment links are
-    included in it, with no charge of their own on any of the store's
-    deliveries or payments, the ones you create through the API included,
-    and the rating still reaches you on the delivery and by webhook.
-    Switching `full_console` on while the store pays for `ratings` ends that
-    monthly add-on with no refund. On a store of an account on monthly
-    terms, `full_console` is the store's Plan Listo and it replaces the
-    store's monthly API plan, never charged on top of it. On a test store they read `available: false`,
-    and
-    asking to switch either on is refused with `422 validation_failed` and
-    `param: "add_ons.wallet"` or `"add_ons.full_console"`, before anything
-    is changed or charged. A request that switches on more than one add-on
-    that would charge is refused with `422 validation_failed` and
-    `param: "add_ons.<key>"`, before anything is changed or charged: send
-    them in separate requests. On a store of this kind `access_tier` is not
-    set directly. See
+    it cannot be paid the request is refused with
+    `402 insufficient_balance`, nothing is charged, the add-on stays off and
+    none of the other fields in the same request is saved. Switching a
+    monthly add-on off keeps it running until the end of the month already
+    paid. A card payment the bank has not answered yet answers
+    `409 charge_in_flight`; repeat the request shortly. `wallet` (Restaurant
+    balance) and `full_console` (Full console) are monthly like `ratings`,
+    are for live stores, and move the store's `access_tier` in the same act:
+    `wallet` for Restaurant balance, `full` for Full console, and back to
+    `api_only` when the paid month ends, unless another add-on starts the
+    next day: a Restaurant balance paid while Full console is running out
+    starts the day after Full console's last day, and the store goes from
+    `full` to `wallet` that day. Switching Restaurant balance on while Full
+    console is on is refused with `422 validation_failed` and
+    `param: "add_ons.wallet"`, because Full console includes it, and so is
+    switching `ratings` on (`422 validation_failed`,
+    `param: "add_ons.ratings"`): while Full console is on, the food rating,
+    the WhatsApp updates and the payment links are included in it, with no
+    charge of their own on any of the store's deliveries or payments, the
+    ones you create through the API included, and the rating still reaches
+    you on the delivery and by webhook. Switching `full_console` on while
+    the store pays for `ratings` ends that monthly add-on with no refund. On
+    a store that pays the monthly API plan (MX$999 plus IVA, only in earlier
+    terms), `full_console` is the store's Plan Listo and it replaces that
+    plan, never charged on top of it. On a test store they read
+    `available: false`, and asking to switch either on is refused with
+    `422 validation_failed` and `param: "add_ons.wallet"` or
+    `"add_ons.full_console"`, before anything is changed or charged. A
+    request that switches on more than one add-on that would charge is
+    refused with `422 validation_failed` and `param: "add_ons.<key>"`,
+    before anything is changed or charged: send them in separate requests.
+    On a store of this kind `access_tier` is not set directly. See
     [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons).
 
     Args:
@@ -403,48 +442,61 @@ async def asyncio(
     `422 unsupported_country`, exactly as on the create, and the store keeps
     the address it had.
 
-    `add_ons` switches the store's paid add-ons on and off. On Listo's
-    self-serve pricing, the stores your account created itself can hold
-    add-ons; any other store answers `422 add_ons_unavailable`. Send only the keys you are changing; a
-    key you
-    leave out is untouched. Switching a pay-per-use add-on on or off
+    `customer_whatsapp_enabled` turns the WhatsApp updates Listo sends this
+    store's customers off or on, on the stores created by an account on the
+    December 22, 2026 terms (every account created from December 22, 2026,
+    unless it agreed earlier terms in writing with Listo). It costs nothing
+    and applies at once, also to the trips already on the way. With it off
+    the customer still gets the drop-off code, on a delivery that asked for
+    one, and the payment link of a `card` delivery. On any other store the
+    field is read-only: sending back the value it reads is accepted, and the
+    other one is refused with `422 validation_failed` and
+    `param: "customer_whatsapp_enabled"`. See
+    [What every store includes](https://docs.listo.delivery/en/guides/whats-included).
+
+    `add_ons` switches a store's paid add-ons on and off. Only a store that
+    holds add-ons has them to switch: its `add_ons` is an object. Those are
+    the stores created by an account whose earlier terms have add-ons. Where
+    `add_ons` is `null`, because the plan already includes everything or the
+    account's terms have no add-ons, this field answers
+    `422 add_ons_unavailable`. Send only the keys you are changing; a key
+    you leave out is untouched. Switching a pay-per-use add-on on or off
     (`customer_whatsapp`, `card_payments`) is free and immediate, and it is
     charged afterwards, per use. Switching the monthly add-on `ratings` on
     charges its first month now, from your balance, or from your saved card
     if you chose card, and the add-on is on only once that month is paid. If
-    it cannot be paid the request is refused with `402
-    insufficient_balance`, nothing is charged, the add-on stays off and none
-    of the other fields in the same request is saved. Switching a monthly
-    add-on off keeps it
-    running until the end of the month already paid. A card payment the bank
-    has not answered yet answers `409 charge_in_flight`; repeat the request
-    shortly. `wallet` (Restaurant balance) and `full_console` (Full console)
-    are monthly like `ratings`, are for live stores, and move the store's
-    `access_tier` in the same act: `wallet` for Restaurant balance, `full`
-    for Full console, and back to `api_only` when the paid month ends,
-    unless another add-on starts the next day: a Restaurant balance paid
-    while Full console is running out starts the day after Full console's
-    last day, and the store goes from `full` to `wallet` that day. Switching
-    Restaurant balance on while Full console is on is refused with
-    `422 validation_failed` and `param: "add_ons.wallet"`, because Full
-    console includes it, and so is switching `ratings` on (`422
-    validation_failed`, `param: "add_ons.ratings"`): while Full console is
-    on, the food rating, the WhatsApp updates and the payment links are
-    included in it, with no charge of their own on any of the store's
-    deliveries or payments, the ones you create through the API included,
-    and the rating still reaches you on the delivery and by webhook.
-    Switching `full_console` on while the store pays for `ratings` ends that
-    monthly add-on with no refund. On a store of an account on monthly
-    terms, `full_console` is the store's Plan Listo and it replaces the
-    store's monthly API plan, never charged on top of it. On a test store they read `available: false`,
-    and
-    asking to switch either on is refused with `422 validation_failed` and
-    `param: "add_ons.wallet"` or `"add_ons.full_console"`, before anything
-    is changed or charged. A request that switches on more than one add-on
-    that would charge is refused with `422 validation_failed` and
-    `param: "add_ons.<key>"`, before anything is changed or charged: send
-    them in separate requests. On a store of this kind `access_tier` is not
-    set directly. See
+    it cannot be paid the request is refused with
+    `402 insufficient_balance`, nothing is charged, the add-on stays off and
+    none of the other fields in the same request is saved. Switching a
+    monthly add-on off keeps it running until the end of the month already
+    paid. A card payment the bank has not answered yet answers
+    `409 charge_in_flight`; repeat the request shortly. `wallet` (Restaurant
+    balance) and `full_console` (Full console) are monthly like `ratings`,
+    are for live stores, and move the store's `access_tier` in the same act:
+    `wallet` for Restaurant balance, `full` for Full console, and back to
+    `api_only` when the paid month ends, unless another add-on starts the
+    next day: a Restaurant balance paid while Full console is running out
+    starts the day after Full console's last day, and the store goes from
+    `full` to `wallet` that day. Switching Restaurant balance on while Full
+    console is on is refused with `422 validation_failed` and
+    `param: "add_ons.wallet"`, because Full console includes it, and so is
+    switching `ratings` on (`422 validation_failed`,
+    `param: "add_ons.ratings"`): while Full console is on, the food rating,
+    the WhatsApp updates and the payment links are included in it, with no
+    charge of their own on any of the store's deliveries or payments, the
+    ones you create through the API included, and the rating still reaches
+    you on the delivery and by webhook. Switching `full_console` on while
+    the store pays for `ratings` ends that monthly add-on with no refund. On
+    a store that pays the monthly API plan (MX$999 plus IVA, only in earlier
+    terms), `full_console` is the store's Plan Listo and it replaces that
+    plan, never charged on top of it. On a test store they read
+    `available: false`, and asking to switch either on is refused with
+    `422 validation_failed` and `param: "add_ons.wallet"` or
+    `"add_ons.full_console"`, before anything is changed or charged. A
+    request that switches on more than one add-on that would charge is
+    refused with `422 validation_failed` and `param: "add_ons.<key>"`,
+    before anything is changed or charged: send them in separate requests.
+    On a store of this kind `access_tier` is not set directly. See
     [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons).
 
     Args:

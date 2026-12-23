@@ -274,13 +274,14 @@ def sync_detailed(
     recorded under the `Idempotency-Key`, so the same key creates the order
     once the network is open.
 
-    A card create (`payment_method: card`) at a store of an account on
-    self-serve pricing whose `card_payments` add-on is off is refused with
-    `402 add_on_required`, `error.param` `payment_method`, and nothing is
-    created or debited. It is not `retryable`: the identical request fails
-    until `PATCH /v1/stores/{id}` switches the add-on on, and then the same
-    `Idempotency-Key` creates the order. See
-    [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons).
+    A card create (`payment_method: card`) at a store that holds add-ons
+    (its `add_ons` is an object) and whose `card_payments` add-on is off is
+    refused with `402 add_on_required`, `error.param` `payment_method`, and
+    nothing is created or debited. It is not `retryable`: the identical
+    request fails until `PATCH /v1/stores/{id}` switches the add-on on, and
+    then the same `Idempotency-Key` creates the order. See
+    [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons). On
+    any other store the payment links are included.
 
     A `prepaid` or `card` order whose `order_value_cents` is above the
     store's limit for that payment type is refused with `422
@@ -513,13 +514,14 @@ def sync(
     recorded under the `Idempotency-Key`, so the same key creates the order
     once the network is open.
 
-    A card create (`payment_method: card`) at a store of an account on
-    self-serve pricing whose `card_payments` add-on is off is refused with
-    `402 add_on_required`, `error.param` `payment_method`, and nothing is
-    created or debited. It is not `retryable`: the identical request fails
-    until `PATCH /v1/stores/{id}` switches the add-on on, and then the same
-    `Idempotency-Key` creates the order. See
-    [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons).
+    A card create (`payment_method: card`) at a store that holds add-ons
+    (its `add_ons` is an object) and whose `card_payments` add-on is off is
+    refused with `402 add_on_required`, `error.param` `payment_method`, and
+    nothing is created or debited. It is not `retryable`: the identical
+    request fails until `PATCH /v1/stores/{id}` switches the add-on on, and
+    then the same `Idempotency-Key` creates the order. See
+    [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons). On
+    any other store the payment links are included.
 
     A `prepaid` or `card` order whose `order_value_cents` is above the
     store's limit for that payment type is refused with `422
@@ -747,13 +749,14 @@ async def asyncio_detailed(
     recorded under the `Idempotency-Key`, so the same key creates the order
     once the network is open.
 
-    A card create (`payment_method: card`) at a store of an account on
-    self-serve pricing whose `card_payments` add-on is off is refused with
-    `402 add_on_required`, `error.param` `payment_method`, and nothing is
-    created or debited. It is not `retryable`: the identical request fails
-    until `PATCH /v1/stores/{id}` switches the add-on on, and then the same
-    `Idempotency-Key` creates the order. See
-    [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons).
+    A card create (`payment_method: card`) at a store that holds add-ons
+    (its `add_ons` is an object) and whose `card_payments` add-on is off is
+    refused with `402 add_on_required`, `error.param` `payment_method`, and
+    nothing is created or debited. It is not `retryable`: the identical
+    request fails until `PATCH /v1/stores/{id}` switches the add-on on, and
+    then the same `Idempotency-Key` creates the order. See
+    [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons). On
+    any other store the payment links are included.
 
     A `prepaid` or `card` order whose `order_value_cents` is above the
     store's limit for that payment type is refused with `422
@@ -984,13 +987,14 @@ async def asyncio(
     recorded under the `Idempotency-Key`, so the same key creates the order
     once the network is open.
 
-    A card create (`payment_method: card`) at a store of an account on
-    self-serve pricing whose `card_payments` add-on is off is refused with
-    `402 add_on_required`, `error.param` `payment_method`, and nothing is
-    created or debited. It is not `retryable`: the identical request fails
-    until `PATCH /v1/stores/{id}` switches the add-on on, and then the same
-    `Idempotency-Key` creates the order. See
-    [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons).
+    A card create (`payment_method: card`) at a store that holds add-ons
+    (its `add_ons` is an object) and whose `card_payments` add-on is off is
+    refused with `402 add_on_required`, `error.param` `payment_method`, and
+    nothing is created or debited. It is not `retryable`: the identical
+    request fails until `PATCH /v1/stores/{id}` switches the add-on on, and
+    then the same `Idempotency-Key` creates the order. See
+    [Store add-ons](https://docs.listo.delivery/en/guides/store-add-ons). On
+    any other store the payment links are included.
 
     A `prepaid` or `card` order whose `order_value_cents` is above the
     store's limit for that payment type is refused with `422

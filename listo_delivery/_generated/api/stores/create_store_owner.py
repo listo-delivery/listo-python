@@ -108,8 +108,8 @@ def sync_detailed(
     - `422 console_access_required` on a store whose `access_tier` is
       `api_only` and that holds no balance to withdraw. That store has no
       console to sign in to, so there is nothing to invite anybody to. Give
-      the store a tier first (on a store of an account that buys add-ons,
-      switch on its Restaurant balance or Full console add-on), then call
+      the store a tier first (on a store that holds add-ons, switch on its
+      Restaurant balance or Full console add-on), then call
       this again.
     - `422 validation_failed` with `param: "email"` when the store already
       has an owner at a different address. The `message` names that owner.
@@ -174,8 +174,8 @@ def sync(
     - `422 console_access_required` on a store whose `access_tier` is
       `api_only` and that holds no balance to withdraw. That store has no
       console to sign in to, so there is nothing to invite anybody to. Give
-      the store a tier first (on a store of an account that buys add-ons,
-      switch on its Restaurant balance or Full console add-on), then call
+      the store a tier first (on a store that holds add-ons, switch on its
+      Restaurant balance or Full console add-on), then call
       this again.
     - `422 validation_failed` with `param: "email"` when the store already
       has an owner at a different address. The `message` names that owner.
@@ -235,8 +235,8 @@ async def asyncio_detailed(
     - `422 console_access_required` on a store whose `access_tier` is
       `api_only` and that holds no balance to withdraw. That store has no
       console to sign in to, so there is nothing to invite anybody to. Give
-      the store a tier first (on a store of an account that buys add-ons,
-      switch on its Restaurant balance or Full console add-on), then call
+      the store a tier first (on a store that holds add-ons, switch on its
+      Restaurant balance or Full console add-on), then call
       this again.
     - `422 validation_failed` with `param: "email"` when the store already
       has an owner at a different address. The `message` names that owner.
@@ -299,8 +299,8 @@ async def asyncio(
     - `422 console_access_required` on a store whose `access_tier` is
       `api_only` and that holds no balance to withdraw. That store has no
       console to sign in to, so there is nothing to invite anybody to. Give
-      the store a tier first (on a store of an account that buys add-ons,
-      switch on its Restaurant balance or Full console add-on), then call
+      the store a tier first (on a store that holds add-ons, switch on its
+      Restaurant balance or Full console add-on), then call
       this again.
     - `422 validation_failed` with `param: "email"` when the store already
       has an owner at a different address. The `message` names that owner.

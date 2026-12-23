@@ -12,7 +12,8 @@ T = TypeVar("T", bound="UpdateStoreRequestAddOns")
 
 @_attrs_define
 class UpdateStoreRequestAddOns:
-    """Add-ons to switch on (`true`) or off (`false`). Send only the ones
+    """Only for a store that holds add-ons (its `add_ons` is an object).
+    Add-ons to switch on (`true`) or off (`false`). Send only the ones
     you are changing: a key you leave out is untouched, and this never
     replaces the set. `wallet` and `full_console` are for live stores:
     on a test store `true` for either is refused with

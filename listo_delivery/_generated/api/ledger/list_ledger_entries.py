@@ -170,7 +170,8 @@ def sync_detailed(
       what a `full` store's plan includes, charged to you with that store's
       plan. Negative.
 
-    Three more are a store's add-ons, paid from your balance:
+    Three more are a store's add-ons, paid from your balance, only for a
+    store that holds them (its `add_ons` is an object):
 
     - `add_on_charge` is one month of the Food rating add-on (`ratings`),
       IVA included. Negative, and tied to the
@@ -312,7 +313,8 @@ def sync(
       what a `full` store's plan includes, charged to you with that store's
       plan. Negative.
 
-    Three more are a store's add-ons, paid from your balance:
+    Three more are a store's add-ons, paid from your balance, only for a
+    store that holds them (its `add_ons` is an object):
 
     - `add_on_charge` is one month of the Food rating add-on (`ratings`),
       IVA included. Negative, and tied to the
@@ -449,7 +451,8 @@ async def asyncio_detailed(
       what a `full` store's plan includes, charged to you with that store's
       plan. Negative.
 
-    Three more are a store's add-ons, paid from your balance:
+    Three more are a store's add-ons, paid from your balance, only for a
+    store that holds them (its `add_ons` is an object):
 
     - `add_on_charge` is one month of the Food rating add-on (`ratings`),
       IVA included. Negative, and tied to the
@@ -589,7 +592,8 @@ async def asyncio(
       what a `full` store's plan includes, charged to you with that store's
       plan. Negative.
 
-    Three more are a store's add-ons, paid from your balance:
+    Three more are a store's add-ons, paid from your balance, only for a
+    store that holds them (its `add_ons` is an object):
 
     - `add_on_charge` is one month of the Food rating add-on (`ratings`),
       IVA included. Negative, and tied to the

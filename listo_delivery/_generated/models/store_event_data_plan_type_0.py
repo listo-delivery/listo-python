@@ -15,18 +15,17 @@ T = TypeVar("T", bound="StoreEventDataPlanType0")
 
 @_attrs_define
 class StoreEventDataPlanType0:
-    """The store's Plan Listo, or `null` when the store needs no plan: a
-    test store, or a live store created before Plan Listo existed, which
+    """The store's plan (Plan Listo, or another plan on an account with
+    earlier terms), or `null` when the store needs no plan: a test
+    store, or a live store created before Plan Listo existed, which
     keeps requesting couriers without one. It is also `null` when the
     store pays its own plan (every store of an account whose stores pay
     their own Plan Listo) and the restaurant has not bought one yet: the
     restaurant buys it in its own console, and there is nothing for you
-    to pay or to reactivate. It is also `null` for a store your account
-    created itself on Listo's self-serve pricing with no monthly fee,
-    which needs no plan (a restaurant that connected to a self-serve
-    account keeps its own plan).
-    When it is an object every
-    key is present, and the ones that do not apply are `null`. See
+    to pay or to reactivate. It is also `null` for the stores created by
+    an account with no monthly fee (only in earlier terms), which need
+    no plan. When it is an object every key is present, and the ones
+    that do not apply are `null`. See
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing).
 
         Attributes:

@@ -31,14 +31,22 @@ class UpdateStoreRequest:
             them.
         timezone (str | Unset): An IANA time zone name.
         default_business_fee_share (int | Unset):
-        access_tier (UpdateStoreRequestAccessTier | Unset): What the store gets besides the API. On a store your account
-            created with add-ons, the tier follows the Restaurant balance and
-            Full console add-ons, so a request that asks for a tier the store
-            does not hold is refused with `422 validation_failed` and
-            `param: "access_tier"`. Sending back the tier it holds is accepted.
+        access_tier (UpdateStoreRequestAccessTier | Unset): What the store gets besides the API: nothing (`api_only`),
+            its own
+            balance (`wallet`), or the whole Listo console too (`full`). Changing
+            it costs nothing. On a store that holds add-ons, the tier follows
+            the Restaurant balance and Full console add-ons, so a request that
+            asks for a tier the store does not hold is refused with
+            `422 validation_failed` and `param: "access_tier"`. Sending back the
+            tier it holds is accepted.
         markup_cents (int | Unset):
         external_id (None | str | Unset): Your own reference for this location. Null clears it.
-        add_ons (UpdateStoreRequestAddOns | Unset): Add-ons to switch on (`true`) or off (`false`). Send only the ones
+        customer_whatsapp_enabled (bool | Unset): Turns the WhatsApp updates to this store's customers off (`false`) or
+            on (`true`), on the stores created by an account on the December 22,
+            2026 terms. On any other store only the value it already reads is
+            accepted.
+        add_ons (UpdateStoreRequestAddOns | Unset): Only for a store that holds add-ons (its `add_ons` is an object).
+            Add-ons to switch on (`true`) or off (`false`). Send only the ones
             you are changing: a key you leave out is untouched, and this never
             replaces the set. `wallet` and `full_console` are for live stores:
             on a test store `true` for either is refused with
@@ -63,6 +71,7 @@ class UpdateStoreRequest:
     access_tier: UpdateStoreRequestAccessTier | Unset = UNSET
     markup_cents: int | Unset = UNSET
     external_id: None | str | Unset = UNSET
+    customer_whatsapp_enabled: bool | Unset = UNSET
     add_ons: UpdateStoreRequestAddOns | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -101,6 +110,8 @@ class UpdateStoreRequest:
         else:
             external_id = self.external_id
 
+        customer_whatsapp_enabled = self.customer_whatsapp_enabled
+
         add_ons: dict[str, Any] | Unset = UNSET
         if not isinstance(self.add_ons, Unset):
             add_ons = self.add_ons.to_dict()
@@ -132,6 +143,8 @@ class UpdateStoreRequest:
             field_dict["markup_cents"] = markup_cents
         if external_id is not UNSET:
             field_dict["external_id"] = external_id
+        if customer_whatsapp_enabled is not UNSET:
+            field_dict["customer_whatsapp_enabled"] = customer_whatsapp_enabled
         if add_ons is not UNSET:
             field_dict["add_ons"] = add_ons
 
@@ -185,6 +198,8 @@ class UpdateStoreRequest:
 
         external_id = _parse_external_id(d.pop("external_id", UNSET))
 
+        customer_whatsapp_enabled = d.pop("customer_whatsapp_enabled", UNSET)
+
         _add_ons = d.pop("add_ons", UNSET)
         add_ons: UpdateStoreRequestAddOns | Unset
         if isinstance(_add_ons, Unset):
@@ -205,6 +220,7 @@ class UpdateStoreRequest:
             access_tier=access_tier,
             markup_cents=markup_cents,
             external_id=external_id,
+            customer_whatsapp_enabled=customer_whatsapp_enabled,
             add_ons=add_ons,
         )
 
