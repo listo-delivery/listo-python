@@ -128,7 +128,11 @@ class Delivery:
                 there is no field to set: a test key can only reach test stores.
             payment (DeliveryPayment): How the customer pays, and where that got to.
             order_value_cents (int): The goods value you sent, untouched.
-            fee_cents (int): The total delivery fee.
+            fee_cents (int): The total delivery fee. With [your own delivery
+                rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-rate) and a
+                fixed price,
+                it is the price for the order's value and route plus 16% IVA, plus
+                your markup, the cash charge and a car the rate does not include.
             business_fee_cents (int): The part of `fee_cents` charged to you.
             customer_fee_cents (int): The part of `fee_cents` charged to the customer. Always sums with
                 `business_fee_cents` back to `fee_cents`.
@@ -150,8 +154,10 @@ class Delivery:
                 $1,000 (a $1,200 order is charged $24.00 plus $3.84 of IVA, which
                 is `2784`), never inside `fee_cents`, `business_fee_cents` or
                 `customer_fee_cents`. It is the whole amount, IVA included. 0,
-                never null, on an order of $1,000 or less and on any order booked
-                while the charge was off. It is the figure charged when the order
+                never null, on an order of $1,000 or less, on any order booked
+                while the charge was off and when [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-
+                create#if-your-account-has-its-own-delivery-rate) includes the
+                order protection. It is the figure charged when the order
                 was created, so it does not change if the charge is later turned
                 on or off.
 
@@ -206,7 +212,8 @@ class Delivery:
                 trip a car. Null when you sent none.
             vehicle (DeliveryVehicle): What the trip was priced and dispatched as: `car` when you asked for
                 one or when an item was sized `xlarge`, `moto` otherwise. A car's
-                surcharge is inside `fee_cents`. Always present, never null, and
+                surcharge is inside `fee_cents` (none when your own delivery rate
+                includes the car). Always present, never null, and
                 fixed for the life of the delivery.
 
                 Not the vehicle that arrived. That is `courier.vehicle_type`, which

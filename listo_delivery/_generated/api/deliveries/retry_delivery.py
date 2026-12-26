@@ -88,9 +88,14 @@ def sync_detailed(
 ) -> Response[Delivery | ErrorResponse]:
     """Retry a failed dispatch
 
-     Re-dispatches a delivery that ended at `no_courier`. It is priced and
-    debited again, because it is a fresh dispatch, but the delivery id and
-    your `external_id` are stable across retries: it stays the same order.
+     Re-dispatches a delivery that ended at `no_courier`. It is a fresh
+    dispatch that keeps the delivery's `fee_cents`: the store's share of it
+    is debited again, and a different courier booking price shows as a
+    `requote_adjustment` ledger line (never for a delivery charged
+    [a fixed price per delivery](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-
+    has-its-own-delivery-rate)).
+    The delivery id and your `external_id` are stable across retries: it
+    stays the same order.
 
     A retry is a new dispatch, so it asks the store's Plan Listo again: a
     live store whose plan is not paid up is refused with `402
@@ -170,9 +175,14 @@ def sync(
 ) -> Delivery | ErrorResponse | None:
     """Retry a failed dispatch
 
-     Re-dispatches a delivery that ended at `no_courier`. It is priced and
-    debited again, because it is a fresh dispatch, but the delivery id and
-    your `external_id` are stable across retries: it stays the same order.
+     Re-dispatches a delivery that ended at `no_courier`. It is a fresh
+    dispatch that keeps the delivery's `fee_cents`: the store's share of it
+    is debited again, and a different courier booking price shows as a
+    `requote_adjustment` ledger line (never for a delivery charged
+    [a fixed price per delivery](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-
+    has-its-own-delivery-rate)).
+    The delivery id and your `external_id` are stable across retries: it
+    stays the same order.
 
     A retry is a new dispatch, so it asks the store's Plan Listo again: a
     live store whose plan is not paid up is refused with `402
@@ -247,9 +257,14 @@ async def asyncio_detailed(
 ) -> Response[Delivery | ErrorResponse]:
     """Retry a failed dispatch
 
-     Re-dispatches a delivery that ended at `no_courier`. It is priced and
-    debited again, because it is a fresh dispatch, but the delivery id and
-    your `external_id` are stable across retries: it stays the same order.
+     Re-dispatches a delivery that ended at `no_courier`. It is a fresh
+    dispatch that keeps the delivery's `fee_cents`: the store's share of it
+    is debited again, and a different courier booking price shows as a
+    `requote_adjustment` ledger line (never for a delivery charged
+    [a fixed price per delivery](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-
+    has-its-own-delivery-rate)).
+    The delivery id and your `external_id` are stable across retries: it
+    stays the same order.
 
     A retry is a new dispatch, so it asks the store's Plan Listo again: a
     live store whose plan is not paid up is refused with `402
@@ -327,9 +342,14 @@ async def asyncio(
 ) -> Delivery | ErrorResponse | None:
     """Retry a failed dispatch
 
-     Re-dispatches a delivery that ended at `no_courier`. It is priced and
-    debited again, because it is a fresh dispatch, but the delivery id and
-    your `external_id` are stable across retries: it stays the same order.
+     Re-dispatches a delivery that ended at `no_courier`. It is a fresh
+    dispatch that keeps the delivery's `fee_cents`: the store's share of it
+    is debited again, and a different courier booking price shows as a
+    `requote_adjustment` ledger line (never for a delivery charged
+    [a fixed price per delivery](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-
+    has-its-own-delivery-rate)).
+    The delivery id and your `external_id` are stable across retries: it
+    stays the same order.
 
     A retry is a new dispatch, so it asks the store's Plan Listo again: a
     live store whose plan is not paid up is refused with `402

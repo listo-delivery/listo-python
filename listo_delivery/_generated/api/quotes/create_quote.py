@@ -94,7 +94,9 @@ def sync_detailed(
 
      Prices a trip and holds that price for you to bind. The price is set at
     the moment you ask for the quote: bind its `id` on the delivery create
-    and the order is charged the `fee_cents` and the split you were shown.
+    and the order is charged the `fee_cents` and the split you were shown
+    (with [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate), that or less, never more).
 
     The courier network books the trip when the delivery is created, and
     what it books can differ slightly from the price quoted. We book the
@@ -103,6 +105,8 @@ def sync_detailed(
     (`requote_adjustment`, see `GET /v1/ledger`), negative when the booked
     trip cost more and positive when it cost less. It never changes the
     `fee_cents`, the split or the total of the order your customer sees.
+    A delivery charged [a fixed price per delivery](https://docs.listo.delivery/en/guides/quote-and-
+    create#if-your-account-has-its-own-delivery-rate) never has that line.
 
     Quotes expire, and `expires_at` tells you when. Binding an expired or
     already-spent quote is a `400`; request a new one. Binding is optional,
@@ -128,7 +132,9 @@ def sync_detailed(
 
     `vehicle` is `moto` (the default) or `car`. A car is a sedan: we can
     guarantee a car, never a van, and there are fewer cars than motorcycles,
-    so one can take longer to assign. A car adds a surcharge that is INSIDE
+    so one can take longer to assign. A car adds a surcharge (none when
+    [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-
+    its-own-delivery-rate) includes the car) that is INSIDE
     `fee_cents` and split like the rest of the fee, so the number you are
     quoted is the whole price; there is no separate line for it.
 
@@ -155,7 +161,9 @@ def sync_detailed(
     A dropoff beyond the store's 15 km service area, or one the courier
     network does not serve at all, whatever its distance from the store, is
     refused with `422 out_of_service_area`, which is final: send the order
-    to another address.
+    to another address. With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-
+    create#if-your-account-has-its-own-delivery-rate), a route longer than it
+    allows, measured along the courier's route, is refused the same way.
 
     A store whose pickup point we cannot currently vouch for is refused
     with `409 pickup_point_pending`, because until it is confirmed a courier
@@ -216,6 +224,14 @@ def sync_detailed(
     are on the store, in `order_value_limits`. It is not `retryable`: send a
     smaller order, or contact Listo to raise the store's limit. A `cash`
     quote has its own limit and is refused with `cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate) and a fixed price per delivery, a quote needs
+    `order_value_cents` on every payment method, and an order worth more
+    than the order value the rate's last price covers is refused with `422
+    order_value_over_cap`, cash included when the rate takes cash. A rate
+    that takes no cash at the door refuses every `cash` quote, a $0 one
+    included, with `422 cash_over_cap`.
 
     Args:
         body (CreateQuoteRequest): The trip to price.
@@ -248,7 +264,9 @@ def sync(
 
      Prices a trip and holds that price for you to bind. The price is set at
     the moment you ask for the quote: bind its `id` on the delivery create
-    and the order is charged the `fee_cents` and the split you were shown.
+    and the order is charged the `fee_cents` and the split you were shown
+    (with [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate), that or less, never more).
 
     The courier network books the trip when the delivery is created, and
     what it books can differ slightly from the price quoted. We book the
@@ -257,6 +275,8 @@ def sync(
     (`requote_adjustment`, see `GET /v1/ledger`), negative when the booked
     trip cost more and positive when it cost less. It never changes the
     `fee_cents`, the split or the total of the order your customer sees.
+    A delivery charged [a fixed price per delivery](https://docs.listo.delivery/en/guides/quote-and-
+    create#if-your-account-has-its-own-delivery-rate) never has that line.
 
     Quotes expire, and `expires_at` tells you when. Binding an expired or
     already-spent quote is a `400`; request a new one. Binding is optional,
@@ -282,7 +302,9 @@ def sync(
 
     `vehicle` is `moto` (the default) or `car`. A car is a sedan: we can
     guarantee a car, never a van, and there are fewer cars than motorcycles,
-    so one can take longer to assign. A car adds a surcharge that is INSIDE
+    so one can take longer to assign. A car adds a surcharge (none when
+    [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-
+    its-own-delivery-rate) includes the car) that is INSIDE
     `fee_cents` and split like the rest of the fee, so the number you are
     quoted is the whole price; there is no separate line for it.
 
@@ -309,7 +331,9 @@ def sync(
     A dropoff beyond the store's 15 km service area, or one the courier
     network does not serve at all, whatever its distance from the store, is
     refused with `422 out_of_service_area`, which is final: send the order
-    to another address.
+    to another address. With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-
+    create#if-your-account-has-its-own-delivery-rate), a route longer than it
+    allows, measured along the courier's route, is refused the same way.
 
     A store whose pickup point we cannot currently vouch for is refused
     with `409 pickup_point_pending`, because until it is confirmed a courier
@@ -370,6 +394,14 @@ def sync(
     are on the store, in `order_value_limits`. It is not `retryable`: send a
     smaller order, or contact Listo to raise the store's limit. A `cash`
     quote has its own limit and is refused with `cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate) and a fixed price per delivery, a quote needs
+    `order_value_cents` on every payment method, and an order worth more
+    than the order value the rate's last price covers is refused with `422
+    order_value_over_cap`, cash included when the rate takes cash. A rate
+    that takes no cash at the door refuses every `cash` quote, a $0 one
+    included, with `422 cash_over_cap`.
 
     Args:
         body (CreateQuoteRequest): The trip to price.
@@ -397,7 +429,9 @@ async def asyncio_detailed(
 
      Prices a trip and holds that price for you to bind. The price is set at
     the moment you ask for the quote: bind its `id` on the delivery create
-    and the order is charged the `fee_cents` and the split you were shown.
+    and the order is charged the `fee_cents` and the split you were shown
+    (with [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate), that or less, never more).
 
     The courier network books the trip when the delivery is created, and
     what it books can differ slightly from the price quoted. We book the
@@ -406,6 +440,8 @@ async def asyncio_detailed(
     (`requote_adjustment`, see `GET /v1/ledger`), negative when the booked
     trip cost more and positive when it cost less. It never changes the
     `fee_cents`, the split or the total of the order your customer sees.
+    A delivery charged [a fixed price per delivery](https://docs.listo.delivery/en/guides/quote-and-
+    create#if-your-account-has-its-own-delivery-rate) never has that line.
 
     Quotes expire, and `expires_at` tells you when. Binding an expired or
     already-spent quote is a `400`; request a new one. Binding is optional,
@@ -431,7 +467,9 @@ async def asyncio_detailed(
 
     `vehicle` is `moto` (the default) or `car`. A car is a sedan: we can
     guarantee a car, never a van, and there are fewer cars than motorcycles,
-    so one can take longer to assign. A car adds a surcharge that is INSIDE
+    so one can take longer to assign. A car adds a surcharge (none when
+    [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-
+    its-own-delivery-rate) includes the car) that is INSIDE
     `fee_cents` and split like the rest of the fee, so the number you are
     quoted is the whole price; there is no separate line for it.
 
@@ -458,7 +496,9 @@ async def asyncio_detailed(
     A dropoff beyond the store's 15 km service area, or one the courier
     network does not serve at all, whatever its distance from the store, is
     refused with `422 out_of_service_area`, which is final: send the order
-    to another address.
+    to another address. With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-
+    create#if-your-account-has-its-own-delivery-rate), a route longer than it
+    allows, measured along the courier's route, is refused the same way.
 
     A store whose pickup point we cannot currently vouch for is refused
     with `409 pickup_point_pending`, because until it is confirmed a courier
@@ -519,6 +559,14 @@ async def asyncio_detailed(
     are on the store, in `order_value_limits`. It is not `retryable`: send a
     smaller order, or contact Listo to raise the store's limit. A `cash`
     quote has its own limit and is refused with `cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate) and a fixed price per delivery, a quote needs
+    `order_value_cents` on every payment method, and an order worth more
+    than the order value the rate's last price covers is refused with `422
+    order_value_over_cap`, cash included when the rate takes cash. A rate
+    that takes no cash at the door refuses every `cash` quote, a $0 one
+    included, with `422 cash_over_cap`.
 
     Args:
         body (CreateQuoteRequest): The trip to price.
@@ -549,7 +597,9 @@ async def asyncio(
 
      Prices a trip and holds that price for you to bind. The price is set at
     the moment you ask for the quote: bind its `id` on the delivery create
-    and the order is charged the `fee_cents` and the split you were shown.
+    and the order is charged the `fee_cents` and the split you were shown
+    (with [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate), that or less, never more).
 
     The courier network books the trip when the delivery is created, and
     what it books can differ slightly from the price quoted. We book the
@@ -558,6 +608,8 @@ async def asyncio(
     (`requote_adjustment`, see `GET /v1/ledger`), negative when the booked
     trip cost more and positive when it cost less. It never changes the
     `fee_cents`, the split or the total of the order your customer sees.
+    A delivery charged [a fixed price per delivery](https://docs.listo.delivery/en/guides/quote-and-
+    create#if-your-account-has-its-own-delivery-rate) never has that line.
 
     Quotes expire, and `expires_at` tells you when. Binding an expired or
     already-spent quote is a `400`; request a new one. Binding is optional,
@@ -583,7 +635,9 @@ async def asyncio(
 
     `vehicle` is `moto` (the default) or `car`. A car is a sedan: we can
     guarantee a car, never a van, and there are fewer cars than motorcycles,
-    so one can take longer to assign. A car adds a surcharge that is INSIDE
+    so one can take longer to assign. A car adds a surcharge (none when
+    [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-
+    its-own-delivery-rate) includes the car) that is INSIDE
     `fee_cents` and split like the rest of the fee, so the number you are
     quoted is the whole price; there is no separate line for it.
 
@@ -610,7 +664,9 @@ async def asyncio(
     A dropoff beyond the store's 15 km service area, or one the courier
     network does not serve at all, whatever its distance from the store, is
     refused with `422 out_of_service_area`, which is final: send the order
-    to another address.
+    to another address. With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-
+    create#if-your-account-has-its-own-delivery-rate), a route longer than it
+    allows, measured along the courier's route, is refused the same way.
 
     A store whose pickup point we cannot currently vouch for is refused
     with `409 pickup_point_pending`, because until it is confirmed a courier
@@ -671,6 +727,14 @@ async def asyncio(
     are on the store, in `order_value_limits`. It is not `retryable`: send a
     smaller order, or contact Listo to raise the store's limit. A `cash`
     quote has its own limit and is refused with `cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate) and a fixed price per delivery, a quote needs
+    `order_value_cents` on every payment method, and an order worth more
+    than the order value the rate's last price covers is refused with `422
+    order_value_over_cap`, cash included when the rate takes cash. A rate
+    that takes no cash at the door refuses every `cash` quote, a $0 one
+    included, with `422 cash_over_cap`.
 
     Args:
         body (CreateQuoteRequest): The trip to price.

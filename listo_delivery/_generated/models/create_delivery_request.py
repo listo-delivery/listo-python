@@ -37,10 +37,17 @@ class CreateDeliveryRequest:
         order_value_cents (int): The value of the order, in centavos. A `prepaid` or `card` order
             is refused with `422 order_value_over_cap` when this is above the
             store's limit for that payment type (`order_value_limits` on the
-            store).
+            store). With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-
+            has-its-own-delivery-rate) and a fixed price, a create with no
+            `quote_id` is also refused, on every payment method, when this is
+            above the order value the rate's last price covers. With a
+            `quote_id` it must be the value the quote was made with (another is
+            `422 validation_failed`), and the last price does not refuse it.
         dropoff (CreateDeliveryRequestDropoff): Where the order goes, and who receives it.
-        quote_id (str | Unset): The `qt_` id of a quote to book at exactly its price. Without one
-            the delivery is priced as it is created.
+        quote_id (str | Unset): The `qt_` id of a quote to book at its price (with
+            [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-
+            delivery-rate), at that price or a lower one). Without one the
+            delivery is priced as it is created.
         business_fee_share (int | Unset): The percent of the delivery fee the store pays. Defaults to the
             store's own, and is forced to `100` on a `prepaid` order.
         business_fee_cap_cents (int | Unset): The most the store pays toward the fee, in centavos.

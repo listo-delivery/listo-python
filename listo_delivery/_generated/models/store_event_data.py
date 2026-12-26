@@ -156,7 +156,13 @@ class StoreEventData:
                 type. A request above it is refused with `order_value_over_cap`
                 (prepaid and card) or `cash_over_cap` (cash). The limits can change
                 without a `store.updated` event, for example during a special limit,
-                so read them from the store when you need them.
+                so read them from the store when you need them. With
+                [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-
+                delivery-rate) and a fixed price, a quote, or a
+                delivery created with no `quote_id`, whose order is worth more than
+                the order value the rate's last price covers is refused on every
+                payment type, whatever these say. A create that binds a quote is not
+                refused for that.
             branch_of (None | str | Unset): When this store shares an account with other stores of yours, the
                 `st_` id of the first of them (the one with the lowest id); `null`
                 for that first store itself and for a store that is alone in its

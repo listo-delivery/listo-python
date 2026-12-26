@@ -28,7 +28,10 @@ class CreateQuoteRequest:
         dropoff (CreateQuoteRequestDropoff): Where the order goes.
         payment_method (CreateQuoteRequestPaymentMethod | Unset): How the customer pays.
         order_value_cents (int | Unset): The value of the order, in centavos. Required for a `cash`
-            quote, where it is what the courier collects. A `prepaid` or
+            quote, where it is what the courier collects, and on every quote of
+            an account with a fixed price per delivery, `0` included
+            ([your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-
+            delivery-rate)). A `prepaid` or
             `card` quote, or one with no `payment_method`, is refused with
             `422 order_value_over_cap` when this is above the store's limit
             (`order_value_limits` on the store).

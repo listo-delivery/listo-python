@@ -156,7 +156,9 @@ def sync_detailed(
     is `small` (the default), `medium`, `large` or `xlarge`. A trip goes by
     car when you ask for one or when any item is sized `xlarge`, and for no
     other reason. A car is a sedan, never a van, can take longer to assign,
-    and adds a surcharge inside `fee_cents`. The delivery's `vehicle` says
+    and adds a surcharge inside `fee_cents` (none when
+    [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-
+    its-own-delivery-rate) includes the car). The delivery's `vehicle` says
     what the trip was priced and dispatched as; `courier.vehicle_type` is
     what actually arrived, which can be a car on a `moto` trip without the
     fee changing.
@@ -293,6 +295,21 @@ def sync_detailed(
     has ended. It is not `retryable`: send a smaller order, or contact Listo
     to raise the store's limit. A `cash` order has its own limit and is
     refused with `cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate) and a fixed price per delivery, a create with
+    no `quote_id` whose order is worth more than the order value the rate's
+    last price covers is refused with `422 order_value_over_cap`, cash
+    included when the rate takes cash. A create that binds a quote is not
+    refused for that, even if the rate changed after the quote: it carries
+    the quote's `order_value_cents` (another value is `422
+    validation_failed`) and is charged the quoted price or a lower one. A
+    rate that takes no cash at the door refuses a `cash` create with no
+    `quote_id`, a $0 one included, with `422 cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate), a create with no `quote_id` whose route is
+    longer than it allows is refused with `422 out_of_service_area`.
 
     A dropoff beyond the store's 15 km service area is refused with `422
     out_of_service_area`, which is final. The courier network can also
@@ -396,7 +413,9 @@ def sync(
     is `small` (the default), `medium`, `large` or `xlarge`. A trip goes by
     car when you ask for one or when any item is sized `xlarge`, and for no
     other reason. A car is a sedan, never a van, can take longer to assign,
-    and adds a surcharge inside `fee_cents`. The delivery's `vehicle` says
+    and adds a surcharge inside `fee_cents` (none when
+    [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-
+    its-own-delivery-rate) includes the car). The delivery's `vehicle` says
     what the trip was priced and dispatched as; `courier.vehicle_type` is
     what actually arrived, which can be a car on a `moto` trip without the
     fee changing.
@@ -533,6 +552,21 @@ def sync(
     has ended. It is not `retryable`: send a smaller order, or contact Listo
     to raise the store's limit. A `cash` order has its own limit and is
     refused with `cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate) and a fixed price per delivery, a create with
+    no `quote_id` whose order is worth more than the order value the rate's
+    last price covers is refused with `422 order_value_over_cap`, cash
+    included when the rate takes cash. A create that binds a quote is not
+    refused for that, even if the rate changed after the quote: it carries
+    the quote's `order_value_cents` (another value is `422
+    validation_failed`) and is charged the quoted price or a lower one. A
+    rate that takes no cash at the door refuses a `cash` create with no
+    `quote_id`, a $0 one included, with `422 cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate), a create with no `quote_id` whose route is
+    longer than it allows is refused with `422 out_of_service_area`.
 
     A dropoff beyond the store's 15 km service area is refused with `422
     out_of_service_area`, which is final. The courier network can also
@@ -631,7 +665,9 @@ async def asyncio_detailed(
     is `small` (the default), `medium`, `large` or `xlarge`. A trip goes by
     car when you ask for one or when any item is sized `xlarge`, and for no
     other reason. A car is a sedan, never a van, can take longer to assign,
-    and adds a surcharge inside `fee_cents`. The delivery's `vehicle` says
+    and adds a surcharge inside `fee_cents` (none when
+    [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-
+    its-own-delivery-rate) includes the car). The delivery's `vehicle` says
     what the trip was priced and dispatched as; `courier.vehicle_type` is
     what actually arrived, which can be a car on a `moto` trip without the
     fee changing.
@@ -768,6 +804,21 @@ async def asyncio_detailed(
     has ended. It is not `retryable`: send a smaller order, or contact Listo
     to raise the store's limit. A `cash` order has its own limit and is
     refused with `cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate) and a fixed price per delivery, a create with
+    no `quote_id` whose order is worth more than the order value the rate's
+    last price covers is refused with `422 order_value_over_cap`, cash
+    included when the rate takes cash. A create that binds a quote is not
+    refused for that, even if the rate changed after the quote: it carries
+    the quote's `order_value_cents` (another value is `422
+    validation_failed`) and is charged the quoted price or a lower one. A
+    rate that takes no cash at the door refuses a `cash` create with no
+    `quote_id`, a $0 one included, with `422 cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate), a create with no `quote_id` whose route is
+    longer than it allows is refused with `422 out_of_service_area`.
 
     A dropoff beyond the store's 15 km service area is refused with `422
     out_of_service_area`, which is final. The courier network can also
@@ -869,7 +920,9 @@ async def asyncio(
     is `small` (the default), `medium`, `large` or `xlarge`. A trip goes by
     car when you ask for one or when any item is sized `xlarge`, and for no
     other reason. A car is a sedan, never a van, can take longer to assign,
-    and adds a surcharge inside `fee_cents`. The delivery's `vehicle` says
+    and adds a surcharge inside `fee_cents` (none when
+    [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-
+    its-own-delivery-rate) includes the car). The delivery's `vehicle` says
     what the trip was priced and dispatched as; `courier.vehicle_type` is
     what actually arrived, which can be a car on a `moto` trip without the
     fee changing.
@@ -1006,6 +1059,21 @@ async def asyncio(
     has ended. It is not `retryable`: send a smaller order, or contact Listo
     to raise the store's limit. A `cash` order has its own limit and is
     refused with `cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate) and a fixed price per delivery, a create with
+    no `quote_id` whose order is worth more than the order value the rate's
+    last price covers is refused with `422 order_value_over_cap`, cash
+    included when the rate takes cash. A create that binds a quote is not
+    refused for that, even if the rate changed after the quote: it carries
+    the quote's `order_value_cents` (another value is `422
+    validation_failed`) and is charged the quoted price or a lower one. A
+    rate that takes no cash at the door refuses a `cash` create with no
+    `quote_id`, a $0 one included, with `422 cash_over_cap`.
+
+    With [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-
+    account-has-its-own-delivery-rate), a create with no `quote_id` whose route is
+    longer than it allows is refused with `422 out_of_service_area`.
 
     A dropoff beyond the store's 15 km service area is refused with `422
     out_of_service_area`, which is final. The courier network can also

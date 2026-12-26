@@ -16,13 +16,19 @@ T = TypeVar("T", bound="Quote")
 @_attrs_define
 class Quote:
     """A delivery priced and held for a short while. Hand `id` to
-    `POST /v1/deliveries` as `quote_id` to book at exactly this price.
+    `POST /v1/deliveries` as `quote_id` to book at this price (with
+    [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-
+    delivery-rate), at this price or a lower one).
 
         Attributes:
             id (str): The quote id, `qt_` prefixed. Example: qt_5nW3jP8vT2xQ6bM9cZ1sRdKe.
             fee_cents (int): The total delivery fee, in centavos, and the number a booking
                 against this quote is held to. `business_fee_cents` plus
-                `customer_fee_cents` always add back to it.
+                `customer_fee_cents` always add back to it. With
+                [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-
+                delivery-rate) and a fixed price, it is that price plus 16% IVA
+                (plus your markup, the cash charge and a car the rate does not
+                include), and the booking may be charged less.
             business_fee_cents (int): The part of the fee the store pays.
             customer_fee_cents (int): The part of the fee the customer pays.
             cash_to_collect_cents (int | None): What the courier collects at the door on a cash order: the order

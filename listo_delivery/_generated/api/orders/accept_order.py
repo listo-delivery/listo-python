@@ -98,7 +98,13 @@ def sync_detailed(
     store's area for the pickup time (`409 courier_network_closed`, whose
     message gives the reopening: a `ready_time` at or after it is accepted,
     and a counter pickup order is never refused for it). Nothing is created
-    or charged when one of them answers.
+    or charged when one of them answers. With [your own delivery
+    rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
+    rate), an accept
+    can also answer `422 out_of_service_area` (a longer route than it
+    allows), `422 cash_over_cap` (no cash at the door) and,
+    with a fixed price, `422 order_value_over_cap` (worth more than the order
+    value its last price covers).
 
     Say when the food is ready with ONE of two fields. `prep_minutes` is
     one of the values the restaurant's screen offers for the order (0 means
@@ -187,7 +193,13 @@ def sync(
     store's area for the pickup time (`409 courier_network_closed`, whose
     message gives the reopening: a `ready_time` at or after it is accepted,
     and a counter pickup order is never refused for it). Nothing is created
-    or charged when one of them answers.
+    or charged when one of them answers. With [your own delivery
+    rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
+    rate), an accept
+    can also answer `422 out_of_service_area` (a longer route than it
+    allows), `422 cash_over_cap` (no cash at the door) and,
+    with a fixed price, `422 order_value_over_cap` (worth more than the order
+    value its last price covers).
 
     Say when the food is ready with ONE of two fields. `prep_minutes` is
     one of the values the restaurant's screen offers for the order (0 means
@@ -271,7 +283,13 @@ async def asyncio_detailed(
     store's area for the pickup time (`409 courier_network_closed`, whose
     message gives the reopening: a `ready_time` at or after it is accepted,
     and a counter pickup order is never refused for it). Nothing is created
-    or charged when one of them answers.
+    or charged when one of them answers. With [your own delivery
+    rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
+    rate), an accept
+    can also answer `422 out_of_service_area` (a longer route than it
+    allows), `422 cash_over_cap` (no cash at the door) and,
+    with a fixed price, `422 order_value_over_cap` (worth more than the order
+    value its last price covers).
 
     Say when the food is ready with ONE of two fields. `prep_minutes` is
     one of the values the restaurant's screen offers for the order (0 means
@@ -358,7 +376,13 @@ async def asyncio(
     store's area for the pickup time (`409 courier_network_closed`, whose
     message gives the reopening: a `ready_time` at or after it is accepted,
     and a counter pickup order is never refused for it). Nothing is created
-    or charged when one of them answers.
+    or charged when one of them answers. With [your own delivery
+    rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
+    rate), an accept
+    can also answer `422 out_of_service_area` (a longer route than it
+    allows), `422 cash_over_cap` (no cash at the door) and,
+    with a fixed price, `422 order_value_over_cap` (worth more than the order
+    value its last price covers).
 
     Say when the food is ready with ONE of two fields. `prep_minutes` is
     one of the values the restaurant's screen offers for the order (0 means

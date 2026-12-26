@@ -15,7 +15,13 @@ class StoreOrderValueLimits:
     type. A request above it is refused with `order_value_over_cap`
     (prepaid and card) or `cash_over_cap` (cash). The limits can change
     without a `store.updated` event, for example during a special limit,
-    so read them from the store when you need them.
+    so read them from the store when you need them. With
+    [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-
+    delivery-rate) and a fixed price, a quote, or a
+    delivery created with no `quote_id`, whose order is worth more than
+    the order value the rate's last price covers is refused on every
+    payment type, whatever these say. A create that binds a quote is not
+    refused for that.
 
         Attributes:
             prepaid_max_cents (int): The most an order you record as already paid (`prepaid`) may be
@@ -23,7 +29,8 @@ class StoreOrderValueLimits:
             card_max_cents (int): The most the food of an order paid by card link may be worth at
                 this store, in cents. The delivery fee does not count toward it.
             cash_max_cents (int): The most the courier may collect in cash at this store (the order value plus the
-                customer's share of the fee), in cents.
+                customer's share of the fee), in cents. 0 means the store takes no cash at the door ([your own delivery
+                rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-rate)).
     """
 
     prepaid_max_cents: int

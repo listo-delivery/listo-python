@@ -124,7 +124,9 @@ def sync_detailed(
       first, so never derive it from the order total or expect one per
       incident.
     - `order_protection` is the order protection charged when an order
-      above $1,000 is created: 2% of `order_value_cents` plus 16% IVA, as
+      above $1,000 is created (never when [your own delivery
+    rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
+    rate) includes it): 2% of `order_value_cents` plus 16% IVA, as
       its own row beside the order's `subsidy` and never inside it.
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
@@ -159,7 +161,10 @@ def sync_detailed(
       posted as its own row beside the order's own charge and never as a
       rewrite of it, and a retry of the same order trues it up to the trip
       finally booked rather than adding another. It is not paired with any
-      other row, and it is uncommon.
+      other row, and it is uncommon. A delivery charged [a fixed price per
+    delivery](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-
+    delivery-rate)
+      makes none.
 
     Two more are a store's Plan Listo, paid from your balance:
 
@@ -267,7 +272,9 @@ def sync(
       first, so never derive it from the order total or expect one per
       incident.
     - `order_protection` is the order protection charged when an order
-      above $1,000 is created: 2% of `order_value_cents` plus 16% IVA, as
+      above $1,000 is created (never when [your own delivery
+    rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
+    rate) includes it): 2% of `order_value_cents` plus 16% IVA, as
       its own row beside the order's `subsidy` and never inside it.
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
@@ -302,7 +309,10 @@ def sync(
       posted as its own row beside the order's own charge and never as a
       rewrite of it, and a retry of the same order trues it up to the trip
       finally booked rather than adding another. It is not paired with any
-      other row, and it is uncommon.
+      other row, and it is uncommon. A delivery charged [a fixed price per
+    delivery](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-
+    delivery-rate)
+      makes none.
 
     Two more are a store's Plan Listo, paid from your balance:
 
@@ -405,7 +415,9 @@ async def asyncio_detailed(
       first, so never derive it from the order total or expect one per
       incident.
     - `order_protection` is the order protection charged when an order
-      above $1,000 is created: 2% of `order_value_cents` plus 16% IVA, as
+      above $1,000 is created (never when [your own delivery
+    rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
+    rate) includes it): 2% of `order_value_cents` plus 16% IVA, as
       its own row beside the order's `subsidy` and never inside it.
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
@@ -440,7 +452,10 @@ async def asyncio_detailed(
       posted as its own row beside the order's own charge and never as a
       rewrite of it, and a retry of the same order trues it up to the trip
       finally booked rather than adding another. It is not paired with any
-      other row, and it is uncommon.
+      other row, and it is uncommon. A delivery charged [a fixed price per
+    delivery](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-
+    delivery-rate)
+      makes none.
 
     Two more are a store's Plan Listo, paid from your balance:
 
@@ -546,7 +561,9 @@ async def asyncio(
       first, so never derive it from the order total or expect one per
       incident.
     - `order_protection` is the order protection charged when an order
-      above $1,000 is created: 2% of `order_value_cents` plus 16% IVA, as
+      above $1,000 is created (never when [your own delivery
+    rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
+    rate) includes it): 2% of `order_value_cents` plus 16% IVA, as
       its own row beside the order's `subsidy` and never inside it.
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
@@ -581,7 +598,10 @@ async def asyncio(
       posted as its own row beside the order's own charge and never as a
       rewrite of it, and a retry of the same order trues it up to the trip
       finally booked rather than adding another. It is not paired with any
-      other row, and it is uncommon.
+      other row, and it is uncommon. A delivery charged [a fixed price per
+    delivery](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-
+    delivery-rate)
+      makes none.
 
     Two more are a store's Plan Listo, paid from your balance:
 
