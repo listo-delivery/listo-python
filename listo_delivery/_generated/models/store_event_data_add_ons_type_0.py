@@ -19,9 +19,9 @@ class StoreEventDataAddOnsType0:
     `null` where the plan already includes everything: see
     [What every store includes](https://docs.listo.delivery/en/guides/whats-included).
     It is an object only on the stores created by an account whose terms
-    have add-ons: one created before December 22, 2026, or that agreed
-    those terms in writing with Listo. When it is an object it has all
-    five keys, each with every field. Switch them on and off with
+    have add-ons: one created before December 22, 2026, or whose partner
+    dashboard shows those terms. When it is an object it has all five
+    keys, each with every field. Switch them on and off with
     `PATCH /v1/stores/{id}`. `wallet` and `full_console` change the
     store's `access_tier` and are for live stores: on a test store they
     read `available: false`. See

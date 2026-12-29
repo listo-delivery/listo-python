@@ -152,7 +152,8 @@ class Delivery:
             order_protection_cents (int): The order protection charged on this delivery, in Mexican peso
                 cents: 2% of `order_value_cents` plus 16% IVA on an order above
                 $1,000 (a $1,200 order is charged $24.00 plus $3.84 of IVA, which
-                is `2784`), never inside `fee_cents`, `business_fee_cents` or
+                is `2784`; with your own delivery rate it can be only on what
+                passes $1,000), never inside `fee_cents`, `business_fee_cents` or
                 `customer_fee_cents`. It is the whole amount, IVA included. 0,
                 never null, on an order of $1,000 or less, on any order booked
                 while the charge was off and when [your own delivery rate](https://docs.listo.delivery/en/guides/quote-and-

@@ -31,6 +31,12 @@ class Quote:
                 include), and the booking may be charged less.
             business_fee_cents (int): The part of the fee the store pays.
             customer_fee_cents (int): The part of the fee the customer pays.
+            order_protection_cents (int): What creating a delivery from this quote would be charged for order
+                protection, in centavos, 16% IVA included. It is not inside
+                `fee_cents`. It is decided again when the delivery is created, where
+                the delivery's own `order_protection_cents` is the figure charged.
+                `0` when nothing would be charged, and when the quote had no
+                `order_value_cents`.
             cash_to_collect_cents (int | None): What the courier collects at the door on a cash order: the order
                 value plus the customer's share of the fee. Null on every quote
                 that is not a cash quote, which is not the same as `0` (a cash
@@ -53,6 +59,7 @@ class Quote:
     fee_cents: int
     business_fee_cents: int
     customer_fee_cents: int
+    order_protection_cents: int
     cash_to_collect_cents: int | None
     currency: QuoteCurrency
     pickup_duration_min: int | None
@@ -71,6 +78,8 @@ class Quote:
         business_fee_cents = self.business_fee_cents
 
         customer_fee_cents = self.customer_fee_cents
+
+        order_protection_cents = self.order_protection_cents
 
         cash_to_collect_cents: int | None
         cash_to_collect_cents = self.cash_to_collect_cents
@@ -102,6 +111,7 @@ class Quote:
                 "fee_cents": fee_cents,
                 "business_fee_cents": business_fee_cents,
                 "customer_fee_cents": customer_fee_cents,
+                "order_protection_cents": order_protection_cents,
                 "cash_to_collect_cents": cash_to_collect_cents,
                 "currency": currency,
                 "pickup_duration_min": pickup_duration_min,
@@ -125,6 +135,8 @@ class Quote:
         business_fee_cents = d.pop("business_fee_cents")
 
         customer_fee_cents = d.pop("customer_fee_cents")
+
+        order_protection_cents = d.pop("order_protection_cents")
 
         def _parse_cash_to_collect_cents(data: object) -> int | None:
             if data is None:
@@ -172,6 +184,7 @@ class Quote:
             fee_cents=fee_cents,
             business_fee_cents=business_fee_cents,
             customer_fee_cents=customer_fee_cents,
+            order_protection_cents=order_protection_cents,
             cash_to_collect_cents=cash_to_collect_cents,
             currency=currency,
             pickup_duration_min=pickup_duration_min,

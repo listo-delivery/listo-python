@@ -182,9 +182,9 @@ def sync_detailed(
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)): Plan Listo, one price a
     month with
     [everything included](https://docs.listo.delivery/en/guides/whats-included),
-    charged to you. An account created before December 22, 2026, or that
-    agreed earlier terms in writing with Listo, keeps those terms, which can
-    be another plan.
+    charged to you. An account created before December 22, 2026, or whose
+    partner dashboard shows earlier terms, keeps those terms, which can be
+    another plan.
 
     Unless
     Listo granted your account live trial deliveries and you still have
@@ -341,9 +341,9 @@ def sync(
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)): Plan Listo, one price a
     month with
     [everything included](https://docs.listo.delivery/en/guides/whats-included),
-    charged to you. An account created before December 22, 2026, or that
-    agreed earlier terms in writing with Listo, keeps those terms, which can
-    be another plan.
+    charged to you. An account created before December 22, 2026, or whose
+    partner dashboard shows earlier terms, keeps those terms, which can be
+    another plan.
 
     Unless
     Listo granted your account live trial deliveries and you still have
@@ -495,9 +495,9 @@ async def asyncio_detailed(
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)): Plan Listo, one price a
     month with
     [everything included](https://docs.listo.delivery/en/guides/whats-included),
-    charged to you. An account created before December 22, 2026, or that
-    agreed earlier terms in writing with Listo, keeps those terms, which can
-    be another plan.
+    charged to you. An account created before December 22, 2026, or whose
+    partner dashboard shows earlier terms, keeps those terms, which can be
+    another plan.
 
     Unless
     Listo granted your account live trial deliveries and you still have
@@ -652,9 +652,9 @@ async def asyncio(
     [Plan and billing](https://docs.listo.delivery/en/guides/plan-and-billing)): Plan Listo, one price a
     month with
     [everything included](https://docs.listo.delivery/en/guides/whats-included),
-    charged to you. An account created before December 22, 2026, or that
-    agreed earlier terms in writing with Listo, keeps those terms, which can
-    be another plan.
+    charged to you. An account created before December 22, 2026, or whose
+    partner dashboard shows earlier terms, keeps those terms, which can be
+    another plan.
 
     Unless
     Listo granted your account live trial deliveries and you still have

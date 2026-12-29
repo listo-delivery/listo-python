@@ -110,12 +110,12 @@ def sync_detailed(
     `customer_whatsapp_enabled` turns the WhatsApp updates Listo sends this
     store's customers off or on, on the stores created by an account on the
     December 22, 2026 terms (every account created from December 22, 2026,
-    unless it agreed earlier terms in writing with Listo). It costs nothing
-    and applies at once, also to the trips already on the way. With it off
-    the customer still gets the drop-off code, on a delivery that asked for
-    one, and the payment link of a `card` delivery. On any other store the
-    field is read-only: sending back the value it reads is accepted, and the
-    other one is refused with `422 validation_failed` and
+    unless its partner dashboard shows earlier terms). It costs nothing and
+    applies at once, also to the trips already on the way. With it off the
+    customer still gets the drop-off code, on a delivery that asked for one,
+    and the payment link of a `card` delivery. On any other store the field
+    is read-only: sending back the value it reads is accepted, and the other
+    one is refused with `422 validation_failed` and
     `param: "customer_whatsapp_enabled"`. See
     [What every store includes](https://docs.listo.delivery/en/guides/whats-included).
 
@@ -224,12 +224,12 @@ def sync(
     `customer_whatsapp_enabled` turns the WhatsApp updates Listo sends this
     store's customers off or on, on the stores created by an account on the
     December 22, 2026 terms (every account created from December 22, 2026,
-    unless it agreed earlier terms in writing with Listo). It costs nothing
-    and applies at once, also to the trips already on the way. With it off
-    the customer still gets the drop-off code, on a delivery that asked for
-    one, and the payment link of a `card` delivery. On any other store the
-    field is read-only: sending back the value it reads is accepted, and the
-    other one is refused with `422 validation_failed` and
+    unless its partner dashboard shows earlier terms). It costs nothing and
+    applies at once, also to the trips already on the way. With it off the
+    customer still gets the drop-off code, on a delivery that asked for one,
+    and the payment link of a `card` delivery. On any other store the field
+    is read-only: sending back the value it reads is accepted, and the other
+    one is refused with `422 validation_failed` and
     `param: "customer_whatsapp_enabled"`. See
     [What every store includes](https://docs.listo.delivery/en/guides/whats-included).
 
@@ -333,12 +333,12 @@ async def asyncio_detailed(
     `customer_whatsapp_enabled` turns the WhatsApp updates Listo sends this
     store's customers off or on, on the stores created by an account on the
     December 22, 2026 terms (every account created from December 22, 2026,
-    unless it agreed earlier terms in writing with Listo). It costs nothing
-    and applies at once, also to the trips already on the way. With it off
-    the customer still gets the drop-off code, on a delivery that asked for
-    one, and the payment link of a `card` delivery. On any other store the
-    field is read-only: sending back the value it reads is accepted, and the
-    other one is refused with `422 validation_failed` and
+    unless its partner dashboard shows earlier terms). It costs nothing and
+    applies at once, also to the trips already on the way. With it off the
+    customer still gets the drop-off code, on a delivery that asked for one,
+    and the payment link of a `card` delivery. On any other store the field
+    is read-only: sending back the value it reads is accepted, and the other
+    one is refused with `422 validation_failed` and
     `param: "customer_whatsapp_enabled"`. See
     [What every store includes](https://docs.listo.delivery/en/guides/whats-included).
 
@@ -445,12 +445,12 @@ async def asyncio(
     `customer_whatsapp_enabled` turns the WhatsApp updates Listo sends this
     store's customers off or on, on the stores created by an account on the
     December 22, 2026 terms (every account created from December 22, 2026,
-    unless it agreed earlier terms in writing with Listo). It costs nothing
-    and applies at once, also to the trips already on the way. With it off
-    the customer still gets the drop-off code, on a delivery that asked for
-    one, and the payment link of a `card` delivery. On any other store the
-    field is read-only: sending back the value it reads is accepted, and the
-    other one is refused with `422 validation_failed` and
+    unless its partner dashboard shows earlier terms). It costs nothing and
+    applies at once, also to the trips already on the way. With it off the
+    customer still gets the drop-off code, on a delivery that asked for one,
+    and the payment link of a `card` delivery. On any other store the field
+    is read-only: sending back the value it reads is accepted, and the other
+    one is refused with `422 validation_failed` and
     `param: "customer_whatsapp_enabled"`. See
     [What every store includes](https://docs.listo.delivery/en/guides/whats-included).
 

@@ -126,7 +126,8 @@ def sync_detailed(
     - `order_protection` is the order protection charged when an order
       above $1,000 is created (never when [your own delivery
     rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
-    rate) includes it): 2% of `order_value_cents` plus 16% IVA, as
+    rate) includes it): 2% of `order_value_cents` plus 16% IVA (with your
+      own delivery rate it can be only on what passes $1,000), as
       its own row beside the order's `subsidy` and never inside it.
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
@@ -274,7 +275,8 @@ def sync(
     - `order_protection` is the order protection charged when an order
       above $1,000 is created (never when [your own delivery
     rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
-    rate) includes it): 2% of `order_value_cents` plus 16% IVA, as
+    rate) includes it): 2% of `order_value_cents` plus 16% IVA (with your
+      own delivery rate it can be only on what passes $1,000), as
       its own row beside the order's `subsidy` and never inside it.
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
@@ -417,7 +419,8 @@ async def asyncio_detailed(
     - `order_protection` is the order protection charged when an order
       above $1,000 is created (never when [your own delivery
     rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
-    rate) includes it): 2% of `order_value_cents` plus 16% IVA, as
+    rate) includes it): 2% of `order_value_cents` plus 16% IVA (with your
+      own delivery rate it can be only on what passes $1,000), as
       its own row beside the order's `subsidy` and never inside it.
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
@@ -563,7 +566,8 @@ async def asyncio(
     - `order_protection` is the order protection charged when an order
       above $1,000 is created (never when [your own delivery
     rate](https://docs.listo.delivery/en/guides/quote-and-create#if-your-account-has-its-own-delivery-
-    rate) includes it): 2% of `order_value_cents` plus 16% IVA, as
+    rate) includes it): 2% of `order_value_cents` plus 16% IVA (with your
+      own delivery rate it can be only on what passes $1,000), as
       its own row beside the order's `subsidy` and never inside it.
       Negative, tied to the order it belongs to. It exists only while the
       charge is on, and it is the whole amount that left the balance.
